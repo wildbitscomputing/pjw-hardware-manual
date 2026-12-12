@@ -1,26 +1,25 @@
-\chapter{Versatile Interface Adapter}
-\label{chap_via}
+(chap_via)=
+# Versatile Interface Adapter
 
-The \jr\ includes a Western Design Center WDC65C22 versatile interface adapter or VIA. The VIA provides several useful features for I/O and timing:
+The F256 includes a Western Design Center WDC65C22 versatile interface adapter or VIA. The VIA provides several useful features for I/O and timing:
 
-\begin{itemize}
-    \item Two independent I/O ports of eight parallel bits (PA, and PB).
+- Two independent I/O ports of eight parallel bits (PA, and PB).
 
-    \item Four handshake control lines (CA1, CA2, CB1, and CB2)
+- Four handshake control lines (CA1, CA2, CB1, and CB2)
 
-    \item Programmable serial register for serial I/O operations
+- Programmable serial register for serial I/O operations
 
-    \item Two independent timer counters
-\end{itemize}
+- Two independent timer counters
 
-On the \fjr, the VIA is connected to header which is compatible with the keyboard header on the Commodore VIC-20 and C-64. This means that a Commodore compatible keyboard could be connected to the \jr\ and used for keyboard input with appropriate programming. The VIA also provides access to the two Atari-style joystick ports. The pins could also be used for general purpose I/O, although the voltage levels are for 3.3 volt logic instead of the 5 volt logic used in older 8-bit machines. The internal circuitry of the VIA's port A and port B I/O pins is shown in figure~\ref{fig:via_pin}.
+On the F256jr, the VIA is connected to header which is compatible with the keyboard header on the Commodore VIC-20 and C-64. This means that a Commodore compatible keyboard could be connected to the F256 and used for keyboard input with appropriate programming. The VIA also provides access to the two Atari-style joystick ports. The pins could also be used for general purpose I/O, although the voltage levels are for 3.3 volt logic instead of the 5 volt logic used in older 8-bit machines. The internal circuitry of the VIA's port A and port B I/O pins is shown in figure {numref}`%s <fig:via_pin>`.
 
-\begin{note}
-    While the \fjr\ has a single VIA, the \fk\ has two VIA chips. The second VIA chip is located at 0xDB00. The purpose of this second VIA is to manage the built-in keyboard of the \fk, while the first VIA is used solely for the joystick. On the \fjr, the single VIA handles either the joystick or the keyboard. See page \pageref{sec_f256k_kbd} for a more complete description of the keyboard.
-\end{note}
+```{note}
+While the F256jr has a single VIA, the F256k has two VIA chips. The second VIA chip is located at 0xDB00. The purpose of this second VIA is to manage the built-in keyboard of the F256k, while the first VIA is used solely for the joystick. On the F256jr, the single VIA handles either the joystick or the keyboard. See {ref}`sec_f256k_kbd` for a more complete description of the keyboard.
+```
 
-A complete description of the VIA would be rather long, so this guide will merely list out the register addresses and provide a quick break-down on the register functions. For a complete description, please see the data sheet from Western Design Center. See table~\ref{tab:via_reg} for a listing of all the VIA registers.
+A complete description of the VIA would be rather long, so this guide will merely list out the register addresses and provide a quick break-down on the register functions. For a complete description, please see the data sheet from Western Design Center. See table {numref}`%s <tab:via_reg>` for a listing of all the VIA registers.
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|l|} \hline
@@ -46,7 +45,9 @@ A complete description of the VIA would be rather long, so this guide will merel
     \caption{VIA Registers}
     \label{tab:via_reg}
 \end{table}
+-->
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|} \hline
@@ -60,36 +61,48 @@ A complete description of the VIA would be rather long, so this guide will merel
     \caption{VIA Control Registers}
     \label{tab:via_ctrl_reg}
 \end{table}
+-->
 
-\begin{description}
-    \item[IORA] Input/Output Register for Port A. The eight bits correspond to the eight pins on port A.
+IORA
+: Input/Output Register for Port A. The eight bits correspond to the eight pins on port A.
 
-    \item[DDRA] Data Direction Register for Port A. Each bit configures the corresponding pin to be input (0) or output (1).
+DDRA
+: Data Direction Register for Port A. Each bit configures the corresponding pin to be input (0) or output (1).
 
-    \item[IORB] Input/Output Register for Port B. The eight bits correspond to the eight pins on port B.
+IORB
+: Input/Output Register for Port B. The eight bits correspond to the eight pins on port B.
 
-    \item[DDRB] Data Direction Register for Port B. Each bit configures the corresponding pin to be input (0) or output (1).
+DDRB
+: Data Direction Register for Port B. Each bit configures the corresponding pin to be input (0) or output (1).
 
-    \item[T1C\_L, T1C\_H] Timer 1 counter value
+T1C_L, T1C_H
+: Timer 1 counter value
 
-    \item[T1L\_L, T1L\_H] Timer 1 latch
+T1L_L, T1L_H
+: Timer 1 latch
 
-    \item[T2C\_L, T2C\_H] Timer 2 counter value
+T2C_L, T2C_H
+: Timer 2 counter value
 
-    \item[SDR] is the shift register. Serial input may be read here, or data may be written here to be shifted out.
+SDR
+: is the shift register. Serial input may be read here, or data may be written here to be shifted out.
 
-    \item[ACR] Auxiliary Control Register. Contains fields to control the function of timer 1, timer 2, the shift register, and how Port A and Port B latch data. See table~\ref{tab:via_ctrl_reg} for details.
+ACR
+: Auxiliary Control Register. Contains fields to control the function of timer 1, timer 2, the shift register, and how Port A and Port B latch data. See table {numref}`%s <tab:via_ctrl_reg>` for details.
 
-    \item[PCR] Peripheral Control Register. Contains fields to control how the CA1, CA2, CB1, and CB2 handshake pins are used. See table~\ref{tab:via_ctrl_reg} for details.
+PCR
+: Peripheral Control Register. Contains fields to control how the CA1, CA2, CB1, and CB2 handshake pins are used. See table {numref}`%s <tab:via_ctrl_reg>` for details.
 
-    \item[IFR] Interrupt Flag Register. Contains flags indicating which condition triggered an interrupt request. Possible conditions are timer 1, timer 2, CB1, CB2, CA1, CA2, and shift register complete. See table~\ref{tab:via_ctrl_reg} for details.
+IFR
+: Interrupt Flag Register. Contains flags indicating which condition triggered an interrupt request. Possible conditions are timer 1, timer 2, CB1, CB2, CA1, CA2, and shift register complete. See table {numref}`%s <tab:via_ctrl_reg>` for details.
 
-    \item[IER] Interrupt Enable Register. Contains flags to enable or disable interrupts based on the different possible conditions. See table~\ref{tab:via_ctrl_reg} for details.
+IER
+: Interrupt Enable Register. Contains flags to enable or disable interrupts based on the different possible conditions. See table {numref}`%s <tab:via_ctrl_reg>` for details.
 
-    \item[IORA2] Same as IOPA except that the built-in handshaking capability is not used.
+IORA2
+: Same as IOPA except that the built-in handshaking capability is not used.
 
-\end{description}
-
+<!--
 \begin{figure}[ht]
     \begin{center}
         \includegraphics[scale=0.65]{images/via_pin_drivers.png}
@@ -97,3 +110,4 @@ A complete description of the VIA would be rather long, so this guide will merel
     \caption{VIA Pin Internal Circuitry}
     \label{fig:via_pin}
 \end{figure}
+-->

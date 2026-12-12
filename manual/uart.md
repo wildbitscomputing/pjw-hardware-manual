@@ -1,7 +1,8 @@
-\chapter{Serial and Wi-Fi Port}
+# Serial and Wi-Fi Port
 
-The \jr\ has a simple UART for serial communications. This UART can be used to provide an RS-232 serial connection (via an IDC header on the board compatible with IDC to DE-9 cables) or a Wi-Fi serial connection using an ESP8266 Feather adapter board. The UART is compatible with the standard 16750.
+The F256 has a simple UART for serial communications. This UART can be used to provide an RS-232 serial connection (via an IDC header on the board compatible with IDC to DE-9 cables) or a Wi-Fi serial connection using an ESP8266 Feather adapter board. The UART is compatible with the standard 16750.
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
@@ -27,30 +28,39 @@ The \jr\ has a simple UART for serial communications. This UART can be used to p
     \caption{UART Registers}
     \label{tab:uart_reg}
 \end{table}
+-->
 
-\begin{description}
-    \item[RXD] (read only) register contains data from the receive FIFO
+RXD
+: (read only) register contains data from the receive FIFO
 
-    \item[TXR] (write only) writing a byte stores it in the transmission FIFO to be sent over the serial connection
+TXR
+: (write only) writing a byte stores it in the transmission FIFO to be sent over the serial connection
 
-    \item[IER] this is the interrupt enable register. There are flags for each of the four conditions that the UART can use to trigger an interrupt
+IER
+: this is the interrupt enable register. There are flags for each of the four conditions that the UART can use to trigger an interrupt
 
-    \item[ISR] this is the interrupt STAT register. There are flags for each of the four conditions that can trigger an interrupt
+ISR
+: this is the interrupt STAT register. There are flags for each of the four conditions that can trigger an interrupt
 
-    \item[FCR] FIFO control register. This register controls the FIFOs for transmission and receiving:
-        \begin{description}
-            \item[RXT] sets the number of characters in the receive FIFO to trigger an interrupt. See table:~\ref{tab:uart_rx_trig}.
+FCR
+: FIFO control register. This register controls the FIFOs for transmission and receiving:
 
-            \item[FIFO64] enables the 64 byte FIFO
+   RXT
+   : sets the number of characters in the receive FIFO to trigger an interrupt. See table: {numref}`%s <tab:uart_rx_trig>`.
 
-            \item[TXR] if set, clear the transmition FIFO
+   FIFO64
+   : enables the 64 byte FIFO
 
-            \item[RXR] if set, clear the receive FIFO
+   TXR
+   : if set, clear the transmition FIFO
 
-            \item[FIFOE] if set, the FIFOs are enabled. Otherwise, only a single character can be waiting to send or pending a read
-        \end{description}
-\end{description}
+   RXR
+   : if set, clear the receive FIFO
 
+   FIFOE
+   : if set, the FIFOs are enabled. Otherwise, only a single character can be waiting to send or pending a read
+
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|} \hline
@@ -64,7 +74,9 @@ The \jr\ has a simple UART for serial communications. This UART can be used to p
     \caption{UART Data Length}
     \label{tab:uart_data}
 \end{table}
+-->
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|} \hline
@@ -76,7 +88,9 @@ The \jr\ has a simple UART for serial communications. This UART can be used to p
     \caption{UART Stop Bits}
     \label{tab:uart_stop}
 \end{table}
+-->
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|} \hline
@@ -91,7 +105,9 @@ The \jr\ has a simple UART for serial communications. This UART can be used to p
     \caption{UART Parity}
     \label{tab:uart_parity}
 \end{table}
+-->
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|} \hline
@@ -105,7 +121,9 @@ The \jr\ has a simple UART for serial communications. This UART can be used to p
     \caption{UART RX FIFO Trigger}
     \label{tab:uart_rx_trig}
 \end{table}
+-->
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|} \hline
@@ -128,4 +146,4 @@ The \jr\ has a simple UART for serial communications. This UART can be used to p
     \caption{UART Divisors}
     \label{tab:uart_divisors}
 \end{table}
-
+-->

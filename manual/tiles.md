@@ -1,33 +1,30 @@
-\chapter{Tiles}
-The third graphics engine TinyVicky provides is the tile map system. The tile map system might seem a bit confusing at first, but really it is very similar to text mode, just made more flexible. In text mode, we have characters (256 of them). The shapes of the characters are defined in the font. What character is shown in a particular spot on the screen is set in the text matrix, which is a rectangular array of bytes in memory. In the same way, with the tile system we have tiles (256 of those, too). What those tiles look like are defined in a ``tile set.'' What tile is shown in a particular spot on the screen is set in the ``tile map.'' So there is an analogy:
+# Tiles
 
-\begin{eqnarray*}
-    {\rm character} & \approx & {\rm tile} \\
-    {\rm font} & \approx & {\rm tile\ set} \\
-    {\rm text\ matrix} & \approx & {\rm tile\ map} \\
-\end{eqnarray*}
+The third graphics engine TinyVicky provides is the tile map system. The tile map system might seem a bit confusing at first, but really it is very similar to text mode, just made more flexible. In text mode, we have characters (256 of them). The shapes of the characters are defined in the font. What character is shown in a particular spot on the screen is set in the text matrix, which is a rectangular array of bytes in memory. In the same way, with the tile system we have tiles (256 of those, too). What those tiles look like are defined in a "tile set." What tile is shown in a particular spot on the screen is set in the "tile map." So there is an analogy:
+
+character ≈ tile\
+font ≈ tile set\
+text matrix ≈ tile map
 
 There are several differences with tile maps, however:
 
-\begin{itemize}
-    \item A tile map may use tiles that are either $8 \times 8$ pixels or $16 \times 16$ pixels.
+- A tile map may use tiles that are either 8 × 8 pixels or 16 × 16 pixels.
 
-    \item A tile map can be scrolled smoothly horizontally or vertically.
+- A tile map can be scrolled smoothly horizontally or vertically.
 
-    \item A tile may use 256 colors in its pixels as opposed to text mode's two-color characters. This means that a tile set uses one byte per pixel, with that byte's value being an index into a CLUT (as with bitmaps and sprites), where text mode fonts are one {\em bit} per pixel choosing between a foreground and background color.
+- A tile may use 256 colors in its pixels as opposed to text mode's two-color characters. This means that a tile set uses one byte per pixel, with that byte's value being an index into a CLUT (as with bitmaps and sprites), where text mode fonts are one *bit* per pixel choosing between a foreground and background color.
 
-    \item The tile map system allows for up to eight different tile sets to be used at the same time, where text mode has a single font.
+- The tile map system allows for up to eight different tile sets to be used at the same time, where text mode has a single font.
 
-    \item Up to three different tile maps can be displayed at one time, where text mode can only display one text matrix.
+- Up to three different tile maps can be displayed at one time, where text mode can only display one text matrix.
 
-    \item A tile map can be placed on any one of three display layers, where text mode is always on top.
-\end{itemize}
+- A tile map can be placed on any one of three display layers, where text mode is always on top.
 
+## Tile Maps
 
-\section*{Tile Maps}
+There are three tile maps supported by TinyVicky, each of which has 12 bytes worth of registers (see table: {numref}`%s <tab:tilemap_reg>`). Tile map 0 starts at 0xD200. Tile map 1 starts at 0xD20C. Tile map 2 starts at 0xD218.
 
-There are three tile maps supported by TinyVicky, each of which has 12 bytes worth of registers (see table:~\ref{tab:tilemap_reg}). Tile map 0 starts at 0xD200. Tile map 1 starts at 0xD20C. Tile map 2 starts at 0xD218.
-
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
@@ -49,37 +46,46 @@ There are three tile maps supported by TinyVicky, each of which has 12 bytes wor
     \caption{Tile Map Registers}
     \label{tab:tilemap_reg}
 \end{table}
+-->
 
-\begin{description}
-    \item[TILE\_SIZE] if 1, tiles are 8 pixels wide by 8 tall. If 0, tiles are 16 pixels wide by 16 pixels tall
+TILE_SIZE
+: if 1, tiles are 8 pixels wide by 8 tall. If 0, tiles are 16 pixels wide by 16 pixels tall
 
-    \item[ENABLE] if set, the tile map will be displayed (if GRAPH and TILES are set in TinyVicky's Master Control Register)
+ENABLE
+: if set, the tile map will be displayed (if GRAPH and TILES are set in TinyVicky's Master Control Register)
 
-    \item[AD] the address of the tile map data in RAM
+AD
+: the address of the tile map data in RAM
 
-    \item[MAP\_SIZE\_X] the width of the tile map in tiles ({\it i.e.} the number of columns)
+MAP_SIZE_X
+: the width of the tile map in tiles (*i.e.* the number of columns)
 
-    \item[MAP\_SIZE\_Y] the height of the tile map in tiles ({\it i.e.} the number of rows)
+MAP_SIZE_Y
+: the height of the tile map in tiles (*i.e.* the number of rows)
 
-    \item[X] horizontal scroll in tile widths
+X
+: horizontal scroll in tile widths
 
-    \item[SSX] horizontal scroll in pixels. How these bits are used varies with the size. If tiles are 16 pixels wide, then flags SSX[3..0] are used. If tiles are only 8 pixels wide, then only SSX[3..1] are used.
+SSX
+: horizontal scroll in pixels. How these bits are used varies with the size. If tiles are 16 pixels wide, then flags SSX[3..0] are used. If tiles are only 8 pixels wide, then only SSX[3..1] are used.
 
-    \item[Y] vertical scroll in tile heights
+Y
+: vertical scroll in tile heights
 
-    \item[SSY] vertical scroll in pixels. How these bits are used varies with the size. If tiles are 16 pixels wide, then flags SSY[3..0] are used. If tiles are only 8 pixels wide, then only SSY[3..1] are used.
-\end{description}
+SSY
+: vertical scroll in pixels. How these bits are used varies with the size. If tiles are 16 pixels wide, then flags SSY[3..0] are used. If tiles are only 8 pixels wide, then only SSY[3..1] are used.
 
-One way tile maps get their flexibility is that, where text mode uses 8-bit bytes for the text matrix, a tile map uses 16-bit integers in memory. A tile map entry is divided up into two pieces: the first byte is the number of the tile to display in that position (much like the character code in text mode), but the upper byte contains attribute bits (see table:~\ref{tab:tile_bits}) and has two fields:
+One way tile maps get their flexibility is that, where text mode uses 8-bit bytes for the text matrix, a tile map uses 16-bit integers in memory. A tile map entry is divided up into two pieces: the first byte is the number of the tile to display in that position (much like the character code in text mode), but the upper byte contains attribute bits (see table: {numref}`%s <tab:tile_bits>`) and has two fields:
 
-\begin{description}
-    \item[SET] is the number of the tile set to use for this tile's appearance
+SET
+: is the number of the tile set to use for this tile's appearance
 
-    \item[CLUT] is the number of the graphics CLUT to use in setting the colors
-\end{description}
+CLUT
+: is the number of the graphics CLUT to use in setting the colors
 
 This attribute system makes tiles very powerful. Effectively, a single tile map can display 1,024 completely unique shapes at one time by using all eight tile sets. Also, since the CLUT is set for each tile in the attributes, the number of tiles needed can be reduced by clever use of recoloring.
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|} \hline
@@ -90,21 +96,23 @@ This attribute system makes tiles very powerful. Effectively, a single tile map 
     \caption{A Tile Map Entry}
     \label{tab:tile_bits}
 \end{table}
+-->
 
-\subsection*{Scrolling}
+### Scrolling
 
-Tile maps can scroll across the screen both horizontally and vertically. The position of the tile map on the screen is controlled through the registers at offsets 8, 9, and 10. The horizontal position is controlled by X, and SSX. The vertical position is controlled by Y, and SSY. The bits X and Y set the position in units of tiles. That is, the number in X[9..0] specifies how many complete tile columns the tile map is moved left. Likewise, Y[9..0] specifies how many tile rows the tile map is moved up. The SSX and SSY bits are used to specify how many rows of pixels within a tile the tile map is to move. SSX and SSY are therefore ``smooth scroll'' registers. They have a small trick to their use, however:
+Tile maps can scroll across the screen both horizontally and vertically. The position of the tile map on the screen is controlled through the registers at offsets 8, 9, and 10. The horizontal position is controlled by X, and SSX. The vertical position is controlled by Y, and SSY. The bits X and Y set the position in units of tiles. That is, the number in X[9..0] specifies how many complete tile columns the tile map is moved left. Likewise, Y[9..0] specifies how many tile rows the tile map is moved up. The SSX and SSY bits are used to specify how many rows of pixels within a tile the tile map is to move. SSX and SSY are therefore "smooth scroll" registers. They have a small trick to their use, however:
 
 If the tile map uses tiles 16 pixels on a side, SSX[3..0] is used to specify the number of pixels to shift the tile map left: from 0 to 15. If, on the other hand, the tile map uses tiles 8 pixels on a side, only SSX[3..1] are used to specify the number of pixels to move: from 0 to 7. Note that SSX[0] is not used at all in this case. The SSY bits work in exactly the same way for smooth scrolling in the vertical direction.
 
-To make sure that scrolling will work properly, the tile map needs to be at least as big as the full screen (even if it is largely ``empty''), and there should be blank columns to the left and the right and blank rows above and below. That is, it is best to leave an empty margin all the way around your working tile map.
+To make sure that scrolling will work properly, the tile map needs to be at least as big as the full screen (even if it is largely "empty"), and there should be blank columns to the left and the right and blank rows above and below. That is, it is best to leave an empty margin all the way around your working tile map.
 
-\section*{Tile Sets}
+## Tile Sets
 
-Essentially, a tile set is just a bitmap, but of a smaller size and arranged in a specific pattern. A tile set can be either a linear arrangement of tiles or a square arrangement of tiles. In the linear arrangement, the image is one tile wide by 256 tiles high. So for $8 \times 8$ tiles, the tile set is 8 pixels wide by 2,048 pixels high. For $16 \times 16$ tiles, the tile set is 16 pixels wide by 4,096 pixels high. The tiles are arranged vertically, so the first 8 or 16 (depending on tile size) rows are tile 0, the second set of rows are tile 1, and so on. For the square arrangement, the tile set is either 128 pixels wide by 128 pixels high (for $8 \times 8$ tiles), or it is 256 pixels wide by 256 pixels high (for $16 \times 16$ tiles). In both cases, the tiles are laid out left to right and top to bottom in a grid that is 16 tiles wide by 16 tiles high (see table~\ref{tab:tile_set_layout}).
+Essentially, a tile set is just a bitmap, but of a smaller size and arranged in a specific pattern. A tile set can be either a linear arrangement of tiles or a square arrangement of tiles. In the linear arrangement, the image is one tile wide by 256 tiles high. So for 8 × 8 tiles, the tile set is 8 pixels wide by 2,048 pixels high. For 16 × 16 tiles, the tile set is 16 pixels wide by 4,096 pixels high. The tiles are arranged vertically, so the first 8 or 16 (depending on tile size) rows are tile 0, the second set of rows are tile 1, and so on. For the square arrangement, the tile set is either 128 pixels wide by 128 pixels high (for 8 × 8 tiles), or it is 256 pixels wide by 256 pixels high (for 16 × 16 tiles). In both cases, the tiles are laid out left to right and top to bottom in a grid that is 16 tiles wide by 16 tiles high (see table {numref}`%s <tab:tile_set_layout>`).
 
 As with bitmaps and sprites, the pixels of the tiles are each an individual byte. The contents of the byte (0 -- 255) serving as an index into a color lookup table. The pixels are also laid out in left-to-right and top-to-bottom order, just as with bitmaps and individual sprites.
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|} \hline
@@ -131,9 +139,11 @@ As with bitmaps and sprites, the pixels of the tiles are each an individual byte
     \caption{Arrangement of Tiles in a Tile Set Image}
     \label{tab:tile_set_layout}
 \end{table}
+-->
 
-TinyVicky supports eight separate tile sets. Each one has a single three byte address register, which provides the address to the tile set pixel data, and a configuration register (see table:~\ref{tab:tile_set_addr}). To use them, a program simply stores the address of the pixel data to use into the appropriate address register. The configuration register contains a single SQUARE flag, which indicates the layout of the tile set image. If SQUARE is set (1), the tile set image is square ($128 \times 128$ pixels for $8 \times 8$ tiles or $256 \times 256$ pixels for $16 \times 16$ tiles). If SQUARE is clear (0), the tile set image is vertical ($8 \times 2,048$ pixels for $8 \times 8$ tiles, or $16 \times 4,096$ pixels for $16 \times 16$ tiles).
+TinyVicky supports eight separate tile sets. Each one has a single three byte address register, which provides the address to the tile set pixel data, and a configuration register (see table: {numref}`%s <tab:tile_set_addr>`). To use them, a program simply stores the address of the pixel data to use into the appropriate address register. The configuration register contains a single SQUARE flag, which indicates the layout of the tile set image. If SQUARE is set (1), the tile set image is square (128 × 128 pixels for 8 × 8 tiles or 256 × 256 pixels for 16 × 16 tiles). If SQUARE is clear (0), the tile set image is vertical (8 × 2,048 pixels for 8 × 8 tiles, or 16 × 4,096 pixels for 16 × 16 tiles).
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
@@ -162,7 +172,9 @@ TinyVicky supports eight separate tile sets. Each one has a single three byte ad
     \caption{Tile Set 0--3 Registers}
     \label{tab:tile_set_addr}
 \end{table}
+-->
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
@@ -191,10 +203,11 @@ TinyVicky supports eight separate tile sets. Each one has a single three byte ad
     \caption{Tile Set Registers 4--7}
     \label{tab:tile_set_addr_4_7}
 \end{table}
+-->
 
-\example{A Simple Tile Map}
+### Example: A Simple Tile Map
 
-\begin{verbatim}
+```
             ;
             ; Set up TinyVicky to display tiles
             ;
@@ -215,11 +228,11 @@ TinyVicky supports eight separate tile sets. Each one has a single three byte ad
             sta VKY_BKG_COL_G
             lda #$70
             sta VKY_BKG_COL_B
-\end{verbatim}
+```
 
 To define the tile set, all we really need to do is to set the address register for the tile set to point to the actual pixel data. In this particular case, the code is just going to use tile set 0.
 
-\begin{verbatim}
+```
             ;
             ; Set tile set #0 to our image
             ;
@@ -230,11 +243,11 @@ To define the tile set, all we really need to do is to set the address register 
             sta VKY_TS0_ADDR_M
             lda #`tiles_img_start
             sta VKY_TS0_ADDR_H
-\end{verbatim}
+```
 
 Finally, the code sets up the tile map itself, setting the size of the tiles, the size of the tile map, setting the position of the screen in the tile map, and pointing to the tile map data.
 
-\begin{verbatim}
+```
             ;
             ; Set tile map #0
             ;
@@ -261,11 +274,11 @@ Finally, the code sets up the tile map itself, setting the size of the tiles, th
 
             stz VKY_TM0_POS_Y_L
             stz VKY_TM0_POS_Y_H
-\end{verbatim}
+```
 
 The tile map itself. In this case, we just define it in-line. The data is formatted to match the dimensions of the tile map for ease of reading. Note that the left-most and right-most columns are essentially blank, providing some buffer space to allow for scrolling. Similarly, there is a spare row on the bottom. This data is formatted as single hexadecimal digits, to make it easier to format this data on the page, but the data is actually stored as 16-bit values. This is taking advantage of the fact that the code is using CLUT 0 and LAYER 0 for the tiles and that there are no more than 16 tiles in the tile set.
 
-\begin{verbatim}
+```
 tile_map:
 .word $4,$1,$0,$1,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$4,$0,$4,$0
 .word $0,$0,$1,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$4,$0,$0
@@ -283,4 +296,4 @@ tile_map:
 .word $0,$0,$3,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$2,$0,$0
 .word $0,$3,$0,$3,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$2,$0,$2,$0
 .word $0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$2,$0,$0,$4
-\end{verbatim}
+```

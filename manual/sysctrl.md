@@ -1,10 +1,11 @@
-\chapter{System Control Registers}
-\label{sec:sysctrl}
+(sec:sysctrl)=
+# System Control Registers
 
-\section*{The Buzzer and Status LEDs}
+## The Buzzer and Status LEDs
 
-The \jr\ has several software-controllable LEDs. There are the SD card access LED and the power LED, but there are also two status LEDs on the board which may be controlled either manually or set to flash automatically. All the LEDs under ``manual'' control can be controlled by setting or clearing their relevant flags in the SYS0 register (0xD6A0) (see table:~\ref{tab:sys_ctrl_reg}). The power LED is controlled by PWR\_LED. The SD card LED is controlled by SD\_LED.
+The F256 has several software-controllable LEDs. There are the SD card access LED and the power LED, but there are also two status LEDs on the board which may be controlled either manually or set to flash automatically. All the LEDs under "manual" control can be controlled by setting or clearing their relevant flags in the SYS0 register (0xD6A0) (see table: {numref}`%s <tab:sys_ctrl_reg>`). The power LED is controlled by PWR_LED. The SD card LED is controlled by SD_LED.
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
@@ -22,20 +23,22 @@ The \jr\ has several software-controllable LEDs. There are the SD card access LE
     \caption{System Control Registers}
     \label{tab:sys_ctrl_reg}
 \end{table}
+-->
 
-The two status LEDs on the board are a little more complex. They may be in manual or automatic mode. The two flags L0\_MN and L1\_MN in SYS1 control which mode they are in. If an LED's flag is set (1), then the LED is under manual control and its equivalent flag in SYS0 controls whether the LED is on or off. If the flag is clear, then the LED is set to flash automatically, and the LED's flashing rate will be set by pair of bits L0\_RATE or L1\_RATE according to table~\ref{tab:led_rates}.
+The two status LEDs on the board are a little more complex. They may be in manual or automatic mode. The two flags L0_MN and L1_MN in SYS1 control which mode they are in. If an LED's flag is set (1), then the LED is under manual control and its equivalent flag in SYS0 controls whether the LED is on or off. If the flag is clear, then the LED is set to flash automatically, and the LED's flashing rate will be set by pair of bits L0_RATE or L1_RATE according to table {numref}`%s <tab:led_rates>`.
 
-The flag PSG\_ST controls how the output of the PSG sound chips are mixed. If clear (0), the PSGs will be mixed for monaural output (both will go to both left and right channels). If set (1), the left PSG will go to the left channel, and the right PSG will go to the right channel. This allows a program to use the PSGs as either independent 4 voice channels in stereo or as a monaural 8 voice channels.
+The flag PSG_ST controls how the output of the PSG sound chips are mixed. If clear (0), the PSGs will be mixed for monaural output (both will go to both left and right channels). If set (1), the left PSG will go to the left channel, and the right PSG will go to the right channel. This allows a program to use the PSGs as either independent 4 voice channels in stereo or as a monaural 8 voice channels.
 
-The flag SID\_ST controls how the output of the SID devices are mixed. If clear (0), the SIDs will be mixed for monaural output (both will go to both left and right channels). If set (1), the left SID will go to the left channel, and the right SID will go to the right channel. This allows a program to use the SIDs as either independent 3 voice channels in stereo or as a monaural 6 voice channels.
+The flag SID_ST controls how the output of the SID devices are mixed. If clear (0), the SIDs will be mixed for monaural output (both will go to both left and right channels). If set (1), the left SID will go to the left channel, and the right SID will go to the right channel. This allows a program to use the SIDs as either independent 3 voice channels in stereo or as a monaural 6 voice channels.
 
 For the PC speaker, there is the BUZZ flag. By toggling BUZZ, a program can tweak the speaker and make a noise.
 
-\begin{note}
-    CAP\_EN is only on the \fk. If set, it enables the RGB LED for the shift lock key. It is ignored on the \jr.
-    Likewise, the \fk\ does not have a built-in buzzer, so BUZZ is ignored on the \fk. The SID\_ST flag is also available on the \fk\ only. The same functionality is provided by jumpers on the \fjr\ board.
-\end{note}
+```{note}
+CAP_EN is only on the F256k. If set, it enables the RGB LED for the shift lock key. It is ignored on the F256.
+Likewise, the F256k does not have a built-in buzzer, so BUZZ is ignored on the F256k. The SID_ST flag is also available on the F256k only. The same functionality is provided by jumpers on the F256jr board.
+```
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|} \hline
@@ -49,11 +52,13 @@ For the PC speaker, there is the BUZZ flag. By toggling BUZZ, a program can twea
     \caption{LED Flash Rates}
     \label{tab:led_rates}
 \end{table}
+-->
 
-\section*{Software Reset}
+## Software Reset
 
-A program can trigger a system reset. This can be done by writing the value \verb+0xDE+ to \verb+0xD6A2+ and the value \verb+AD+ to \verb+0xD6A3+ to validate that a reset is really intended (see table:~\ref{tab:sys_reset}), setting the most significant bit (RESET) of \verb+0xD6A0+, and then clearing the RESET bit to actually trigger the reset.
+A program can trigger a system reset. This can be done by writing the value `0xDE` to `0xD6A2` and the value `AD` to `0xD6A3` to validate that a reset is really intended (see table: {numref}`%s <tab:sys_reset>`), setting the most significant bit (RESET) of `0xD6A0`, and then clearing the RESET bit to actually trigger the reset.
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
@@ -65,11 +70,13 @@ A program can trigger a system reset. This can be done by writing the value \ver
     \caption{System Reset}
     \label{tab:sys_reset}
 \end{table}
+-->
 
-\section*{Random Numbers}
+## Random Numbers
 
-The \jr\ has a built-in pseudo-random number generator that produces 16-bit random numbers (see table:~\ref{tab:rng_reg}). To use the random number generator, a program just sets the enable flag and then reads the random numbers from RNDL and RNDH (0xD6A4 and 0xD6A5). The program can set the seed value to better randomize the numbers by storing a seed value in those same locations and then toggling SEED\_LD (set to load the seed value then reclear).
+The F256 has a built-in pseudo-random number generator that produces 16-bit random numbers (see table: {numref}`%s <tab:rng_reg>`). To use the random number generator, a program just sets the enable flag and then reads the random numbers from RNDL and RNDH (0xD6A4 and 0xD6A5). The program can set the seed value to better randomize the numbers by storing a seed value in those same locations and then toggling SEED_LD (set to load the seed value then reclear).
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
@@ -87,21 +94,24 @@ The \jr\ has a built-in pseudo-random number generator that produces 16-bit rand
     \caption{Random Number Generator}
     \label{tab:rng_reg}
 \end{table}
+-->
 
-\begin{description}
-    \item[ENABLE] set to turn on the random number generator
+ENABLE
+: set to turn on the random number generator
 
-    \item[SEED\_LD] set to load a value stored in SEEDL and SEEDH as the seed value for the random number generator
+SEED_LD
+: set to load a value stored in SEEDL and SEEDH as the seed value for the random number generator
 
-    \item[RNDL and RNDH] read 16-bit random numbers from these registers when the random number generator is enabled
-\end{description}
+RNDL and RNDH
+: read 16-bit random numbers from these registers when the random number generator is enabled
 
-\section*{Machine ID and Version Information}
+## Machine ID and Version Information
 
-Nine registers are set aside to identify the machine, the version of the printed circuit board, and the version of the FPGA. See table~\ref{tab:machine_id_ver} for the various registers. All the registers are read-only, and only the chip information will change over the course of the machine's life span. The machine ID contains a four-bit code that is common between all the Foenix machines (see table~\ref{tab:machine_ids}).
+Nine registers are set aside to identify the machine, the version of the printed circuit board, and the version of the FPGA. See table {numref}`%s <tab:machine_id_ver>` for the various registers. All the registers are read-only, and only the chip information will change over the course of the machine's life span. The machine ID contains a four-bit code that is common between all the Foenix machines (see table {numref}`%s <tab:machine_ids>`).
 
-For the \jr, the machine ID will be 0x02. For the \fk, the machine ID will be 0x12.
+For the F256, the machine ID will be 0x02. For the F256k, the machine ID will be 0x12.
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
@@ -127,7 +137,9 @@ For the \jr, the machine ID will be 0x02. For the \fk, the machine ID will be 0x
     \caption{Machine ID and Versions}
     \label{tab:machine_id_ver}
 \end{table}
+-->
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|} \hline
@@ -150,3 +162,4 @@ For the \jr, the machine ID will be 0x02. For the \fk, the machine ID will be 0x
     \caption{Machine IDs}
     \label{tab:machine_ids}
 \end{table}
+-->

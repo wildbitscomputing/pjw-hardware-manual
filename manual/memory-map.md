@@ -1,5 +1,6 @@
-\chapter{Memory Maps}
+# Memory Maps
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|l|} \hline
@@ -17,7 +18,9 @@
     \caption{System Memory Map for the \jr}
     \label{tab:sys_mem_map}
 \end{table}
+-->
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|l|} \hline
@@ -45,7 +48,9 @@
     \caption{CPU Memory Map for the \jr\ (Banks 0--3)}
     \label{tab:cpu_mem_map}
 \end{table}
+-->
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|l|} \hline
@@ -69,9 +74,12 @@
     \caption{CPU Memory Map for the \jr\ (Banks 4--7)}
     \label{tab:cpu_mem_map_4_7}
 \end{table}
+-->
 
-\input{io_page_0_tab.tex}
+```{include} io-page-0-tab.md
+```
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|l|l|} \hline
@@ -87,3 +95,4 @@
     \caption{Memory Map for I/O Page 1}
     \label{tab:map_io_1}
 \end{table}
+-->

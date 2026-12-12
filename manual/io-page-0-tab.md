@@ -1,3 +1,4 @@
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|l|l|} \hline
@@ -27,7 +28,9 @@
         \label{tab:io_page_0}
     \end{center}
 \end{table}
+-->
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|l|l|} \hline
@@ -55,3 +58,4 @@
         \label{tab:io_page_0_1}
     \end{center}
 \end{table}
+-->

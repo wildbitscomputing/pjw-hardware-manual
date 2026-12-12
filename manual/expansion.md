@@ -1,8 +1,8 @@
-\chapter{Expansion Connector}
+# Expansion Connector
 
+The F256 includes a PCIe x1 style expansion connector. This expansion connector is designed to support both RAM expansion and game style ROM cartridges. The pin assignments for the expansion connector can be seen in figure {numref}`%s <fig:port_expansion>`, while the size information for the card itself can be seen in figure {numref}`%s <fig:port_expan_size>`.
 
-The \jr\ includes a PCIe x1 style expansion connector. This expansion connector is designed to support both RAM expansion and game style ROM cartridges. The pin assignments for the expansion connector can be seen in figure~\ref{fig:port_expansion}, while the size information for the card itself can be seen in figure~\ref{fig:port_expan_size}.
-
+<!--
 \begin{figure}[ht]
     \begin{center}
         \includegraphics[scale=0.65]{images/f256_port_expansion.pdf}
@@ -10,7 +10,9 @@ The \jr\ includes a PCIe x1 style expansion connector. This expansion connector 
     \caption{Expansion Port}
     \label{fig:port_expansion}
 \end{figure}
+-->
 
+<!--
 \begin{figure}[ht]
     \begin{center}
         \includegraphics[width=6in]{images/pci.png}
@@ -18,6 +20,7 @@ The \jr\ includes a PCIe x1 style expansion connector. This expansion connector 
     \caption{Expansion Port Physical Size}
     \label{fig:port_expan_size}
 \end{figure}
+-->
 
 % \begin{table}[ht]
 %     \begin{center}
