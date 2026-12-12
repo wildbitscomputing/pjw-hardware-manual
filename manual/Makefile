@@ -4,10 +4,10 @@ SPHINXOPTS ?=
 .PHONY: html pdf clean
 
 html:
-	$(SPHINXBUILD) -M html . .build $(SPHINXOPTS)
+	$(SPHINXBUILD) -M html source .build -c . $(SPHINXOPTS)
 
 pdf:
-	$(SPHINXBUILD) -M latexpdf . .build $(SPHINXOPTS)
+	$(SPHINXBUILD) -M latexpdf source .build -c . $(SPHINXOPTS)
 
 clean:
-	$(SPHINXBUILD) -M clean . .build
+	$(SPHINXBUILD) -M clean source .build -c .
