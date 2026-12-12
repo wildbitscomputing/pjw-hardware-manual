@@ -1,9 +1,10 @@
-\chapter{Miscellaneous Features of TinyVicky}
+# Miscellaneous Features of TinyVicky
 
-\section*{DIP Switches}
+## DIP Switches
 
-\jr\ has eight DIP switches on the board, which can be used to configure various options. The DIP switches are present on a single register (see table:~\ref{tab:dip_reg}). The DIP switches ground their signals when placed in their ``on'' positions. So a true or asserted value is 0, while the false or de-asserted value is 1.
+F256 has eight DIP switches on the board, which can be used to configure various options. The DIP switches are present on a single register (see table: {numref}`%s <tab:dip_reg>`). The DIP switches ground their signals when placed in their "on" positions. So a true or asserted value is 0, while the false or de-asserted value is 1.
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|} \hline
@@ -14,22 +15,26 @@
     \caption{DIP Switch Register}
     \label{tab:dip_reg}
 \end{table}
+-->
 
 There are five fields of switches:
-\begin{description}
-    \item[GAMMA] this is a dedicated switch to indicate if gamma correction should be turned on (0) or not (1)
 
-    \item[USER0, USER1, USER2] these three switches are reserved for use by the operating system or programs. On is 0, off is 1.
+GAMMA
+: this is a dedicated switch to indicate if gamma correction should be turned on (0) or not (1)
 
-    \item[BOOT] these four switches provide information to the operating system for boot options.
-\end{description}
+USER0, USER1, USER2
+: these three switches are reserved for use by the operating system or programs. On is 0, off is 1.
 
-\section*{The Border}
+BOOT
+: these four switches provide information to the operating system for boot options.
 
-The \jr's display can have a border, which overlays all the other display elements. The border can have any color which TinyVicky can display, and can have a width from 0 to 31 pixels. The border can also be turned off, leaving the full display for graphics or text.
+## The Border
 
-When using graphics modes, the border simply hides the graphics elements underneath it. For text mode, things are a little different. The text display will be shifted so that the character at $(0, 0)$ is still the upper-left character. The layout of the text and color matrixes do not change, however. Cells that are under the right side or bottom of the border will still be in the matrixes but will not be displayed. Another way to put it is that, if the text resolution is 80 characters wide, it will remain 80 characters per line even if the border is on and only 76 characters are displayed.
+The F256's display can have a border, which overlays all the other display elements. The border can have any color which TinyVicky can display, and can have a width from 0 to 31 pixels. The border can also be turned off, leaving the full display for graphics or text.
 
+When using graphics modes, the border simply hides the graphics elements underneath it. For text mode, things are a little different. The text display will be shifted so that the character at (0, 0) is still the upper-left character. The layout of the text and color matrixes do not change, however. Cells that are under the right side or bottom of the border will still be in the matrixes but will not be displayed. Another way to put it is that, if the text resolution is 80 characters wide, it will remain 80 characters per line even if the border is on and only 76 characters are displayed.
+
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
@@ -45,27 +50,34 @@ When using graphics modes, the border simply hides the graphics elements underne
     \caption{Border Registers}
     \label{tab:brdr_reg}
 \end{table}
+-->
 
-\begin{description}
-    \item[ENABLE] when set (1), the border will be displayed
+ENABLE
+: when set (1), the border will be displayed
 
-    \item[SCROLL\_X] the number of pixels the border should be shifted in the horizontal direction
+SCROLL_X
+: the number of pixels the border should be shifted in the horizontal direction
 
-    \item[BRDR\_BLUE] the amount of blue in the border (0 = none, 255 = maximum amount)
+BRDR_BLUE
+: the amount of blue in the border (0 = none, 255 = maximum amount)
 
-    \item[BRDR\_GREEN] the amount of green in the border (0 = none, 255 = maximum amount)
+BRDR_GREEN
+: the amount of green in the border (0 = none, 255 = maximum amount)
 
-    \item[BRDR\_RED] the amount of red in the border (0 = none, 255 = maximum amount)
+BRDR_RED
+: the amount of red in the border (0 = none, 255 = maximum amount)
 
-    \item[SIZE\_X] the width of the left and right sides of the border in pixels (from 0 to 31)
+SIZE_X
+: the width of the left and right sides of the border in pixels (from 0 to 31)
 
-    \item[SIZE\_Y] the height of top and bottom of the border in pixels (from 0 to 31)
-\end{description}
+SIZE_Y
+: the height of top and bottom of the border in pixels (from 0 to 31)
 
-\section*{Background Color}
+## Background Color
 
-In text mode, the background color is determined by the color matrix and the text color LUTs. For the graphics modes, however, a background color is specified separately. There are three registers to specify the background color's red, green, and blue components (see table:~\ref{tab:back_reg}). This is the color that will be displayed in graphics modes, if all the layers specify that a given pixel has the color 0 (which is always the transparent pixel color).
+In text mode, the background color is determined by the color matrix and the text color LUTs. For the graphics modes, however, a background color is specified separately. There are three registers to specify the background color's red, green, and blue components (see table: {numref}`%s <tab:back_reg>`). This is the color that will be displayed in graphics modes, if all the layers specify that a given pixel has the color 0 (which is always the transparent pixel color).
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
@@ -78,11 +90,13 @@ In text mode, the background color is determined by the color matrix and the tex
     \caption{Background Color Registers}
     \label{tab:back_reg}
 \end{table}
+-->
 
-\section*{Line Interrupt and Beam Position}
+## Line Interrupt and Beam Position
 
-TinyVicky can trigger a SOL interrupt (see table:~\ref{tab:int_group_0}) when the display has reached a given raster line. This can be useful for split-screen style effects or other programming tricks that work off of partitioning the screen into separate areas. To use this feature, a program would enable the line interrupt and set a register to the number of the line on the screen when the interrupt should be triggered. In addition to setting a line interrupt, there are two 12-bit registers that allow the program to see what line and column is TinyVicky is currently drawing. The addresses for all these registers overlap. The line interrupt registers are write-only, and the current beam position registers are read only (see table:~\ref{tab:lint_reg})
+TinyVicky can trigger a SOL interrupt (see table: {numref}`%s <tab:int_group_0>`) when the display has reached a given raster line. This can be useful for split-screen style effects or other programming tricks that work off of partitioning the screen into separate areas. To use this feature, a program would enable the line interrupt and set a register to the number of the line on the screen when the interrupt should be triggered. In addition to setting a line interrupt, there are two 12-bit registers that allow the program to see what line and column is TinyVicky is currently drawing. The addresses for all these registers overlap. The line interrupt registers are write-only, and the current beam position registers are read only (see table: {numref}`%s <tab:lint_reg>`)
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
@@ -101,23 +115,27 @@ TinyVicky can trigger a SOL interrupt (see table:~\ref{tab:int_group_0}) when th
     \caption{Line Interrupt and Beam Position Registers}
     \label{tab:lint_reg}
 \end{table}
+-->
 
-\begin{description}
-    \item[ENABLE] if set (1), TinyVicky will trigger line interrupts (write only)
+ENABLE
+: if set (1), TinyVicky will trigger line interrupts (write only)
 
-    \item[LINT\_L] the line number (12 bits) on which to trigger the next line interrupt (write only). The top of the display is line 0, and the bottom of the screen is 400 for $320 \times 200$ mode, and 480 for $320 \times 240$ mode.
+LINT_L
+: the line number (12 bits) on which to trigger the next line interrupt (write only). The top of the display is line 0, and the bottom of the screen is 400 for 320 × 200 mode, and 480 for 320 × 240 mode.
 
-    \item[RAST\_COL] the number (12 bits) of the current pixel being drawn (read only)
+RAST_COL
+: the number (12 bits) of the current pixel being drawn (read only)
 
-    \item[RAST\_ROW] the number (12 bits) of the current line being drawn (read only)
-\end{description}
+RAST_ROW
+: the number (12 bits) of the current line being drawn (read only)
 
-\example{Changing Border with the Line}
+### Example: Changing Border with the Line
+
 In this example, we will play with a split-screen style effect changing the color of the border so that the top and bottom borders are blue while the left and right borders are red. To do this, we will use the line interrupt twice for each frame: once when we are on the line just below the last line of the top border, and once when we are on the first line of the bottom border.
 
-To make this work, the example has a single \verb+state+ variable, which will track which color border is being rendered. It will enable the line interrupt, and then set the line number to wait for. When that interrupt comes in, it will check the state variable, setting the border color and new line number based on \verb+state+. It will also flip \verb+state+ to the other value (0 or 1).
+To make this work, the example has a single `state` variable, which will track which color border is being rendered. It will enable the line interrupt, and then set the line number to wait for. When that interrupt comes in, it will check the state variable, setting the border color and new line number based on `state`. It will also flip `state` to the other value (0 or 1).
 
-\begin{verbatim}
+```
 INT_PEND_0 = $D660              ; Pending register for interrupts 0 - 7
 INT_PEND_1 = $D661              ; Pending register for interrupts 8 - 15
 INT_MASK_0 = $D66C  			; Mask register for interrupts 0 - 7
@@ -272,18 +290,19 @@ return:     pla
             pla
             rti
             .pend
-\end{verbatim}
+```
 
-\section*{Gamma Correction}
-\label{sec:gamma}
+(sec:gamma)=
+## Gamma Correction
 
-TinyVicky has the ability to apply gamma correction to the video signal. This allows users to adjust their images to match their monitors. Activating gamma correction is done by setting the GAMMA flag in the Vicky master control register (see table:~\ref{tab:vky_master_ctrl_reg}). When enabled, colors will be adjusted through the gamma look up tables. There are three tables: blue is at 0xC000, green is at 0xC400, and red is at 0xC800.
+TinyVicky has the ability to apply gamma correction to the video signal. This allows users to adjust their images to match their monitors. Activating gamma correction is done by setting the GAMMA flag in the Vicky master control register (see table: {numref}`%s <tab:vky_master_ctrl_reg>`). When enabled, colors will be adjusted through the gamma look up tables. There are three tables: blue is at 0xC000, green is at 0xC400, and red is at 0xC800.
 
-The way that the gamma look up tables work is very straight forward. When drawing a pixel, the separate color components are used as indexes into their respective gamma LUTs, and the value in the LUT is used as the new component value. For instance, if a pixel's color is $(r, g, b)$, then the new color is:
-\begin{verbatim}
+The way that the gamma look up tables work is very straight forward. When drawing a pixel, the separate color components are used as indexes into their respective gamma LUTs, and the value in the LUT is used as the new component value. For instance, if a pixel's color is (*r*, *g*, *b*), then the new color is:
+
+```
     r_corrected = gamma_red[r]
     g_corrected = gamma_green[g]
     b_corrected = gamma_blue[b]
-\end{verbatim}
+```
 
 On power up, TinyVicky sets up a default gamma correction of 1.8, although software (either the user's program or the operating system) has to turn on gamma correction to use it.

@@ -1,8 +1,9 @@
-\chapter{Integer Math Coprocessor}
-\label{sec:int_math_copro}
+(sec:int_math_copro)=
+# Integer Math Coprocessor
 
-The \jr\ includes a built-in math coprocessor for integer math. This coprocessor provides fast 16-bit unsigned multiplication and division. As well as a 32-bit adder. The use of this coprocessor is straightforward: both operands are written to the appropriate registers and then the result is read for the corresponding answer register. The math units are completely separate blocks using separate registers, so they function independently of each other.
+The F256 includes a built-in math coprocessor for integer math. This coprocessor provides fast 16-bit unsigned multiplication and division. As well as a 32-bit adder. The use of this coprocessor is straightforward: both operands are written to the appropriate registers and then the result is read for the corresponding answer register. The math units are completely separate blocks using separate registers, so they function independently of each other.
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|} \hline
@@ -20,7 +21,9 @@ The \jr\ includes a built-in math coprocessor for integer math. This coprocessor
     \caption{Unsigned Multiplication Registers}
     \label{tab:math_mult_reg}
 \end{table}
+-->
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|} \hline
@@ -38,7 +41,9 @@ The \jr\ includes a built-in math coprocessor for integer math. This coprocessor
     \caption{Unsigned Division Registers}
     \label{tab:math_div_reg}
 \end{table}
+-->
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|} \hline
@@ -60,3 +65,4 @@ The \jr\ includes a built-in math coprocessor for integer math. This coprocessor
     \caption{Unsigned 32-bit Addition Registers}
     \label{tab:math_add_reg}
 \end{table}
+-->

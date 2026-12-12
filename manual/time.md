@@ -1,17 +1,16 @@
-\chapter{Tracking Time}
+# Tracking Time
 
-\section*{Interval Timers}
+## Interval Timers
 
-The \jr\ provides two 24-bit timers. The two timers work on different clocks: timer 0 works off the video dot clock (25.175 MHz), while timer 1 works off the start-of-frame timing (either 60 Hz or 70 Hz, depending on the resolution). The timers have a few features in how they time things:
+The F256 provides two 24-bit timers. The two timers work on different clocks: timer 0 works off the video dot clock (25.175 MHz), while timer 1 works off the start-of-frame timing (either 60 Hz or 70 Hz, depending on the resolution). The timers have a few features in how they time things:
 
-\begin{itemize}
-    \item they can count up from 0 or down from a starting value
+- they can count up from 0 or down from a starting value
 
-    \item they can be set to trigger an interrupt on a specific value
+- they can be set to trigger an interrupt on a specific value
 
-    \item they can either reload a start value or reset the value to 0 on reaching the target value
-\end{itemize}
+- they can either reload a start value or reset the value to 0 on reaching the target value
 
+<!--
 \begin{table}[ht]
     \begin{center}
         \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
@@ -46,35 +45,44 @@ The \jr\ provides two 24-bit timers. The two timers work on different clocks: ti
     \caption{Timer Registers}
     \label{tab:timer_reg}
 \end{table}
+-->
 
 There are five registers for each timer:
-\begin{description}
-    \item[CTR] the master control register for the timer. There are five flags:
-        \begin{description}
-            \item[UP] if set, the timer will count up. If clear, it will count down.
 
-            \item[CLR] if set, the timer will reset to 0
+CTR
+: the master control register for the timer. There are five flags:
 
-            \item[LD] if set, the timer will be set to the last value written to VAL
+   UP
+   : if set, the timer will count up. If clear, it will count down.
 
-            \item[EN] if set, the timer will count clock ticks
-        \end{description}
+   CLR
+   : if set, the timer will reset to 0
 
-    \item[STAT] this register (read on the same address as CTR) has just one flag EQ, which indicates if the timer has reached the target value
+   LD
+   : if set, the timer will be set to the last value written to VAL
 
-    \item[VAL] when read, gives the current value of the timer. When written, sets the value to use when loading the timer.
+   EN
+   : if set, the timer will count clock ticks
 
-    \item[CMP\_CTR] this register contains two flags to control what happens when the target value is reached. When RECLR is set, the timer will return to 0 on reaching the target value. When RELD is set, the timer will be set to the last value written to VAL.
+STAT
+: this register (read on the same address as CTR) has just one flag EQ, which indicates if the timer has reached the target value
 
-    \item[CMP] this register contains the target value for comparison
-\end{description}
+VAL
+: when read, gives the current value of the timer. When written, sets the value to use when loading the timer.
 
-\section*{Real Time Clock}
+CMP_CTR
+: this register contains two flags to control what happens when the target value is reached. When RECLR is set, the timer will return to 0 on reaching the target value. When RELD is set, the timer will be set to the last value written to VAL.
 
-For programs needing to keep track of time, \jr\ provides a real time clock chip (RTC), the bq4802. This chip, keeps track of the year (including century), month, day, hour (in 12 or 24 hour mode), minute, and second. The coin cell battery on the \jr\ motherboard is to provide power to the RTC so it can continue tracking time even when the \jr\ is turned off or unplugged. Additionally, the RTC can send interrupts to the CPU, either periodically or at a specific time.
+CMP
+: this register contains the target value for comparison
+
+## Real Time Clock
+
+For programs needing to keep track of time, F256 provides a real time clock chip (RTC), the bq4802. This chip, keeps track of the year (including century), month, day, hour (in 12 or 24 hour mode), minute, and second. The coin cell battery on the F256 motherboard is to provide power to the RTC so it can continue tracking time even when the F256 is turned off or unplugged. Additionally, the RTC can send interrupts to the CPU, either periodically or at a specific time.
 
 The RTC is relatively straightforward to use, but one potentially tricky thing to keep in mind is that there is a specific procedure to follow when reading or writing the date-time. As well as the registers the CPU can access, the RTC has internal registers which are constantly updating as time progresses. Normally, the internal registers update their external counterparts, but this should not be allowed to happen while the CPU is getting or setting the externally facing registers. So, to access the external registers, the program must first disable the automatic updates to the external registers. Then it can read or write the external registers. Then it can re-enable the automatic updates. If the program has changed the registers, when updates are re-enabled the data in the external registers will be sent to the internal registers in one action. This keeps the time information consistent.
 
+<!--
 \begin{table}[ht]
 	\begin{center}
 		\begin{tabular}{| c | c | c || c | c | c | c | c | c | c | c |} \hline
@@ -100,44 +108,55 @@ The RTC is relatively straightforward to use, but one potentially tricky thing t
 	\caption{Real Time Clock Registers}
 	\label{tab:rtc_registers}
 \end{table}
+-->
 
-There are 16 registers for the RTC (see table~\ref{tab:rtc_registers}). There is a register each for century, year, month, day of the week ({\it i.e.} Sunday-Saturday), day, hour, minute, and second. Each one is expressed in binary-coded-decimal, meaning the lower four bits are the ones digit (0-9), and the upper bits are the 10s digit. In most cases, the upper digit is limited ({\it e.g.} seconds and minutes can only have 0-5 as the tens digit). For seconds, minutes, hours, and day there is a separate alarm register, which will be described later. Finally, there are the four registers for rates, enabled, flags, and control:
+There are 16 registers for the RTC (see table {numref}`%s <tab:rtc_registers>`). There is a register each for century, year, month, day of the week (*i.e.* Sunday-Saturday), day, hour, minute, and second. Each one is expressed in binary-coded-decimal, meaning the lower four bits are the ones digit (0-9), and the upper bits are the 10s digit. In most cases, the upper digit is limited (*e.g.* seconds and minutes can only have 0-5 as the tens digit). For seconds, minutes, hours, and day there is a separate alarm register, which will be described later. Finally, there are the four registers for rates, enabled, flags, and control:
 
 The Enables register has four separate enable bits:
-\begin{description}
-    \item[AIE] if set (1), the alarm interrupt will be enabled. The RTC will raise an interrupt when the current time matches the time specified in the alarm registers.
 
-    \item[PIE] if set (1), the RTC will raise an interrupt periodically, where the period is specified by the RS field.
+AIE
+: if set (1), the alarm interrupt will be enabled. The RTC will raise an interrupt when the current time matches the time specified in the alarm registers.
 
-    \item[PWRIE] if set (1), the RTC will raise an interrupt on a power failure (not relevant to the \jr).
+PIE
+: if set (1), the RTC will raise an interrupt periodically, where the period is specified by the RS field.
 
-    \item[ABE] if set (1), the RTC will allow alarm interrupts when on battery backup (not relevant to the \jr).
-\end{description}
+PWRIE
+: if set (1), the RTC will raise an interrupt on a power failure (not relevant to the F256).
+
+ABE
+: if set (1), the RTC will allow alarm interrupts when on battery backup (not relevant to the F256).
 
 The Flags register has four separate flags, which generally reflect why an interrupt was raised:
-\begin{description}
-    \item[AF] if set (1), the alarm was triggered
 
-    \item[PF] if set (1), the periodic interrupt was triggered
+AF
+: if set (1), the alarm was triggered
 
-    \item[PWRF] if set (1), the power failure interrupt was triggered
+PF
+: if set (1), the periodic interrupt was triggered
 
-    \item[BVF] if set (1), the battery voltage is within safe range. If clear (0), the battery voltage is low, and the time may be invalid.
-\end{description}
+PWRF
+: if set (1), the power failure interrupt was triggered
+
+BVF
+: if set (1), the battery voltage is within safe range. If clear (0), the battery voltage is low, and the time may be invalid.
 
 The Control register has four bits which change how the RTC operates:
-\begin{description}
-    \item[UTI] if set (1), the update of the externally facing registers by the internal timers is inhibited. In order to read or write those registers, the program must first set UTI and then clear it when done.
 
-    \item[STOP] this bit allows for a battery saving feature. If it is clear (0) before the system is powered down, it will avoid draining the battery and may stop tracking the time. If it is set (1), it will keep using the battery as long as possible.
+UTI
+: if set (1), the update of the externally facing registers by the internal timers is inhibited. In order to read or write those registers, the program must first set UTI and then clear it when done.
 
-    \item[12/24] sets whether the RTC is using 12 or 24 hour accounting.
+STOP
+: this bit allows for a battery saving feature. If it is clear (0) before the system is powered down, it will avoid draining the battery and may stop tracking the time. If it is set (1), it will keep using the battery as long as possible.
 
-    \item[DSE] if set (1), daylight savings is in effect.
-\end{description}
+12/24
+: sets whether the RTC is using 12 or 24 hour accounting.
 
-The Rates register controls the watchdog timer and the periodic interrupt. The watchdog timer is not really relevant to the \jr, but it monitors for activity and raises an interrupt if activity has not been seen within a certain amount of time (specified by the WD field). The periodic interrupt will be raised repeatedly, the period of which is set by the RS field (see table~\ref{tab:rtc_rs}).
+DSE
+: if set (1), daylight savings is in effect.
 
+The Rates register controls the watchdog timer and the periodic interrupt. The watchdog timer is not really relevant to the F256, but it monitors for activity and raises an interrupt if activity has not been seen within a certain amount of time (specified by the WD field). The periodic interrupt will be raised repeatedly, the period of which is set by the RS field (see table {numref}`%s <tab:rtc_rs>`).
+
+<!--
 \begin{table}[ht]
 	\begin{center}
 		\begin{tabular}{| c | c | c | c | c |} \hline
@@ -163,13 +182,15 @@ The Rates register controls the watchdog timer and the periodic interrupt. The w
 	\caption{RTC Periodic Interrupt Rates}
 	\label{tab:rtc_rs}
 \end{table}
+-->
 
-\example{Display the Time}
-In this example, we will read the time from the real time clock chip and print it out to the screen in {\it hh:mm:ss} format. The basic procedure is fairly simple: first the code disables the update of the transfer registers, then the code reads the hours and prints them, then the code reads the minutes and prints them, then the code fetches the seconds and prints them. Finally, the code re-enables the update of the transfer registers by dropping the UTI flag.
+### Example: Display the Time
+
+In this example, we will read the time from the real time clock chip and print it out to the screen in *hh:mm:ss* format. The basic procedure is fairly simple: first the code disables the update of the transfer registers, then the code reads the hours and prints them, then the code reads the minutes and prints them, then the code fetches the seconds and prints them. Finally, the code re-enables the update of the transfer registers by dropping the UTI flag.
 
 NOTE: This code resets the MMU I/O page to 0 before it tries to read from the clock chip. This is just to allow for the possibility of the kernel routines changing the I/O page without restoring it to 0.
 
-\begin{verbatim}
+```
 ok_cint = $FF81							; OpenKernal call to initialize the screen
 ok_cout = $FFD2							; OpenKernal call to print the character code in A
 
@@ -216,11 +237,11 @@ start:      jsr ok_cint                 ; Initialize the text screen
             lda RTC_CTRL                ; Reenable the update of the registers
             and #~RTC_UTI
             sta RTC_CTRL
-\end{verbatim}
+```
 
-\nopagebreak[1] Since the time registers of the clock chip are encoded in binary-coded-decimal, printing is relatively straightforward, and is handled by a simple \verb+putbcd+ subroutine:
+Since the time registers of the clock chip are encoded in binary-coded-decimal, printing is relatively straightforward, and is handled by a simple `putbcd` subroutine:
 
-\begin{verbatim}
+```
 ;
 ; Print a BCD number to the screen
 ;
@@ -243,4 +264,4 @@ putbcd:     pha                         ; Save the number
             jsr ok_cout                 ; And print
 
             rts
-\end{verbatim}
+```
