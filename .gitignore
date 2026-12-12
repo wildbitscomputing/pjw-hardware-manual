@@ -1,2 +1,4 @@
-docs/*.docx
-*.hex
+.DS_Store
+manual/.build/
+.venv/
+__pycache__/
