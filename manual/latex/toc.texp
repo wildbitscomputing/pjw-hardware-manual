@@ -1,0 +1,41 @@
+% Table of contents styling
+
+\usepackage{tocloft}
+
+% Disable Sphinx's ToC hook
+\renewcommand{\sphinxtableofcontentshook}{}
+
+% Draw the "Contents" title between a heavy upper rule and a thin lower rule
+\setlength{\cftbeforetoctitleskip}{0pt}
+\renewcommand{\cfttoctitlefont}{%
+  \color{midnightblue}\par\noindent\rule{\linewidth}{1.2pt}\par
+  \vspace{0.4em}\hfill\sffamily\bfseries\Huge
+}
+\renewcommand{\cftaftertoctitle}{%
+  \par\vspace{0.4em}\noindent\rule{\linewidth}{0.4pt}\par
+  \vspace{1em}%
+}
+
+\setlength{\cftbeforechapskip}{0.8em}
+
+% Semibold sans chapter entries
+\renewcommand{\cftchapfont}{\color{midnightblue}\sffamily\fontseries{sb}\selectfont}
+\renewcommand{\cftchappagefont}{\color{midnightblue}\sffamily\fontseries{sb}\selectfont}
+\renewcommand{\cftsecfont}{\color{midnightblue}}
+\renewcommand{\cftsecpagefont}{\color{midnightblue}}
+\renewcommand{\cftsubsecfont}{\color{midnightblue}}
+\renewcommand{\cftsubsecpagefont}{\color{midnightblue}}
+
+% Right-aligned page number column
+\cftsetpnumwidth{2em}
+\renewcommand{\cftpnumalign}{r}
+
+% "Chapter N:" prefixes, with enough room for the widest
+\renewcommand{\cftchappresnum}{\chaptername\ }
+\renewcommand{\cftchapaftersnum}{:}
+\setlength{\cftchapnumwidth}{6.1em}
+
+% Dotted lines for every entry
+\renewcommand{\cftchapleader}{{\color{riverblue}\cftdotfill{\cftdotsep}}}
+\renewcommand{\cftsecleader}{{\color{riverblue}\cftdotfill{\cftdotsep}}}
+\renewcommand{\cftsubsecleader}{{\color{riverblue}\cftdotfill{\cftdotsep}}}
