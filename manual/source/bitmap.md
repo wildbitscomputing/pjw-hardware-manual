@@ -3,31 +3,25 @@
 
 TinyVicky allows for three full screen bitmaps to be displayed at once. These bitmaps are either 320 × 200 or 320 × 240, depending on the value of the CLK_70 bit of the master control register. A bitmap's pixel data contains either 64,000 bytes, or 76,800 bytes of data. In both cases, the pixel data is arranged from left to right and top to bottom. The first 320 bytes are the pixels of the first line (with the first pixel being the left-most). The second 320 bytes are the second line, and so on. Additionally, the bitmaps can independently use any of the four graphics CLUTs to specify the colors for those indexes. TinyVicky provides registers for each bitmap set the CLUT and the address of the bitmap:
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
-            Address & R/W & Bitmap & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\ \hline\hline
-            \verb+0xD100+ & R/W & \multirow{4}{*}{0} & \multicolumn{5}{|c|}{---} & \multicolumn{2}{|c|}{CLUT} & ENABLE \\\cline{1-2}\cline{4-11}
-            \verb+0xD101+ & R/W & & AD7 & AD6 & AD5 & AD4 & AD3 & AD2 & AD1 & AD0 \\\cline{1-2}\cline{4-11}
-            \verb+0xD102+ & R/W & & AD15 & AD14 & AD13 & AD12 & AD11 & AD10 & AD9 & AD8 \\\cline{1-2}\cline{4-11}
-            \verb+0xD103+ & R/W & & \multicolumn{5}{|c|}{---} & AD18 & AD17 & AD16 \\ \hline
+```{table} Bitmap Registers
+:name: tab:bm_registers
+:class: cell-spans
 
-            \verb+0xD108+ & R/W & \multirow{4}{*}{1} & \multicolumn{5}{|c|}{---} & \multicolumn{2}{|c|}{CLUT} & ENABLE \\\cline{1-2}\cline{4-11}
-            \verb+0xD109+ & R/W & & AD7 & AD6 & AD5 & AD4 & AD3 & AD2 & AD1 & AD0 \\\cline{1-2}\cline{4-11}
-            \verb+0xD10A+ & R/W & & AD15 & AD14 & AD13 & AD12 & AD11 & AD10 & AD9 & AD8 \\\cline{1-2}\cline{4-11}
-            \verb+0xD10B+ & R/W & & \multicolumn{5}{|c|}{---} & AD18 & AD17 & AD16 \\ \hline
-
-            \verb+0xD110+ & R/W & \multirow{4}{*}{2} & \multicolumn{5}{|c|}{---} & \multicolumn{2}{|c|}{CLUT} & ENABLE \\\cline{1-2}\cline{4-11}
-            \verb+0xD111+ & R/W & & AD7 & AD6 & AD5 & AD4 & AD3 & AD2 & AD1 & AD0 \\\cline{1-2}\cline{4-11}
-            \verb+0xD112+ & R/W & & AD15 & AD14 & AD13 & AD12 & AD11 & AD10 & AD9 & AD8 \\\cline{1-2}\cline{4-11}
-            \verb+0xD113+ & R/W & & \multicolumn{5}{|c|}{---} & AD18 & AD17 & AD16 \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{Bitmap Registers}
-    \label{tab:bm_registers}
-\end{table}
--->
+| Address | R/W | Bitmap | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0xD100` | R/W | 0 | --- | > | > | > | > | CLUT | > | ENABLE |
+| `0xD101` | R/W | ^^ | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `0xD102` | R/W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `0xD103` | R/W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `0xD108` | R/W | 1 | --- | > | > | > | > | CLUT | > | ENABLE |
+| `0xD109` | R/W | ^^ | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `0xD10A` | R/W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `0xD10B` | R/W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `0xD110` | R/W | 2 | --- | > | > | > | > | CLUT | > | ENABLE |
+| `0xD111` | R/W | ^^ | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `0xD112` | R/W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `0xD113` | R/W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+```
 
 ENABLE
 : if set and both graphics and bitmaps are enabled in the Vicky Master Control Register (see table {numref}`%s <tab:vky_master_ctrl_reg>`), then this bitmap will be displayed.

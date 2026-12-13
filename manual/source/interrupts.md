@@ -19,95 +19,74 @@ EDGE
 MASK
 : This register controls whether interrupts asserted by the devices will trigger an IRQ. If an interrupt's flag is set in the MASK register, then the interrupt will be ignored. If the flag is clear, the interrupt being asserted by the device will trigger an IRQ on the processor.
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{|c|c|c|} \hline
-            Group & Address & Name \\ \hline\hline
-            \multirow{4}{*}{0} & 0xD660 & INT\_PENDING\_0 \\ \cline{2-3}
-                               & 0xD664 & INT\_POLARITY\_0 \\ \cline{2-3}
-                               & 0xD668 & INT\_EDGE\_0 \\ \cline{2-3}
-                               & 0xD66C & INT\_MASK\_0 \\ \hline\hline
+```{table} Interrupt Registers
+:name: tab:int_reg
+:class: cell-spans
 
-            \multirow{4}{*}{1} & 0xD661 & INT\_PENDING\_1 \\ \cline{2-3}
-                               & 0xD665 & INT\_POLARITY\_1 \\ \cline{2-3}
-                               & 0xD669 & INT\_EDGE\_1 \\ \cline{2-3}
-                               & 0xD66D & INT\_MASK\_1 \\ \hline\hline
-
-            \multirow{4}{*}{2} & 0xD662 & INT\_PENDING\_2 \\ \cline{2-3}
-                               & 0xD666 & INT\_POLARITY\_2 \\ \cline{2-3}
-                               & 0xD66A & INT\_EDGE\_2 \\ \cline{2-3}
-                               & 0xD66E & INT\_MASK\_2 \\ \hline
-        \end{tabular}
-    \end{center}
-	\caption{Interrupt Registers}
-	\label{tab:int_reg}
-\end{table}
--->
+| Group | Address | Name |
+| :---: | :---: | :---: |
+| 0 | 0xD660 | INT_PENDING_0 |
+| ^^ | 0xD664 | INT_POLARITY_0 |
+| ^^ | 0xD668 | INT_EDGE_0 |
+| ^^ | 0xD66C | INT_MASK_0 |
+| 1 | 0xD661 | INT_PENDING_1 |
+| ^^ | 0xD665 | INT_POLARITY_1 |
+| ^^ | 0xD669 | INT_EDGE_1 |
+| ^^ | 0xD66D | INT_MASK_1 |
+| 2 | 0xD662 | INT_PENDING_2 |
+| ^^ | 0xD666 | INT_POLARITY_2 |
+| ^^ | 0xD66A | INT_EDGE_2 |
+| ^^ | 0xD66E | INT_MASK_2 |
+```
 
 The interrupt controller registers are divided on the F256 into three groups: 0, 1, and 2. Group 0 represents seven of the interrupts: two video interrupts, two PS/2 controller interrupts, two timer interrupts, and the DMA interrupt. Group 1 represents the other interrupts: UART, real time clock, VIA, and the SD card controller. Group 2 represents interrupts used by the IEC serial port. See tables {numref}`%s <tab:int_group_0>`, {numref}`%s <tab:int_group_1>`, and {numref}`%s <tab:int_group_2>` to see how device interrupts are assigned to their groups.
 
 NOTE: Some devices on the F256 have their own interrupt enable flags (separate from the mask flags). For example, the 65C22 VIA has an interrupt enable bit in one of its registers and will not send an interrupt to the F256's interrupt controller if that bit is not enabled. For such devices, the interrupt enable flag on the device must be set and the corresponding mask bit in the interrupt controller must be clear in order for interrupts to be sent to the CPU. Other devices, like VICKY, do not have a separate enable flag. In their case, only their corresponding mask bits must be cleared to enable their interrupts.
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{|c|c|l|} \hline
-            Bit & Name & Purpose \\ \hline\hline
-            \verb+0x01+ & INT\_VKY\_SOF & TinyVicky Start Of Frame interrupt. \\ \hline
-            \verb+0x02+ & INT\_VKY\_SOL & TinyVicky Start Of Line interrupt \\ \hline
-            \verb+0x04+ & INT\_PS2\_KBD & PS/2 keyboard event \\ \hline
-            \verb+0x08+ & INT\_PS2\_MOUSE & PS/2 mouse event \\ \hline
-            \verb+0x10+ & INT\_TIMER\_0 & TIMER0 has reached its target value \\ \hline
-            \verb+0x20+ & INT\_TIMER\_1 & TIMER1 has reached its target value \\ \hline
-            \verb+0x40+ & RESERVED & \\ \hline
-            \verb+0x80+ & Cartridge & Interrupt asserted by the cartidge \\ \hline
-        \end{tabular}
-    \end{center}
-	\caption{Interrupt Group 0 Bit Assignments}
-	\label{tab:int_group_0}
-\end{table}
--->
+```{table} Interrupt Group 0 Bit Assignments
+:name: tab:int_group_0
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{|c|c|l|} \hline
-            Bit & Name & Purpose \\ \hline\hline
-            \verb+0x01+ & INT\_UART & The UART is ready to receive or send data \\ \hline
-            \verb+0x02+ & RESERVED & \\ \hline
-            \verb+0x04+ & RESERVED & \\ \hline
-            \verb+0x08+ & RESERVED & \\ \hline
-            \verb+0x10+ & INT\_RTC & Event from the real time clock chip \\ \hline
-            \verb+0x20+ & INT\_VIA0 & Event from the 65C22 VIA chip \\ \hline
-            \verb+0x40+ & INT\_VIA1 & \fk\ Only: Local keyboard \\ \hline
-            \verb+0x80+ & INT\_SDC\_INS & User has inserted an SD card \\ \hline
-        \end{tabular}
-    \end{center}
-	\caption{Interrupt Group 1 Bit Assignments}
-	\label{tab:int_group_1}
-\end{table}
--->
+| Bit | Name | Purpose |
+| :---: | :---: | --- |
+| `0x01` | INT_VKY_SOF | TinyVicky Start Of Frame interrupt. |
+| `0x02` | INT_VKY_SOL | TinyVicky Start Of Line interrupt |
+| `0x04` | INT_PS2_KBD | PS/2 keyboard event |
+| `0x08` | INT_PS2_MOUSE | PS/2 mouse event |
+| `0x10` | INT_TIMER_0 | TIMER0 has reached its target value |
+| `0x20` | INT_TIMER_1 | TIMER1 has reached its target value |
+| `0x40` | RESERVED |  |
+| `0x80` | Cartridge | Interrupt asserted by the cartidge |
+```
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{|c|c|l|} \hline
-            Bit & Name & Purpose \\ \hline\hline
-            \verb+0x01+ & IEC\_DATA\_i & IEC Data In \\ \hline
-            \verb+0x02+ & IEC\_CLK\_i & IEC Clock In  \\ \hline
-            \verb+0x04+ & IEC\_ATN\_i & IEC ATN In  \\ \hline
-            \verb+0x08+ & IEC\_SREQ\_i & IEC SREQ In  \\ \hline
-            \verb+0x10+ & RESERVED & \\ \hline
-            \verb+0x20+ & RESERVED & \\ \hline
-            \verb+0x40+ & RESERVED & \\ \hline
-            \verb+0x80+ & RESERVED & \\ \hline
-        \end{tabular}
-    \end{center}
-	\caption{Interrupt Group 2 Bit Assignment}
-	\label{tab:int_group_2}
-\end{table}
--->
+```{table} Interrupt Group 1 Bit Assignments
+:name: tab:int_group_1
+
+| Bit | Name | Purpose |
+| :---: | :---: | --- |
+| `0x01` | INT_UART | The UART is ready to receive or send data |
+| `0x02` | RESERVED |  |
+| `0x04` | RESERVED |  |
+| `0x08` | RESERVED |  |
+| `0x10` | INT_RTC | Event from the real time clock chip |
+| `0x20` | INT_VIA0 | Event from the 65C22 VIA chip |
+| `0x40` | INT_VIA1 | F256k Only: Local keyboard |
+| `0x80` | INT_SDC_INS | User has inserted an SD card |
+```
+
+```{table} Interrupt Group 2 Bit Assignment
+:name: tab:int_group_2
+
+| Bit | Name | Purpose |
+| :---: | :---: | --- |
+| `0x01` | IEC_DATA_i | IEC Data In |
+| `0x02` | IEC_CLK_i | IEC Clock In |
+| `0x04` | IEC_ATN_i | IEC ATN In |
+| `0x08` | IEC_SREQ_i | IEC SREQ In |
+| `0x10` | RESERVED |  |
+| `0x20` | RESERVED |  |
+| `0x40` | RESERVED |  |
+| `0x80` | RESERVED |  |
+```
 
 The Start Of Frame (SOF) and Start of Line (SOL) interrupts could use some further explanation. The SOF interrupt is raised at the beginning of the vertical blanking period, when the raster has reached the bottom of the screen and starts to return to the top. This interrupt is raised either 60 times a second or 70 times a second, depending on the value of CLK_70 (see table {numref}`%s <tab:vky_master_ctrl_reg>`), which sets the base resolution of the screen. The SOF interrupt is good for timing updates to graphics (like placement of sprites) to avoid screen tearing. It can also be used for rough timing of events, provided the code takes into account the fact that the timing changes with screen resolution. The Start of Line interrupt is raised when the raster line has reached a target line (see table {numref}`%s <tab:lint_reg>`). When the interrupt is raised, the raster is in the process of drawing the screen and has reached the desired target line.
 
@@ -224,18 +203,13 @@ The POLARITY and EDGE registers work together to control how the interrupt contr
 
 For groups 0 and 1, these registers are really not needed, and they should be left in their default settings. For group 2, these registers will be more useful for recognizing changes to the IEC input lines.
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{|c|c|l|} \hline
-            EDGE & POLARITY & Function \\\hline\hline
-            0    & 0        & Interrupt is triggered if input line is LOW \\\hline
-            0    & 1        & Interrupt is triggered if input line is HIGH \\\hline
-            1    & 0        & Interrupt is triggered when the input transitions from HIGH to LOW \\\hline
-            1    & 1        & Interrupt is triggered when the input transitions from LOW to HIGH \\\hline
-        \end{tabular}
-    \end{center}
-	\caption{Interrupt Polarity and Edge Function}
-	\label{tab:int_pol_edge}
-\end{table}
--->
+```{table} Interrupt Polarity and Edge Function
+:name: tab:int_pol_edge
+
+| EDGE | POLARITY | Function |
+| :---: | :---: | --- |
+| 0 | 0 | Interrupt is triggered if input line is LOW |
+| 0 | 1 | Interrupt is triggered if input line is HIGH |
+| 1 | 0 | Interrupt is triggered when the input transitions from HIGH to LOW |
+| 1 | 1 | Interrupt is triggered when the input transitions from LOW to HIGH |
+```

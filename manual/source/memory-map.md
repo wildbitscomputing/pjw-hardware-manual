@@ -1,98 +1,82 @@
 # Memory Maps
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|l|} \hline
-            Address & Purpose \\ \hline\hline
-            \verb+0x000000+ & \multirow{2}{*}{System RAM for programs, data, and graphics (512 KB)} \\ \cline{1-1}
-            \verb+0x07FFFF+ & \\ \hline
-            \verb+0x080000+ & \multirow{2}{*}{Flash memory (512 KB)} \\ \cline{1-1}
-            \verb+0x0FFFFF+ & \\ \hline
-            \verb+0x100000+ & \multirow{2}{*}{Expansion RAM for programs, and data (256 KB)} \\ \cline{1-1}
-            \verb+0x13FFFF+ & \\ \hline
-            \verb+0x140000+ & \multirow{2}{*}{Reserved} \\ \cline{1-1}
-            \verb+0x1FFFFF+ & \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{System Memory Map for the \jr}
-    \label{tab:sys_mem_map}
-\end{table}
--->
+```{table} System Memory Map for the F256
+:name: tab:sys_mem_map
+:class: cell-spans
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|l|} \hline
-            Bank & Address & Purpose \\ \hline\hline
-            \multirow{10}{*}{0} & \verb+0x0000+ & MMU Memory Control Register \\ \cline{2-3}
-            & \verb+0x0001+ & MMU I/O Control Register \\ \cline{2-3}
-            & \verb+0x0002+ & \multirow{2}{*}{RAM or Flash} \\ \cline{2-2}
-            & \verb+0x0007+ & \\ \cline{2-3}
-            & \verb+0x0008+ & \multirow{2}{*}{RAM, Flash, or MMU LUT Registers} \\ \cline{2-2}
-            & \verb+0x000F+ & \\ \cline{2-3}
-            & \verb+0x0010+ & \multirow{2}{*}{65C02 Page Zero} \\ \cline{2-2}
-            & \verb+0x00FF+ & \\ \cline{2-3}
-            & \verb+0x0100+ & \multirow{2}{*}{65C02 Stack} \\ \cline{2-2}
-            & \verb+0x01FF+ & \\ \cline{2-3}
-            & \verb+0x0200+ & \multirow{2}{*}{RAM or Flash} \\ \cline{2-2}
-            & \verb+0x1FFF+ & \\ \hline
-            \multirow{2}{*}{1} & \verb+0x2000+ & \multirow{2}{*}{RAM or Flash} \\ \cline{2-2}
-            & \verb+0x3FFF+ & \\ \hline
-            \multirow{2}{*}{2} & \verb+0x4000+ & \multirow{2}{*}{RAM or Flash} \\ \cline{2-2}
-            & \verb+0x5FFF+ & \\ \hline
-            \multirow{2}{*}{3} & \verb+0x6000+ & \multirow{2}{*}{RAM or Flash} \\ \cline{2-2}
-            & \verb+0x7FFF+ & \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{CPU Memory Map for the \jr\ (Banks 0--3)}
-    \label{tab:cpu_mem_map}
-\end{table}
--->
+| Address | Purpose |
+| :---: | --- |
+| `0x000000` | System RAM for programs, data, and graphics (512 KB) |
+| `0x07FFFF` | ^^ |
+| `0x080000` | Flash memory (512 KB) |
+| `0x0FFFFF` | ^^ |
+| `0x100000` | Expansion RAM for programs, and data (256 KB) |
+| `0x13FFFF` | ^^ |
+| `0x140000` | Reserved |
+| `0x1FFFFF` | ^^ |
+```
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|l|} \hline
-            Bank & Address & Purpose \\ \hline\hline
-            \multirow{2}{*}{4} & \verb+0x8000+ & \multirow{2}{*}{RAM or Flash} \\ \cline{2-2}
-            & \verb+0x9FFF+ & \\ \hline
-            \multirow{2}{*}{5} & \verb+0xA000+ & \multirow{2}{*}{RAM or Flash} \\ \cline{2-2}
-            & \verb+0xBFFF+ & \\ \hline
-            \multirow{2}{*}{6} & \verb+0xC000+ & \multirow{2}{*}{RAM, Flash, I/O, Text mode character, or color data} \\ \cline{2-2}
-            & \verb+0xDFFF+ & \\ \hline
-            \multirow{8}{*}{7} & \verb+0xE000+ & \multirow{2}{*}{RAM or Flash} \\ \cline{2-2}
-            & \verb+0xFFFA+ & \\ \cline{2-3}
-            & \verb+0xFFFA+ & \multirow{2}{*}{65C02 NMI Vector} \\ \cline{2-2}
-            &\verb+0xFFFB+ & \\ \cline{2-3}
-            &\verb+0xFFFC+ & \multirow{2}{*}{65C02 Reset Vector} \\ \cline{2-2}
-            &\verb+0xFFFD+ & \\ \cline{2-3}
-            &\verb+0xFFFE+ & \multirow{2}{*}{65C02 IRQ Vector} \\ \cline{2-2}
-            &\verb+0xFFFF+ & \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{CPU Memory Map for the \jr\ (Banks 4--7)}
-    \label{tab:cpu_mem_map_4_7}
-\end{table}
--->
+```{table} CPU Memory Map for the F256 (Banks 0--3)
+:name: tab:cpu_mem_map
+:class: cell-spans
+
+| Bank | Address | Purpose |
+| :---: | :---: | --- |
+| 0 | `0x0000` | MMU Memory Control Register |
+| ^^ | `0x0001` | MMU I/O Control Register |
+| ^^ | `0x0002` | RAM or Flash |
+| ^^ | `0x0007` | ^^ |
+| ^^ | `0x0008` | RAM, Flash, or MMU LUT Registers |
+| ^^ | `0x000F` | ^^ |
+| ^^ | `0x0010` | 65C02 Page Zero |
+| ^^ | `0x00FF` | ^^ |
+| ^^ | `0x0100` | 65C02 Stack |
+| ^^ | `0x01FF` | ^^ |
+|  | `0x0200` | RAM or Flash |
+|  | `0x1FFF` | ^^ |
+| 1 | `0x2000` | RAM or Flash |
+| ^^ | `0x3FFF` | ^^ |
+| 2 | `0x4000` | RAM or Flash |
+| ^^ | `0x5FFF` | ^^ |
+| 3 | `0x6000` | RAM or Flash |
+| ^^ | `0x7FFF` | ^^ |
+```
+
+```{table} CPU Memory Map for the F256 (Banks 4--7)
+:name: tab:cpu_mem_map_4_7
+:class: cell-spans
+
+| Bank | Address | Purpose |
+| :---: | :---: | --- |
+| 4 | `0x8000` | RAM or Flash |
+| ^^ | `0x9FFF` | ^^ |
+| 5 | `0xA000` | RAM or Flash |
+| ^^ | `0xBFFF` | ^^ |
+| 6 | `0xC000` | RAM, Flash, I/O, Text mode character, or color data |
+| ^^ | `0xDFFF` | ^^ |
+| 7 | `0xE000` | RAM or Flash |
+| ^^ | `0xFFFA` | ^^ |
+| ^^ | `0xFFFA` | 65C02 NMI Vector |
+| ^^ | `0xFFFB` | ^^ |
+| ^^ | `0xFFFC` | 65C02 Reset Vector |
+| ^^ | `0xFFFD` | ^^ |
+| ^^ | `0xFFFE` | 65C02 IRQ Vector |
+| ^^ | `0xFFFF` | ^^ |
+```
 
 ```{include} io-page-0-tab.md
 ```
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|l|l|} \hline
-            Start & End & Purpose & Page \\ \hline\hline
-            \verb+0xC000+ & \verb+0xC7FF+ & Text Mode Font Set 0 Memory & \pageref{sec:text_font} \\ \hline
-            \verb+0xC800+ & \verb+0xCFFF+ & Text Mode Font Set 1 Memory & \pageref{sec:text_font} \\ \hline
-            \verb+0xD000+ & \verb+0xD3FF+ & Graphics Color LUT 0 & \multirow{4}{*}{\pageref{tab:graph_cluts}} \\ \cline{1-3}
-            \verb+0xD400+ & \verb+0xD7FF+ & Graphics Color LUT 1 & \\ \cline{1-3}
-            \verb+0xD800+ & \verb+0xDBFF+ & Graphics Color LUT 2 & \\ \cline{1-3}
-            \verb+0xDC00+ & \verb+0xDFFF+ & Graphics Color LUT 3 & \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{Memory Map for I/O Page 1}
-    \label{tab:map_io_1}
-\end{table}
--->
+```{table} Memory Map for I/O Page 1
+:name: tab:map_io_1
+:class: cell-spans
+
+| Start | End | Purpose | Page |
+| :---: | :---: | --- | --- |
+| `0xC000` | `0xC7FF` | Text Mode Font Set 0 Memory | {ref}`sec:text_font` |
+| `0xC800` | `0xCFFF` | Text Mode Font Set 1 Memory | {ref}`sec:text_font` |
+| `0xD000` | `0xD3FF` | Graphics Color LUT 0 | {ref}`tab:graph_cluts` |
+| `0xD400` | `0xD7FF` | Graphics Color LUT 1 | ^^ |
+| `0xD800` | `0xDBFF` | Graphics Color LUT 2 | ^^ |
+| `0xDC00` | `0xDFFF` | Graphics Color LUT 3 | ^^ |
+```

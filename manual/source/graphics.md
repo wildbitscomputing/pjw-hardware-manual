@@ -24,21 +24,16 @@ The graphics modes use a color lookup system similar to text mode to determine c
 
 However, there is a key difference from text mode. In text mode, there are two colors (foreground and background), and each color is one out of sixteen possibilities. With graphics modes, there are 256 possibilities. So a CLUT with only 16 entries will not work. There are therefore separate CLUTs for graphics. TinyVicky provides for four separate graphics CLUTs with 256 entries. Each graphic object on the screen specifies which graphics CLUT it will use for its colors. These CLUTs may be found in I/O page 1 (see table: {numref}`%s <tab:graph_cluts>`).
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|l|} \hline
-            Address & R/W & Purpose \\\hline\hline
-            \verb+0xD000+ & R/W & Graphics CLUT 0 \\ \hline
-            \verb+0xD400+ & R/W & Graphics CLUT 1 \\ \hline
-            \verb+0xD800+ & R/W & Graphics CLUT 2 \\ \hline
-            \verb+0xDC00+ & R/W & Graphics CLUT 3 \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{Graphics Color Lookup Tables}
-    \label{tab:graph_cluts}
-\end{table}
--->
+```{table} Graphics Color Lookup Tables
+:name: tab:graph_cluts
+
+| Address | R/W | Purpose |
+| :---: | :---: | --- |
+| `0xD000` | R/W | Graphics CLUT 0 |
+| `0xD400` | R/W | Graphics CLUT 1 |
+| `0xD800` | R/W | Graphics CLUT 2 |
+| `0xDC00` | R/W | Graphics CLUT 3 |
+```
 
 ### Example: A Simple Gradient
 
@@ -119,37 +114,28 @@ TinyVicky provides for seven layers, but they are split up a bit. Three of the l
 
 Bitmaps and tile maps are assigned to their layers using the layer control registers (see table: {numref}`%s <tab:bm_tm_layers>`). The three fields LAYER0, LAYER1, and LAYER2 in the layer registers are three bit values, which indicate which graphical element to assign to that layer (see table: {numref}`%s <tab:bm_tm_layer_codes>`).
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|} \hline
-            Address & R/W & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\ \hline\hline
-            \verb+0xD002+ & R/W & --- & \multicolumn{3}{|c|}{LAYER1} & --- & \multicolumn{3}{|c|}{LAYER0} \\\hline
-            \verb+0xD003+ & R/W & \multicolumn{5}{|c|}{---} & \multicolumn{3}{|c|}{LAYER2} \\\hline
-        \end{tabular}
-    \end{center}
-    \caption{Bitmap and Tile Map Layer Registers}
-    \label{tab:bm_tm_layers}
-\end{table}
--->
+```{table} Bitmap and Tile Map Layer Registers
+:name: tab:bm_tm_layers
+:class: cell-spans
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|l|} \hline
-            Code & Layer \\ \hline\hline
-            0 & Bitmap Layer 0 \\ \hline
-            1 & Bitmap Layer 1 \\ \hline
-            2 & Bitmap Layer 2 \\ \hline
-            4 & Tile Map Layer 0 \\ \hline
-            5 & Tile Map Layer 1 \\ \hline
-            6 & Tile Map Layer 2 \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{Bitmap and Tile Map Layer Codes}
-    \label{tab:bm_tm_layer_codes}
-\end{table}
--->
+| Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0xD002` | R/W | --- | LAYER1 | > | > | --- | LAYER0 | > | > |
+| `0xD003` | R/W | --- | > | > | > | > | LAYER2 | > | > |
+```
+
+```{table} Bitmap and Tile Map Layer Codes
+:name: tab:bm_tm_layer_codes
+
+| Code | Layer |
+| :---: | --- |
+| 0 | Bitmap Layer 0 |
+| 1 | Bitmap Layer 1 |
+| 2 | Bitmap Layer 2 |
+| 4 | Tile Map Layer 0 |
+| 5 | Tile Map Layer 1 |
+| 6 | Tile Map Layer 2 |
+```
 
 ### Example: Put Bitmap 0 on Layer 0
 
