@@ -1,0 +1,9 @@
+% Heading styling
+
+\sphinxsetup{TitleColor={midnightblue}}
+
+\makeatletter
+\ChNameVar {\raggedleft\normalsize \py@HeaderFamily\py@TitleColor}
+\ChNumVar  {\raggedleft\Large      \py@HeaderFamily\py@TitleColor}
+\ChTitleVar{\raggedleft\Large      \py@HeaderFamily\py@TitleColor}
+\makeatother

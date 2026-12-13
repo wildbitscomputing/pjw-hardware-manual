@@ -39,6 +39,7 @@ BRAND_COLORS = {
     "dragon-fire": "#ee4025",
 }
 
+
 # HTML options
 #
 html_static_path = [
@@ -63,19 +64,29 @@ latex_documents = [
 
 latex_table_style = ["standard"]
 
-latex_additional_files = [
-    "latex/fonts.texp",
-    *(
+
+def list_files(dir: str, pattern: str) -> list[str]:
+    return [
         path.relative_to(BASE_PATH).as_posix()
-        for path in sorted((BASE_PATH / "fonts").rglob("*.ttf"))
-    ),
+        for path in sorted((BASE_PATH / dir).rglob(pattern))
+    ]
+
+
+latex_additional_files = [
+    *list_files("latex", "*.texp"),
+    *list_files("fonts", "*.ttf"),
 ]
 
 latex_elements = {
     "fontpkg": r"\input{fonts.texp}",
     "preamble": "\n".join(
-        rf"\definecolor{{{name.replace('-', '')}}}{{HTML}}{{{value[1:].upper()}}}"
-        for name, value in BRAND_COLORS.items()
+        [
+            *(
+                rf"\definecolor{{{name.replace('-', '')}}}{{HTML}}{{{value[1:].upper()}}}"
+                for name, value in BRAND_COLORS.items()
+            ),
+            r"\input{headings.texp}",
+        ]
     ),
     # IBM Plex Mono lacks U+2423, which Sphinx uses to mark a wrapped space in code;
     # use a math symbol instead
