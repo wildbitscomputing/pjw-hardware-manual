@@ -13,5 +13,10 @@ build-pdf-docs:
 
 build-docs: build-html-docs build-pdf-docs
 
+build-svg-images:
+    for pdf in manual/source/images/*.pdf; do \
+        pdftocairo -svg -origpagesizes "$pdf" "${pdf%.pdf}.svg"; \
+    done
+
 clean:
     make -C manual clean
