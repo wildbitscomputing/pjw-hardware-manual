@@ -8,3 +8,15 @@ div.body h6 {
     font-weight: 700;
     color: var(--midnight-blue);
 }
+
+/* Listings styling; despite its misleading name, `div.highlight` is used
+   exclusively for code blocks
+*/
+div.body div.highlight {
+    background: none;
+}
+
+div.body div.highlight pre {
+    padding: 0;
+    margin: 15px 0 15px 1em;
+}
