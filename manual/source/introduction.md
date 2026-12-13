@@ -20,7 +20,7 @@ Example code in this manual is presented as assembly language. While the code is
 - The `.word` directive stores a set of 16-bit values into the assembled code. The directive takes a list of values and treats them as 16-bit (even if they are less than 256).
 - There are special operators for selecting specific bit ranges from a number to allow the assembly code to write the number byte-by-byte. The less than character (`<`) selects bits 0--7. The greater than character (`>`) selects bits 8--15. The back tick character (`` ` ``) selects bits 16--23. For example:
 
-```
+```64tass
     SAMPLE = $123456
 
     lda #<SAMPLE

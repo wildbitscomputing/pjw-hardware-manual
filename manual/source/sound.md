@@ -30,7 +30,7 @@ Bit 0 of the status/control register both triggers sending the command (on a wri
 
 So to mute the headphones, we would issue the following:
 
-```
+```64tass
 wait:  lda $D622    ; Wait for the CODEC to be ready
        and #$01
        cmp #$01
@@ -103,7 +103,7 @@ n = \frac{111,563}{f}
 ```
 So, let us say we want channel 1 to produce a concert A, which is 440Hz at maximum volume. The value we need to set for the frequency code is 111,320 / 440 = 253 or 0xFE. We can do that with this code:
 
-```
+```64tass
     lda #$90        ; %10010000 = Channel 1 attenuation = 0
     sta $D600       ; Send it to left PSG
     sta $D610       ; Send it to right PSG
@@ -119,7 +119,7 @@ So, let us say we want channel 1 to produce a concert A, which is 440Hz at maxim
 
 To turn it off later, we just need to write:
 
-```
+```64tass
     lda #$9F        ; %10011111 = Channel 1 attenuation = 15 (silence)
     sta $D600       ; Send it to left PSG
     sta $D610       ; Send it to right PSG
@@ -142,7 +142,7 @@ Noise works differently from tones, since it is random. The noise generator on t
 
 As an example, to set white noise of the highest frequency (*C* / 512 or around 6 kHz), we could use the code:
 
-```
+```64tass
     lda #$F0        ; %10010000 = Channel 3 attenuation = 0
     sta $D600       ; Send it to left PSG
     sta $D610       ; Send it to right PSG
@@ -154,7 +154,7 @@ As an example, to set white noise of the highest frequency (*C* / 512 or around 
 
 To turn it off later, we just need to write:
 
-```
+```64tass
     lda #$FF        ; %1ff11111 = Channel 3 attenuation = 15 (silence)
     sta $D600       ; Send it to left PSG
     sta $D610       ; Send it to right PSG

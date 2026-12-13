@@ -17,7 +17,7 @@ The text screen has two core resolutions, tied to the refresh rate of the screen
 
 ### Example: Print an A to the Screen
 
-```
+```64tass
     lda $0001       ; Save the current MMU setting
     pha
 
@@ -74,7 +74,7 @@ Let's say the color value at 0xC123 is 0x45. This means that the foreground colo
 
 ### Example: Make That "A" Yellow on Blue
 
-```
+```64tass
     lda $0001       ; Save the MMU state
     pha
 

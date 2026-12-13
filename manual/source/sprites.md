@@ -76,7 +76,7 @@ Sprite Positions
 
 In this example, we'll just put a ball on the screen. First, the program needs to set up TinyVicky to be in sprite mode with no border and a light purple background:
 
-```
+```64tass
 MMU_IO_CTRL = $0001             ; MMU I/O Control Register
 
 VKY_MSTR_CTRL_0 = $D000         ; Vicky Master Control Register 0
@@ -119,7 +119,7 @@ ptr_dst = $0082                 ; A pointer to data to write
 
 Next, the program loads the sprite's colors into the CLUT (`ptr_src` and `ptr_dst` are 16-bit storage locations in zero page and are used as pointers):
 
-```
+```64tass
             ;
             ; Load the sprite LUT into memory
             ;
@@ -172,7 +172,7 @@ done_lut:   stz MMU_IO_CTRL             ; Go back to I/O Page 0
 
 Finally, we point sprite 0 to the pixel data (which is included in the assembly code below), set its location on the screen (which will be the upper left corner of the screen), and then we turn on the sprite setting its LUT and LAYER in the process:
 
-```
+```64tass
             ;
             ; Set up sprite #0
             ;
@@ -196,7 +196,7 @@ init_sp0:   lda #<balls_img_start       ; Address = balls_img_start
 
 Here is the pixel data for the sprite:
 
-```
+```64tass
 balls_img_start:
 .byte $0, $0, $0, $0, $0, $0, $3, $2, $2, $1, $0, $0, $0, $0, $0, $0
 .byte $0, $0, $0, $0, $5, $5, $4, $3, $3, $3, $3, $2, $0, $0, $0, $0
@@ -218,7 +218,7 @@ balls_img_start:
 
 Here are the colors for the sprite (note that this example is using only 15 colors, to make the example more understandable in print):
 
-```
+```64tass
 balls_clut_start:
 .byte $00, $00, $00, $00
 .byte $88, $00, $00, $00

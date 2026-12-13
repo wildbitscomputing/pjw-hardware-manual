@@ -35,7 +35,7 @@ However, there is a key difference from text mode. In text mode, there are two c
 
 Let's set up a CLUT so that we have the colors for a gradient fill between red and blue. In this example, `pointer` is a two byte variable down in zero page, which will be used to point to the first byte of the CLUT entry the code is updating. The `Y` register is being used to point to the individual components of the entry.
 
-```
+```64tass
 MMU_IO_CTRL = $0001             ; MMU I/O Control Register
 VKY_GR_CLUT_0 = $D000           ; Graphics LUT #0
 
@@ -133,7 +133,7 @@ Bitmaps and tile maps are assigned to their layers using the layer control regis
 
 As an example of how to use layers, we can set things up for future examples by putting bitmap 0 in the front layer (0), tile map 0 in the next layer (1), and bitmap 1 in the back layer (2).
 
-```
+```64tass
     lda #$40            ; Layer 0 = BM 0, Layer 1 = TM 0
     sta VKY_LAYER_CTRL_0
     lda #$01            ; Layer 2 = BM 1

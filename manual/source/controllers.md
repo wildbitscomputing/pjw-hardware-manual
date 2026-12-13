@@ -31,7 +31,7 @@ In this example, we will poll joystick 1 and print out the state of all the butt
 
 First, we initialize the screen, the variable we use to track the old value of the joystick port, and the VIA (setting port A to be an input port):
 
-```
+```64tass
 ok_cint = $FF81                         ; OpenKernal: init the screen
 ok_cout = $FFD2                         ; OpenKernal: print the character in A
 
@@ -57,7 +57,7 @@ start:      jsr ok_cint                 ; Set up the screen
 
 Next, we print the OpenKernal code to clear the screen, and we print out the byte in `value` as a binary number.
 
-```
+```64tass
 loop1:      lda #147                    ; Print the CBM clear screen code
             jsr ok_cout
 
@@ -81,7 +81,7 @@ repeat:     dex                         ; Count down
 
 Next, we read the value of port A. If it is different from `value`, we save it to `value` and go back to print the byte we read. Otherwise, we keep waiting and polling the joystick port.
 
-```
+```64tass
             stz MMU_IO_CTRL             ; Switch to I/O Page 0
 
 wait:       lda VIA_IORA                ; Get the status of port A
