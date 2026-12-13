@@ -100,7 +100,7 @@ To start, we will need to install our interrupt handler to respond to IRQs. For 
 1. Now, there might be interrupts that came in earlier, so we will just clear all the pending interrupt flags to ensure the program starts cleanly.
 1. Finally, we enable CPU interrupt handling again and loop forever... processing the SOF interrupt when it comes in.
 
-```
+```64tass
 VIRQ = $FFFE
 
 INT_PEND_0 = $D660  ; Pending register for interrupts 0 - 7
@@ -160,7 +160,7 @@ start:      ; Disable IRQ handling
 
 To actually process the interrupt, we need to read and then increment the character at the start of the screen, clear the pending flag for the SOF interrupt, and then return. However, the screen and the interrupt control registers are in different I/O banks, so we'll need to change the I/O bank a couple of times during interrupt processing. So, the first thing we will do is to save the value of the system control register at 0x0001, so we can restore it before we return from the interrupt.
 
-```
+```64tass
 SYS_CTRL_1 = $0001
 SYS_CTRL_TEXT_PG = $02
 

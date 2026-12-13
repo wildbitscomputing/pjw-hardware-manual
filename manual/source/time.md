@@ -170,7 +170,7 @@ In this example, we will read the time from the real time clock chip and print i
 
 NOTE: This code resets the MMU I/O page to 0 before it tries to read from the clock chip. This is just to allow for the possibility of the kernel routines changing the I/O page without restoring it to 0.
 
-```
+```64tass
 ok_cint = $FF81							; OpenKernal call to initialize the screen
 ok_cout = $FFD2							; OpenKernal call to print the character code in A
 
@@ -221,7 +221,7 @@ start:      jsr ok_cint                 ; Initialize the text screen
 
 Since the time registers of the clock chip are encoded in binary-coded-decimal, printing is relatively straightforward, and is handled by a simple `putbcd` subroutine:
 
-```
+```64tass
 ;
 ; Print a BCD number to the screen
 ;

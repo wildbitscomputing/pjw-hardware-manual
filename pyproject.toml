@@ -12,3 +12,4 @@ package = false
 
 [tool.ty.environment]
 python = ".venv"
+extra-paths = ["manual/_ext"]  # Sphinx extensions, imported by manual/conf.py

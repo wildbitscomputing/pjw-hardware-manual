@@ -118,7 +118,7 @@ In this example, we will play with a split-screen style effect changing the colo
 
 To make this work, the example has a single `state` variable, which will track which color border is being rendered. It will enable the line interrupt, and then set the line number to wait for. When that interrupt comes in, it will check the state variable, setting the border color and new line number based on `state`. It will also flip `state` to the other value (0 or 1).
 
-```
+```64tass
 INT_PEND_0 = $D660              ; Pending register for interrupts 0 - 7
 INT_PEND_1 = $D661              ; Pending register for interrupts 8 - 15
 INT_MASK_0 = $D66C  			; Mask register for interrupts 0 - 7

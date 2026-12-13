@@ -5,6 +5,8 @@ BASE_PATH = Path(__file__).resolve().parent
 
 sys.path.insert(0, str(BASE_PATH / "_ext"))
 
+from brand_colors import BrandColors  # noqa: E402
+
 project = "Foenix F256 Reference Manual"
 author = "Peter Weingartner"
 copyright = "Peter Weingartner, CC BY-SA 4.0"
@@ -12,6 +14,7 @@ copyright = "Peter Weingartner, CC BY-SA 4.0"
 extensions = [
     "myst_parser",
     "table_spans",  # merged table cells support
+    "tass_lexer",
 ]
 
 myst_enable_extensions = ["deflist", "dollarmath"]
@@ -28,27 +31,26 @@ suppress_warnings = [
 
 numfig = True
 numfig_format = {"figure": "Figure %s"}
-highlight_language = "none"
 
-BRAND_COLORS = {
-    "midnight-blue": "#1d2c78",
-    "river-blue": "#6ba7bb",
-    "fern-green": "#44a348",
-    "mango": "#fdbb3a",
-    "burnt-orange": "#f1632b",
-    "dragon-fire": "#ee4025",
-}
-
+highlight_language = "none"  # default language
+highlight_options = {"64tass": {"tabsize": 4}}
+pygments_style = "listing_style.ListingStyle"
 
 # HTML options
 #
-html_static_path = [
+html_static_path = [  # dir contents to copy to the HTML output's  `_static/` dir
     "_static",
     "fonts",
-]  # dir contents to copy to the HTML output's  `_static/` dir
+]
 
 html_css_files = ["colors.css", "fonts.css", "manual.css"]
-html_context = {"brand_colors": BRAND_COLORS}  # for `_static/colors.css_t`
+
+html_context = {
+    "brand_colors": {  # for `_static/colors.css_t`
+        c.css_name: c.value for c in BrandColors
+    }
+}
+
 html_theme_options = {
     "font_family": '"IBM Plex Serif", serif',
     "head_font_family": "Poppins, sans-serif",
@@ -85,8 +87,8 @@ latex_elements = {
     "preamble": "\n".join(
         [
             *(
-                rf"\definecolor{{{name.replace('-', '')}}}{{HTML}}{{{value[1:].upper()}}}"
-                for name, value in BRAND_COLORS.items()
+                rf"\definecolor{{{c.latex_name}}}{{HTML}}{{{c.value[1:].upper()}}}"
+                for c in BrandColors
             ),
             r"\input{headings.texp}",
             r"\input{toc.texp}",

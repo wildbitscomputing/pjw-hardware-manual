@@ -180,7 +180,7 @@ TinyVicky supports eight separate tile sets. Each one has a single three byte ad
 
 ### Example: A Simple Tile Map
 
-```
+```64tass
             ;
             ; Set up TinyVicky to display tiles
             ;
@@ -205,7 +205,7 @@ TinyVicky supports eight separate tile sets. Each one has a single three byte ad
 
 To define the tile set, all we really need to do is to set the address register for the tile set to point to the actual pixel data. In this particular case, the code is just going to use tile set 0.
 
-```
+```64tass
             ;
             ; Set tile set #0 to our image
             ;
@@ -220,7 +220,7 @@ To define the tile set, all we really need to do is to set the address register 
 
 Finally, the code sets up the tile map itself, setting the size of the tiles, the size of the tile map, setting the position of the screen in the tile map, and pointing to the tile map data.
 
-```
+```64tass
             ;
             ; Set tile map #0
             ;
@@ -251,7 +251,7 @@ Finally, the code sets up the tile map itself, setting the size of the tiles, th
 
 The tile map itself. In this case, we just define it in-line. The data is formatted to match the dimensions of the tile map for ease of reading. Note that the left-most and right-most columns are essentially blank, providing some buffer space to allow for scrolling. Similarly, there is a spare row on the bottom. This data is formatted as single hexadecimal digits, to make it easier to format this data on the page, but the data is actually stored as 16-bit values. This is taking advantage of the fact that the code is using CLUT 0 and LAYER 0 for the tiles and that there are no more than 16 tiles in the tile set.
 
-```
+```64tass
 tile_map:
 .word $4,$1,$0,$1,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$4,$0,$4,$0
 .word $0,$0,$1,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$0,$4,$0,$0

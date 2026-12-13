@@ -104,7 +104,7 @@ A 2D Copy DMA Operation
 
 In this example, we will use the 1D fill operation to set the bitmap shown on the screen to a set color. Note that the full example code includes the various setup operations for the bitmap mode and the graphics CLUTs, which are exactly the same as were used in the bitmap example (see {ref}`ex:bitmap`).
 
-```
+```64tass
 DMA_CTRL = $DF00                ; DMA Control Register
 DMA_CTRL_START = $80            ; Start the DMA operation
 DMA_CTRL_FILL = $04             ; DMA is a fill operation
@@ -127,21 +127,21 @@ bitmap_size = bitmap_width*bitmap_height
 
 First, we need to enable the DMA engine and set it up for a fill operation:
 
-```
+```64tass
             lda #DMA_CTRL_FILL | DMA_CTRL_ENABLE
             sta DMA_CTRL
 ```
 
 Next, we provide the value to fill:
 
-```
+```64tass
             lda #$ff
             sta DMA_FILL_VAL    ; We will fill the screen with $FF
 ```
 
 Then we need to provide the destination address:
 
-```
+```64tass
             lda #<bitmap_base   ; Our bitmap will be the destination
             sta DMA_DST_ADDR
             lda #>bitmap_base
@@ -153,7 +153,7 @@ Then we need to provide the destination address:
 
 Next, we provide the number of bytes to write:
 
-```
+```64tass
             lda #<bitmap_size   ; We will write 320*240 bytes
             sta DMA_COUNT
             lda #>bitmap_size
@@ -164,7 +164,7 @@ Next, we provide the number of bytes to write:
 
 Finally, we flip the START flag to trigger the DMA operation and wait for it to complete:
 
-```
+```64tass
             lda DMA_CTRL
             ora #DMA_CTRL_START
             sta DMA_CTRL
@@ -184,7 +184,7 @@ We can extend our 1D DMA example to draw a 2D rectangle at a given coordinate on
 
 We will need to use some different registers to specify the size and layout of the rectangular area. These registers overlap the registers used in the 1D case. The first two replace the `DMA_COUNT` register to give the width and height of the rectangle. The second specifies the stride for the destination bitmap (for copying, there is a source stride as well that can be different from the destination stride):
 
-```
+```64tass
             DMA_WIDTH = $DF0C               ; Width of rectangle (16-bit)
             DMA_HEIGHT = $DF0E              ; Height of rectangle (16-bit)
             DMA_STRIDE_DST = $DF12          ; Stride of the destination (16-bit)
@@ -192,14 +192,14 @@ We will need to use some different registers to specify the size and layout of t
 
 We start off very similar to the 1D fill and just turn on the flag for 2D DMA:
 
-```
+```64tass
             lda #DMA_CTRL_FILL | DMA_CTRL_2D | DMA_CTRL_ENABLE
             sta DMA_CTRL
 ```
 
 We can then calculate the starting address, using the base address of the bitmap and a starting coordinate of (100, 40):
 
-```
+```64tass
             lda #<(bitmap_base + 320 * 40 + 100)
             sta DMA_DST_ADDR
             lda #>(bitmap_base + 320 * 40 + 100)
@@ -210,14 +210,14 @@ We can then calculate the starting address, using the base address of the bitmap
 
 Next, we set the value to write into the bitmap fill area:
 
-```
+```64tass
             lda #$30
             sta DMA_FILL_VAL    ; We will fill the screen with $30     
 ```
 
 A difference from 1D is that the size of the fill is a width and a height, so we provide the width and height of the rectangle we want to draw. In this case, we are setting it to (100, 30):
 
-```
+```64tass
             lda #100            ; Size of rectangle is (100,30)
             sta DMA_WIDTH
             stz DMA_WIDTH+1
@@ -228,7 +228,7 @@ A difference from 1D is that the size of the fill is a width and a height, so we
 
 For 2D DMA operations, we need to provide the "stride". This is the width of the overall bitmap into which the DMA operation is writing. In this case, we are updating a bitmap that is the full screen, so we set the destination stride to 320:
 
-```
+```64tass
             lda #<bitmap_width  ; Set the width of the destination bitmap for 2D DMA
             sta DMA_STRIDE_DST
             lda #>bitmap_width
@@ -237,7 +237,7 @@ For 2D DMA operations, we need to provide the "stride". This is the width of the
 
 And then we can start the DMA operation and wait for it to complete:
 
-```
+```64tass
             lda DMA_CTRL
             ora #DMA_CTRL_START
             sta DMA_CTRL

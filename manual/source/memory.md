@@ -84,7 +84,7 @@ IO_PAGE
 
 In this example, we will set up MLUT 1 so that the first six banks of CPU memory map to the first banks of RAM, bank 7 of CPU memory maps to the first bank of flash memory, and bank 6 maps to the first I/O bank.
 
-```
+```64tass
     lda #$90      ; Active MLUT = 0, Edit MLUT#1
     sta $0000
 

@@ -49,7 +49,7 @@ To set up and display a bitmap, the following things need to be done. The order 
 
 This example will build on the previous examples of setting up the CLUT and display a gradient on the screen. First, it needs to turn on the bitmap graphics:
 
-```
+```64tass
             MMU_MEM_CTRL = $0000            ; MMU Memory Control Register
             MMU_IO_CTRL = $0001             ; MMU I/O Control Register
             VKY_MSTR_CTRL_0 = $D000         ; Vicky Master Control Register 0
@@ -70,7 +70,7 @@ This example will build on the previous examples of setting up the CLUT and disp
 
 Next, it needs to set up the bitmap: setting the address, CLUT, and enabling the bitmap:
 
-```
+```64tass
             ;
             ; Turn on bitmap #0
             ;
@@ -93,7 +93,7 @@ Now, the code needs to create the pixel data for the gradient in memory. This is
 
 In the following code, `bm_bank` and `line` are byte variables, and `pointer` and `column` are two-byte variables in zero page (although really only `pointer` has to be there).
 
-```
+```64tass
             ; Set the line number to 0
             stz line
 
