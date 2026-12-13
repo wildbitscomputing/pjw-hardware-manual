@@ -2,6 +2,9 @@
 
 \sphinxsetup{TitleColor={midnightblue}}
 
+% Number only chapters
+\setcounter{secnumdepth}{0}
+
 \makeatletter
 \ChNameVar {\raggedleft\normalsize \py@HeaderFamily\py@TitleColor}
 \ChNumVar  {\raggedleft\Large      \py@HeaderFamily\py@TitleColor}
