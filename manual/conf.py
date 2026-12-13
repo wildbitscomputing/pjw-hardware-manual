@@ -53,6 +53,8 @@ html_theme_options = {
     "font_family": '"IBM Plex Serif", serif',
     "head_font_family": "Poppins, sans-serif",
     "code_font_family": '"IBM Plex Mono", monospace',
+    "page_width": "1160px",
+    "body_max_width": "none",
 }
 
 # LaTeX options
@@ -78,6 +80,7 @@ latex_additional_files = [
 ]
 
 latex_elements = {
+    "geometry": r"\usepackage[letterpaper,inner=1.5in,outer=1in,top=0.75in,bottom=0.75in,twoside]{geometry}",
     "fontpkg": r"\input{fonts.texp}",
     "preamble": "\n".join(
         [
