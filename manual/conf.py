@@ -30,6 +30,15 @@ numfig = True
 numfig_format = {"figure": "Figure %s"}
 highlight_language = "none"
 
+BRAND_COLORS = {
+    "midnight-blue": "#1d2c78",
+    "river-blue": "#6ba7bb",
+    "fern-green": "#44a348",
+    "mango": "#fdbb3a",
+    "burnt-orange": "#f1632b",
+    "dragon-fire": "#ee4025",
+}
+
 # HTML options
 #
 html_static_path = [
@@ -37,7 +46,8 @@ html_static_path = [
     "fonts",
 ]  # dir contents to copy to the HTML output's  `_static/` dir
 
-html_css_files = ["fonts.css", "manual.css"]
+html_css_files = ["colors.css", "fonts.css", "manual.css"]
+html_context = {"brand_colors": BRAND_COLORS}  # for `_static/colors.css_t`
 html_theme_options = {
     "font_family": '"IBM Plex Serif", serif',
     "head_font_family": "Poppins, sans-serif",
@@ -63,6 +73,10 @@ latex_additional_files = [
 
 latex_elements = {
     "fontpkg": r"\input{fonts.texp}",
+    "preamble": "\n".join(
+        rf"\definecolor{{{name.replace('-', '')}}}{{HTML}}{{{value[1:].upper()}}}"
+        for name, value in BRAND_COLORS.items()
+    ),
     # IBM Plex Mono lacks U+2423, which Sphinx uses to mark a wrapped space in code;
     # use a math symbol instead
     "sphinxsetup": r"verbatimvisiblespace={\textcolor{red}{\ensuremath{\sqcup}}}",

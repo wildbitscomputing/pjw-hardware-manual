@@ -1,0 +1,7 @@
+/* CSS vars for brand colors */
+
+:root {
+{%- for name, value in brand_colors.items() %}
+    --{{ name }}: {{ value }};
+{%- endfor %}
+}
