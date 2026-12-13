@@ -65,15 +65,12 @@ The best practice for assigning sprites is to place the images that need to be o
 
 The coordinate system for sprites is similar to that for bitmap graphics, but it is offset by 32 pixels in both the horizontal and vertical directions. There is a sort of margin area around the entire displayed screen that a sprite can be in and be either partially or completely hidden from view. The horizontal coordinate for a sprite ranges from 0 to 352. The vertical coordinate can range from 0 to 232 or 272, depending on the vertical resolution. For a sprite to have its top-left corner in the top-left of the screen, its position would need to be (32, 32). This coordinate system is the same for all sprites, regardless of their size. Figure: {numref}`%s <fig:sprite_positions>` shows how the coordinate system is arranged.
 
-<!--
-\begin{figure}[ht]
-    \begin{center}
-        \includegraphics[scale=0.65]{images/SpritePositions.pdf}
-    \end{center}
-    \caption{Sprite Positions}
-    \label{fig:sprite_positions}
-\end{figure}
--->
+```{figure} images/SpritePositions.*
+:name: fig:sprite_positions
+:scale: 65%
+
+Sprite Positions
+```
 
 ### Example: Displaying a Sprite
 

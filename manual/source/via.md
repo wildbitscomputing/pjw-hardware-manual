@@ -93,12 +93,9 @@ IER
 IORA2
 : Same as IOPA except that the built-in handshaking capability is not used.
 
-<!--
-\begin{figure}[ht]
-    \begin{center}
-        \includegraphics[scale=0.65]{images/via_pin_drivers.png}
-    \end{center}
-    \caption{VIA Pin Internal Circuitry}
-    \label{fig:via_pin}
-\end{figure}
--->
+```{figure} images/via_pin_drivers.png
+:name: fig:via_pin
+:scale: 65%
+
+VIA Pin Internal Circuitry
+```

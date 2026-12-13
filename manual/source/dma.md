@@ -92,15 +92,12 @@ The term "stride" might be a little confusing. It is a concept only relevant for
 
 For 2D fill operations, only the destination stride (SD) is needed. The destination stride specifies how wide the bitmap being altered is. For 2D copy operations, both the destination stride and the source stride (SS) are needed. The source stride specifies how wide the bitmap is that provides the source data. Why would you ever have a source and destination stride be different? As a simple example, let's say a program needs to copy graphical font data to a bitmap for the screen in 320 × 240 mode. The characters are in cells that are 8 pixels wide by 16 pixels deep, and that the characters are arranged vertically. So the over all image for the characters is 8 pixels wide by 4,096 pixels high. In that case, the source stride is 8, but the destination stride is 320 (since it is the bitmap for the full screen).
 
-<!--
-\begin{figure}[ht]
-    \begin{center}
-        \includegraphics[scale=0.75]{images/f256_dma_2d.pdf}
-    \end{center}
-    \caption{A 2D Copy DMA Operation}
-    \label{fig:dma_2d}
-\end{figure}
--->
+```{figure} images/f256_dma_2d.*
+:name: fig:dma_2d
+:scale: 75%
+
+A 2D Copy DMA Operation
+```
 
 (ex:dma)=
 ### Example: Using DMA to Fill a Bitmap
