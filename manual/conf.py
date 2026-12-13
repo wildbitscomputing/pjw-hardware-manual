@@ -27,6 +27,7 @@ suppress_warnings = [
 ]
 
 numfig = True
+numfig_format = {"figure": "Figure %s"}
 highlight_language = "none"
 
 latex_engine = "xelatex"  # allow Unicode symbols such as × and ■

@@ -101,15 +101,12 @@ this section pertains to the F256k only.
 
 The F256k includes a second WDC65C22 VIA chip at 0xDB00 on I/O page 0 (see {ref}`chap_via` for details on the VIAs) which manages the keyboard input from the F256k's built-in keyboard. The F256K's keyboard is a matrix keyboard. Except for the RESTORE key, all keys on the keyboard are arranged in a matrix with the columns assigned to VIA1's PB pins and the rows assigned to VIA1's PA pins. VIA0's PB7 pin is also used for a column. See figure {numref}`%s <fig:f256k_matrix>`.
 
-<!--
-\begin{figure}[ht]
-    \begin{center}
-        \includegraphics[scale=0.9]{images/f256k_matrix.pdf}
-    \end{center}
-    \caption{\fk\ Keyboard Matrix}
-    \label{fig:f256k_matrix}
-\end{figure}
--->
+```{figure} images/f256k_matrix.*
+:name: fig:f256k_matrix
+:scale: 90%
+
+F256k Keyboard Matrix
+```
 
 The F256k keyboard includes three indicator RGB LEDs that can be set under program control. The three LEDs are for power, media access (SD and IEC), and the shift lock indicator. Each LED has three single byte registers to set the red, green, and blue component intensities for the desired colors. See table {numref}`%s <tab:f256k_kbd_leds>`.
 

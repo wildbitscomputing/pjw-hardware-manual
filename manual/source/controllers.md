@@ -6,15 +6,12 @@ The F256 allows you to connect either Atari style joysticks or NES/SNES style ga
 
 The F256jr has two IDC headers that can be connected to a DE-9 socket to allow Atari style joysticks to be used (see figure: {numref}`%s <fig:joystick_ports>` for the pinouts). Joystick header 0 is wired to the pins of Port B of the VIA (see {ref}`chap_via`), and joystick header 1 is connected to Port A. The various joystick switches are connected to the ports in same manner as on the C-64, with the exception that more buttons are supported (see table: {numref}`%s <tab:via_joystick>`). On the F256k, the DE-9 connectors are supplied on the board and are on the right-hand side of the case; there is no need for an adapter cable.
 
-<!--
-\begin{figure}[ht]
-    \begin{center}
-        \includegraphics[scale=0.65]{images/f256_port_joystick.pdf}
-    \end{center}
-    \caption{Joystick Port Pinouts}
-    \label{fig:joystick_ports}
-\end{figure}
--->
+```{figure} images/f256_port_joystick.*
+:name: fig:joystick_ports
+:scale: 65%
+
+Joystick Port Pinouts
+```
 
 In order to use the joysticks, the DDR bits for the ports must be set to 0 for input. Then the input/output register for the port may be read. If a button or switch is closed on the joystick, the corresponding bit in the I/O register will be clear (0). If the button is not pressed, the bit will be set (1).
 

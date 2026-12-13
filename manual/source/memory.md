@@ -16,15 +16,12 @@ To understand how it all works, we first need to look at how RAM and flash memor
 
 This memory is divided up into "banks" of 8 KB each. The 16-bit address space of the CPU is also divided up into 8 KB banks. The MMU allows the program to assign any bank of system memory to any bank of the CPU's memory. It does this through the use of memory look-up tables (LUT), which provide the upper bits needed to select the bank out of system memory for any given bank in CPU memory. It takes 13 bits to specify an address within 8 KB, which means for a 16-bit address from the CPU, the upper 3 bits are the bank number. Since the system bus is 21 bits, the upper 8 bits are used to address the correct 8 KB bank in the full system memory. So a MLUT must provide a 8-bit system bank number for each 3-bit bank number provided by the CPU. Figure {numref}`%s <fig:mmu_address_xlate>` shows the translation of a CPU address to a full system address through the currently selected memory MLUT.
 
-<!--
-\begin{figure}[ht]
-    \begin{center}
-        \includegraphics[scale=0.65]{images/mmu_address_xlate.pdf}
-    \end{center}
-    \caption{MMU Address Translation}
-    \label{fig:mmu_address_xlate}
-\end{figure}
--->
+```{figure} images/mmu_address_xlate.*
+:name: fig:mmu_address_xlate
+:scale: 65%
+
+MMU Address Translation
+```
 
 The F256's MMU supports up to four MLUTs, only one of which is active at any given moment. This allows programs to define four different memory layouts and switch between them quickly, without having to alter a MLUT on the fly.
 
@@ -114,15 +111,12 @@ While the MMU registers allow the MMU to select one of four memory MLUTs to be u
 
 When the F256 powers on, it initializes the MLUTs in two different ways. The "boot from RAM" MLUTs are initialized so the 64KB of CPU address space is simply mapped to the first 64KB of system RAM. The "boot from flash" MLUTs are initialized to be the same, except that the last bank of CPU address space (0xE000 -- 0xFFFF) is mapped to the last bank of flash memory (0x07E000 -- 0x07FFFF). After the MLUTs are initialized, the F256 checks to see which of the two sets of MLUTs should be used and enables them. The memory MLUTs that are not selected are completely ignored. See figure {numref}`%s <fig:lut_choice>` to see how the MLUTs are related and how they are initialized on power up.
 
-<!--
-\begin{figure}[ht]
-    \begin{center}
-        \includegraphics[scale=0.65]{images/MemoryLUTSelection.pdf}
-    \end{center}
-    \caption{MMU Boot Configuration}
-    \label{fig:lut_choice}
-\end{figure}
--->
+```{figure} images/MemoryLUTSelection.*
+:name: fig:lut_choice
+:scale: 65%
+
+MMU Boot Configuration
+```
 
 How the F256 decides which set of MLUTs to use depends upon the model. For the F256jr RevB, there is a jumper that can be used to choose between boot from flash or boot from RAM. For the F256jr RevA (the early prototype board) and the F256k, the choice is made through a command sent over the USB debug port.
 

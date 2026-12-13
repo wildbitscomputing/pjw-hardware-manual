@@ -1,5 +1,5 @@
 SPHINXBUILD ?= uv run sphinx-build
-SPHINXOPTS ?=
+SPHINXOPTS ?= -W
 
 .PHONY: html pdf clean
 

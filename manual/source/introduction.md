@@ -49,15 +49,12 @@ DVI Monitor Port
 IEC Serial Port
 : supports the Commodore serial bus. A Commodore disk drive (1541, 1571, 1581, *etc.*), a Commodore compatible serial printer, or other device supporting the Commodore serial bus can be connected here.
 
-<!--
-\begin{figure}[ht]
-    \begin{center}
-        \includegraphics[scale=0.75]{images/f256_render_annotated_back.pdf}
-    \end{center}
-    \caption{F256jr Rear Connectors}
-    \label{fig:rear}
-\end{figure}
--->
+```{figure} images/f256_render_annotated_back.*
+:name: fig:rear
+:scale: 75%
+
+F256jr Rear Connectors
+```
 
 The top of the F256jr board has several connectors and other features that should be explained (see figure: {numref}`%s <fig:top>`):
 
@@ -106,15 +103,12 @@ Case Audio Port
 Headphone Out
 : this is a standard headphone adapter port that can be used if the case does not provide headphone output.
 
-<!--
-\begin{figure}[ht]
-    \begin{center}
-        \includegraphics[scale=0.55]{images/f256_render_annotated_top.pdf}
-    \end{center}
-    \caption{F256jr Top View}
-    \label{fig:top}
-\end{figure}
--->
+```{figure} images/f256_render_annotated_top.*
+:name: fig:top
+:scale: 55%
+
+F256jr Top View
+```
 
 ### F256k Ports
 
@@ -147,15 +141,12 @@ Headphone Port
 Audio Line Out
 : the stereo audio output. These are standard RCA style line level outputs.
 
-<!--
-\begin{figure}[ht]
-    \begin{center}
-        \includegraphics[scale=0.75]{images/f256k_back_annotated.pdf}
-    \end{center}
-    \caption{F256k Rear Connectors}
-    \label{fig:rear_k}
-\end{figure}
--->
+```{figure} images/f256k_back_annotated.*
+:name: fig:rear_k
+:scale: 75%
+
+F256k Rear Connectors
+```
 
 The top of the F256k board contains a few connectors and jumpers (see figure {numref}`%s <fig:top_k>`). Note that, for the F256k, the JTAG port and DIP switches that are on top of the F256jr board are on the bottom side of the F256k, and they are accessible without removing the board from the case.
 
@@ -177,36 +168,27 @@ Clock Battery
 Atari Style Joysticks
 : two DE-9 connectors (accessible through the side of the case) provide access for Atari style joysticks.
 
-<!--
-\begin{figure}[ht]
-    \begin{center}
-        \includegraphics[scale=0.55]{images/f256k_top_annotated.pdf}
-    \end{center}
-    \caption{F256k Top View}
-    \label{fig:top_k}
-\end{figure}
--->
+```{figure} images/f256k_top_annotated.*
+:name: fig:top_k
+:scale: 55%
+
+F256k Top View
+```
 
 ### System Architecture
 
 For being so small, the F256 has a lot of components to it, so it is worth mapping out the over all structure of the computer. One of the main things to note is that most of what makes the F256 the F256 is the FPGA TinyVicky. TinyVicky provides the MMU, the various text and graphics engines, most of the I/O devices, controllers for the sound chips, and the controller for the 512KB of SRAM. The CPU, VIA, RTC, flash memory, and expansion RAM are separate from TinyVicky, although TinyVicky is still responsible for translating CPU addresses to the appropriate chip selection logic and bank selection. One of the most important aspects of this architecture is that, while the first 512KB of SRAM is accessible to both the CPU and TinyVicky, TinyVicky cannot access the data in the flash or in any expansion RAM.
 
-<!--
-\begin{figure}[ht]
-    \begin{center}
-        \includegraphics[scale=0.55]{images/f256jr_layout.pdf}
-    \end{center}
-    \caption{F256jr Internal Architecture}
-    \label{fig:arch}
-\end{figure}
--->
+```{figure} images/f256jr_layout.*
+:name: fig:arch
+:scale: 55%
 
-<!--
-\begin{figure}[ht]
-    \begin{center}
-        \includegraphics[scale=0.55]{images/f256k_layout.pdf}
-    \end{center}
-    \caption{F256k Internal Architecture}
-    \label{fig:f256k_arch}
-\end{figure}
--->
+F256jr Internal Architecture
+```
+
+```{figure} images/f256k_layout.*
+:name: fig:f256k_arch
+:scale: 55%
+
+F256k Internal Architecture
+```
