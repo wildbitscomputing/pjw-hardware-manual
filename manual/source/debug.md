@@ -31,23 +31,18 @@ The commands sent from the host PC are in the form of command packets show in ta
 
 Each command and response packet includes an LRC check byte, which is simply the exclusive or of all the bytes in the packet, except for the LRC value itself. This provides only rudimentary error checking, but the connection itself is generally pretty reliable, so more sophisticated error checking is really not needed.
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|l|} \hline
-            Offset & Size & Name \\ \hline\hline
-            0 & 1 & Command sync byte\\ \hline
-            1 & 1 & Command byte \\ \hline
-            2 & 3 & Address \\ \hline
-            5 & 2 & Length \\ \hline
-            7 & $n$ & Payload \\ \hline
-            $7 + n$ & 1 & LRC check byte\\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{USB Debug Port Command Packet}
-    \label{tab:debug_cmd_packet}
-\end{table}
--->
+```{table} USB Debug Port Command Packet
+:name: tab:debug_cmd_packet
+
+| Offset | Size | Name |
+| :---: | :---: | --- |
+| 0 | 1 | Command sync byte |
+| 1 | 1 | Command byte |
+| 2 | 3 | Address |
+| 5 | 2 | Length |
+| 7 | *n* | Payload |
+| 7 + *n* | 1 | LRC check byte |
+```
 
 Command sync byte
 : This is always `0x55` and signals the start of a command packet
@@ -71,21 +66,16 @@ LRC check byte
 
 Response packets follow the same general structure as a command packet (see table {numref}`%s <tab:debug_resp_packet>`):
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|l|} \hline
-            Offset & Size & Purpose \\ \hline\hline
-            0 & 1 & Response sync byte (\verb+0xAA+)\\ \hline
-            1 & 2 & Status bytes \\ \hline
-            3 & $m$ & Payload \\ \hline
-            $3 + m$ & 1 & LRC check byte \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{USB Debug Port Reponse Packet}
-    \label{tab:debug_resp_packet}
-\end{table}
--->
+```{table} USB Debug Port Reponse Packet
+:name: tab:debug_resp_packet
+
+| Offset | Size | Purpose |
+| :---: | :---: | --- |
+| 0 | 1 | Response sync byte (`0xAA`) |
+| 1 | 2 | Status bytes |
+| 3 | *m* | Payload |
+| 3 + *m* | 1 | LRC check byte |
+```
 
 Response sync byte
 : This is always `0xAA` and signals the start of a response packet
@@ -99,28 +89,23 @@ Payload
 LRC check byte
 : This byte provides for simple error checking on the packet transmission.
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|l|} \hline
-            Command & Purpose \\ \hline\hline
-            \verb+0x80+ & Enter debug mode \\ \hline
-            \verb+0x81+ & Exit debug mode (resets CPU)\\ \hline
-            \verb+0x00+ & Read a block of data from the \jr\ to the host PC \\ \hline
-            \verb+0x01+ & Write a block of data to RAM on the \jr \\ \hline
-            \verb+0x10+ & Program flash memory from data in \jr's RAM \\ \hline
-            \verb+0x11+ & Erase flash memory \\ \hline
-            \verb+0x12+ & Erase flash sector \\ \hline
-            \verb+0x13+ & Program flash sector \\ \hline
-            \verb+0x90+ & Set the MMU to boot in RAM (\fjr\ Rev A, or \fk\ only) \\ \hline
-            \verb+0x91+ & Set the MMU to boot in flash (\fjr\ Rev A, or \fk\ only) \\ \hline
-            \verb+0xFE+ & Fetch the revision number of the debug interface \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{USB Debug Port Commands}
-    \label{tab:debug_commands}
-\end{table}
--->
+```{table} USB Debug Port Commands
+:name: tab:debug_commands
+
+| Command | Purpose |
+| :---: | --- |
+| `0x80` | Enter debug mode |
+| `0x81` | Exit debug mode (resets CPU) |
+| `0x00` | Read a block of data from the F256 to the host PC |
+| `0x01` | Write a block of data to RAM on the F256 |
+| `0x10` | Program flash memory from data in F256's RAM |
+| `0x11` | Erase flash memory |
+| `0x12` | Erase flash sector |
+| `0x13` | Program flash sector |
+| `0x90` | Set the MMU to boot in RAM (F256jr Rev A, or F256k only) |
+| `0x91` | Set the MMU to boot in flash (F256jr Rev A, or F256k only) |
+| `0xFE` | Fetch the revision number of the debug interface |
+```
 
 ## Flash Sectors
 

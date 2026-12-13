@@ -14,21 +14,17 @@ The CODEC commands are based around a number of registers. Each command is reall
 
 The registers for the CODEC on the F256 are shown in table {numref}`%s <tab:codec_registers>`.
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|l|} \hline
-			Address & R/W & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 & Purpose \\ \hline \hline
-			\verb+0xD620+ & W & D7 & D6 & D5 & D4 & D3 & D2 & D1 & D0 & Command Low \\ \hline
-			\verb+0xD621+ & W & R6 & R5 & R4 & R3 & R2 & R1 & R0 & D8 & Command High \\ \hline
-			\verb+0xD622+ & R & \multicolumn{7}{|c|}{X} & BUSY & Status \\ \hline
-			\verb+0xD622+ & W & \multicolumn{7}{|c|}{X} & START & Control \\ \hline
-		\end{tabular}
-	\end{center}
-	\caption{CODEC Control Registers}
-	\label{tab:codec_registers}
-\end{table}
--->
+```{table} CODEC Control Registers
+:name: tab:codec_registers
+:class: cell-spans
+
+| Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Purpose |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
+| `0xD620` | W | D7 | D6 | D5 | D4 | D3 | D2 | D1 | D0 | Command Low |
+| `0xD621` | W | R6 | R5 | R4 | R3 | R2 | R1 | R0 | D8 | Command High |
+| `0xD622` | R | X | > | > | > | > | > | > | BUSY | Status |
+| `0xD622` | W | X | > | > | > | > | > | > | START | Control |
+```
 
 Bit 0 of the status/control register both triggers sending the command (on a write) and indicates if the CODEC is busy receiving a command (writing a 1 triggers the sending of the command, reading a 1 indicates that the CODEC is busy).
 
@@ -55,43 +51,33 @@ The F256 has support for dual SN76489 (PSG) sound chips, emulated in the FPGA. T
 
 Access to each PSG is through a single memory address, but that single address allows the CPU to write a value to eight different internal registers. For each tone generator, there is a ten bit frequency (which takes two bytes to set), and a four bit "attenuation" or volume level. For the noise generator, there is a noise control register and a noise attenuation register.
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{|c|c|c|c|l|} \hline
-			R2 & R1 & R0 & Channel & Purpose \\ \hline \hline
-			0 & 0 & 0 & Tone 1 & Frequency \\ \hline
-			0 & 0 & 1 & Tone 1 & Attenuation \\ \hline
-			0 & 1 & 0 & Tone 2 & Frequency \\ \hline
-			0 & 1 & 1 & Tone 2 & Attenuation \\ \hline
-			1 & 0 & 0 & Tone 3 & Frequency \\ \hline
-			1 & 0 & 1 & Tone 3 & Attenuation \\ \hline
-			1 & 1 & 0 & Noise & Control \\ \hline
-			1 & 1 & 1 & Noise & Attenuation \\ \hline
-		\end{tabular}
-	\end{center}
-	\caption{SN76489 Channel Registers}
-	\label{tab:psg_registers}
-\end{table}
--->
+```{table} SN76489 Channel Registers
+:name: tab:psg_registers
+
+| R2 | R1 | R0 | Channel | Purpose |
+| :---: | :---: | :---: | :---: | --- |
+| 0 | 0 | 0 | Tone 1 | Frequency |
+| 0 | 0 | 1 | Tone 1 | Attenuation |
+| 0 | 1 | 0 | Tone 2 | Frequency |
+| 0 | 1 | 1 | Tone 2 | Attenuation |
+| 1 | 0 | 0 | Tone 3 | Frequency |
+| 1 | 0 | 1 | Tone 3 | Attenuation |
+| 1 | 1 | 0 | Noise | Control |
+| 1 | 1 | 1 | Noise | Attenuation |
+```
 
 There are four basic formats of bytes that can be written to the port, as shown in table {numref}`%s <tab:psg_commands>`.
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{|c|c|c|c|c|c|c|c|l|} \hline
-			D7 & D6 & D5 & D4 & D3 & D2 & D1 & D0 & Purpose \\ \hline \hline
-			1 & R2 & R1 & R0 & F3 & F2 & F1 & F0 & Set the low four bits of the frequency \\ \hline
-			0 & X & F9 & F8 & F7 & F6 & F5 & F4 & Set the high six bits of the frequency \\ \hline
-			1 & 1 & 1 & 0 & X & FB & F1 & F0 & Set the type and frequency of the noise generator \\ \hline
-			1 & R2 & R1 & R0 & A3 & A2 & A1 & A0 & Set the attenuation (four bits) \\ \hline
-		\end{tabular}
-	\end{center}
-	\caption{SN76489 Command Formats}
-	\label{tab:psg_commands}
-\end{table}
--->
+```{table} SN76489 Command Formats
+:name: tab:psg_commands
+
+| D7 | D6 | D5 | D4 | D3 | D2 | D1 | D0 | Purpose |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
+| 1 | R2 | R1 | R0 | F3 | F2 | F1 | F0 | Set the low four bits of the frequency |
+| 0 | X | F9 | F8 | F7 | F6 | F5 | F4 | Set the high six bits of the frequency |
+| 1 | 1 | 1 | 0 | X | FB | F1 | F0 | Set the type and frequency of the noise generator |
+| 1 | R2 | R1 | R0 | A3 | A2 | A1 | A0 | Set the attenuation (four bits) |
+```
 
 Note: there is a PSG sound device for the left stereo channel and one for the right. The left channel PSG can be accessed at 0xD600, and the right channel at 0xD610. Both are in I/O page 0. There is also a sound "device" for managing the left and right PSGs together, which starts at 0xD608. The combined registers work in the same way as the left and right PSGs. Writing to the combined registers is equivalent to writing to the left and right channel registers simultaneously.
 
@@ -143,21 +129,16 @@ To turn it off later, we just need to write:
 
 Noise works differently from tones, since it is random. The noise generator on the PSG can produce two styles of noise determined by the FB bit: white noise (FB = 1), and periodic (FB = 0). The noise has a sort of frequency, based on either the system clock or the current output of tone 3. This frequency is set using the F1 and F0 bits:
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{|c|c|c|c|l|} \hline
-			F1 & F0 & Frequency \\ \hline \hline
-			0 & 0 & $C / 512$ \\ \hline
-			0 & 1 & $C / 1024$ \\ \hline
-			1 & 0 & $C / 2048$ \\ \hline
-			1 & 1 & Tone 3 output \\ \hline
-		\end{tabular}
-	\end{center}
-	\caption{SN76489 Noise Frequencies}
-	\label{tab:psg_noise_freq}
-\end{table}
--->
+```{table} SN76489 Noise Frequencies
+:name: tab:psg_noise_freq
+
+| F1 | F0 | Frequency |
+| :---: | :---: | :---: |
+| 0 | 0 | *C* / 512 |
+| 0 | 1 | *C* / 1024 |
+| 1 | 0 | *C* / 2048 |
+| 1 | 1 | Tone 3 output |
+```
 
 As an example, to set white noise of the highest frequency (*C* / 512 or around 6 kHz), we could use the code:
 
@@ -188,56 +169,46 @@ The SID chip provides three independent voices (so it can play three notes at on
 The type of wave form produced by a voice is controlled by the NOISE, PULSE, SAW, and TRI bits. If NOISE is set to 1, the output is random noise. If PULSE is set, a square wave is produced. If SAW is set, a saw tooth wave is produced. If TRI is set, the voice produces a triangle wave. If PULSE is set, the duty cycle of the square wave (or pulse width, if you prefer) is set by the PW bits according to the formula
 PW / 40.95 (expressed as a percent).
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
-			Voice & Offset & R/W & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\ \hline\hline
-            \multirow{7}{*}{V1} & 0 & W & F7 & F6 & F5 & F4 & F3 & F2 & F1 & F0 \\ \cline{2-11}
-            & 1 & W & F15 & F14 & F13 & F12 & F11 & F10 & F9 & F8 \\ \cline{2-11}
-            & 2 & W & PW7 & PW6 & PW5 & PW4 & PW3 & PW2 & PW1 & PW0 \\ \cline{2-11}
-            & 3 & W & \multicolumn{4}{|c|}{X} & PW11 & PW10 & PW9 & PW8 \\ \cline{2-11}
-            & 4 & W & NOISE & PULSE & SAW & TRI & TEST & RING & SYNC & GATE \\ \cline{2-11}
-            & 5 & W & ATK3 & ATK2 & ATK1 & ATK0 & DLY3 & DLY2 & DLY1 & DLY0 \\ \cline{2-11}
-            & 6 & W & STN3 & STN2 & STN1 & STN0 & RLS3 & RLS2 & RLS1 & RLS0 \\ \hline\hline
+```{table} SID V1 and V2 Registers
+:name: tab:sid_registers
+:class: cell-spans
 
-            \multirow{7}{*}{V2} & 7 & W & F7 & F6 & F5 & F4 & F3 & F2 & F1 & F0\\ \cline{2-11}
-            & 8 & W & F15 & F14 & F13 & F12 & F11 & F10 & F9 & F8 \\ \cline{2-11}
-            & 9 & W & PW7 & PW6 & PW5 & PW4 & PW3 & PW2 & PW1 & PW0 \\ \cline{2-11}
-            & 10 & W & \multicolumn{4}{|c|}{X} & PW11 & PW10 & PW9 & PW8 \\ \cline{2-11}
-            & 11 & W & NOISE & PULSE & SAW & TRI & TEST & RING & SYNC & GATE \\ \cline{2-11}
-            & 12 & W & ATK3 & ATK2 & ATK1 & ATK0 & DLY3 & DLY2 & DLY1 & DLY0 \\ \cline{2-11}
-            & 13 & W & STN3 & STN2 & STN1 & STN0 & RLS3 & RLS2 & RLS1 & RLS0 \\ \hline\hline
-		\end{tabular}
-	\end{center}
-	\caption{SID V1 and V2 Registers}
-	\label{tab:sid_registers}
-\end{table}
--->
+| Voice | Offset | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| V1 | 0 | W | F7 | F6 | F5 | F4 | F3 | F2 | F1 | F0 |
+| ^^ | 1 | W | F15 | F14 | F13 | F12 | F11 | F10 | F9 | F8 |
+| ^^ | 2 | W | PW7 | PW6 | PW5 | PW4 | PW3 | PW2 | PW1 | PW0 |
+| ^^ | 3 | W | X | > | > | > | PW11 | PW10 | PW9 | PW8 |
+| ^^ | 4 | W | NOISE | PULSE | SAW | TRI | TEST | RING | SYNC | GATE |
+| ^^ | 5 | W | ATK3 | ATK2 | ATK1 | ATK0 | DLY3 | DLY2 | DLY1 | DLY0 |
+| ^^ | 6 | W | STN3 | STN2 | STN1 | STN0 | RLS3 | RLS2 | RLS1 | RLS0 |
+| V2 | 7 | W | F7 | F6 | F5 | F4 | F3 | F2 | F1 | F0 |
+| ^^ | 8 | W | F15 | F14 | F13 | F12 | F11 | F10 | F9 | F8 |
+| ^^ | 9 | W | PW7 | PW6 | PW5 | PW4 | PW3 | PW2 | PW1 | PW0 |
+| ^^ | 10 | W | X | > | > | > | PW11 | PW10 | PW9 | PW8 |
+| ^^ | 11 | W | NOISE | PULSE | SAW | TRI | TEST | RING | SYNC | GATE |
+| ^^ | 12 | W | ATK3 | ATK2 | ATK1 | ATK0 | DLY3 | DLY2 | DLY1 | DLY0 |
+| ^^ | 13 | W | STN3 | STN2 | STN1 | STN0 | RLS3 | RLS2 | RLS1 | RLS0 |
+```
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
-			Voice & Offset & R/W & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\ \hline\hline
-            \multirow{7}{*}{V3} & 14 & W & F7 & F6 & F5 & F4 & F3 & F2 & F1 & F0 \\ \cline{2-11}
-            & 15 & W & F15 & F14 & F13 & F12 & F11 & F10 & F9 & F8 \\ \cline{2-11}
-            & 16 & W & PW7 & PW6 & PW5 & PW4 & PW3 & PW2 & PW1 & PW0 \\ \cline{2-11}
-            & 17 & W & \multicolumn{4}{|c|}{X} & PW11 & PW10 & PW9 & PW8 \\ \cline{2-11}
-            & 18 & W & NOISE & PULSE & SAW & TRI & TEST & RING & SYNC & GATE \\ \cline{2-11}
-            & 19 & W & ATK3 & ATK2 & ATK1 & ATK0 & DLY3 & DLY2 & DLY1 & DLY0 \\ \cline{2-11}
-            & 20 & W & STN3 & STN2 & STN1 & STN0 & RLS3 & RLS2 & RLS1 & RLS0 \\ \hline\hline
+```{table} SID V3 and Miscellaneous Registers
+:name: tab:sid_registers_v3_global
+:class: cell-spans
 
-            \multirow{4}{*}{} & 21 & W & \multicolumn{5}{|c|}{X} & FC2 & FC1 & FC0 \\ \cline{2-11}
-            & 22 & W & FC10 & FC9 & FC8 & FC7 & FC6 & FC5 & FC4 & FC3 \\ \cline{2-11}
-            & 23 & W & RES3 & RES2 & RES1 & RES0 & EXT & FILTV3 & FILTV2 & FILTV1 \\ \cline{2-11}
-            & 24 & W & MUTEV3 & HIGH & BAND & LOW & VOL3 & VOL2 & VOL1 & VOL0 \\ \hline
-		\end{tabular}
-	\end{center}
-	\caption{SID V3 and Miscellaneous Registers}
-	\label{tab:sid_registers_v3_global}
-\end{table}
--->
+| Voice | Offset | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| V3 | 14 | W | F7 | F6 | F5 | F4 | F3 | F2 | F1 | F0 |
+| ^^ | 15 | W | F15 | F14 | F13 | F12 | F11 | F10 | F9 | F8 |
+| ^^ | 16 | W | PW7 | PW6 | PW5 | PW4 | PW3 | PW2 | PW1 | PW0 |
+| ^^ | 17 | W | X | > | > | > | PW11 | PW10 | PW9 | PW8 |
+| ^^ | 18 | W | NOISE | PULSE | SAW | TRI | TEST | RING | SYNC | GATE |
+| ^^ | 19 | W | ATK3 | ATK2 | ATK1 | ATK0 | DLY3 | DLY2 | DLY1 | DLY0 |
+| ^^ | 20 | W | STN3 | STN2 | STN1 | STN0 | RLS3 | RLS2 | RLS1 | RLS0 |
+|  | 21 | W | X | > | > | > | > | FC2 | FC1 | FC0 |
+| ^^ | 22 | W | FC10 | FC9 | FC8 | FC7 | FC6 | FC5 | FC4 | FC3 |
+| ^^ | 23 | W | RES3 | RES2 | RES1 | RES0 | EXT | FILTV3 | FILTV2 | FILTV1 |
+| ^^ | 24 | W | MUTEV3 | HIGH | BAND | LOW | VOL3 | VOL2 | VOL1 | VOL0 |
+```
 
 The frequency of the waveform is set by the bits `F[15..0]`. This number sets the actual frequency according the the formula:
 
@@ -289,17 +260,12 @@ The F256k includes a physical OPL3 sound chip, specifically the Yamaha YMF262 so
 
 The OPL3 provides many registers or ports for setting the various parameters. These ports are arranged in an address space of 9 bits (0x000--0x1FF). To access these ports, the CPU must first write the address of the port desired into one of two address registers. It then must write the data to be written to that port into the data register. To maintain compatibility with older versions of the Yamaha FM synthesizer chips, these ports are accessed through two different sets of address registers. For ports 0x000 through 0x0FF, the first address register is used. For ports 0x100 through 0x1FF, the second address register is used. See table {numref}`%s <tab:opl3_registers>`.
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{|c|c|l|} \hline
-			Address & R/W & Purpose \\ \hline \hline
-			\verb+0xD580+ & W & Address pointer register for ports 0x000--0x0FF \\ \hline
-			\verb+0xD581+ & W & Data register for all ports \\ \hline
-			\verb+0xD582+ & W & Address pointer register for ports 0x100--0x1FF \\ \hline
-		\end{tabular}
-	\end{center}
-	\caption{OPL3 Registers}
-	\label{tab:opl3_registers}
-\end{table}
--->
+```{table} OPL3 Registers
+:name: tab:opl3_registers
+
+| Address | R/W | Purpose |
+| :---: | :---: | --- |
+| `0xD580` | W | Address pointer register for ports 0x000--0x0FF |
+| `0xD581` | W | Data register for all ports |
+| `0xD582` | W | Address pointer register for ports 0x100--0x1FF |
+```

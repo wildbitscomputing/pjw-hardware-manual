@@ -24,29 +24,25 @@ There are several differences with tile maps, however:
 
 There are three tile maps supported by TinyVicky, each of which has 12 bytes worth of registers (see table: {numref}`%s <tab:tilemap_reg>`). Tile map 0 starts at 0xD200. Tile map 1 starts at 0xD20C. Tile map 2 starts at 0xD218.
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
-            Offset & R/W & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\ \hline\hline
-            0 & W & \multicolumn{3}{|c|}{---} & TILE\_SIZE & \multicolumn{3}{|c|}{---} & ENABLE \\ \hline
-            1 & W & AD7 & AD6 & AD5 & AD4 & AD3 & AD2 & AD1 & AD0 \\ \hline
-            2 & W & AD15 & AD14 & AD13 & AD12 & AD11 & AD10 & AD9 & AD8 \\ \hline
-            3 & W & \multicolumn{5}{|c|}{---} & AD18 & AD17 & AD16 \\ \hline
-            4 & W & \multicolumn{8}{|c|}{MAP\_SIZE\_X} \\ \hline
-            5 & W & \multicolumn{8}{|c|}{RESERVED} \\ \hline
-            6 & W & \multicolumn{8}{|c|}{MAP\_SIZE\_Y} \\ \hline
-            7 & W & \multicolumn{8}{|c|}{RESERVED} \\ \hline
-            8 & W & X3 & X2 & X1 & X0 & SSX3 & SSX2 & SSX1 & SSX0 \\ \hline
-            9 & W & \multicolumn{2}{|c|}{---} & X9 & X8 & X7 & X6 & X5 & X4 \\ \hline
-            10 & W & Y3 & Y2 & Y1 & Y0 & SSY3 & SSY2 & SSY1 & SSY0 \\ \hline
-            11 & W & \multicolumn{4}{|c|}{---} & Y7 & Y6 & Y5 & Y4 \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{Tile Map Registers}
-    \label{tab:tilemap_reg}
-\end{table}
--->
+```{table} Tile Map Registers
+:name: tab:tilemap_reg
+:class: cell-spans
+
+| Offset | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 | W | --- | > | > | TILE_SIZE | --- | > | > | ENABLE |
+| 1 | W | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| 2 | W | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| 3 | W | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| 4 | W | MAP_SIZE_X | > | > | > | > | > | > | > |
+| 5 | W | RESERVED | > | > | > | > | > | > | > |
+| 6 | W | MAP_SIZE_Y | > | > | > | > | > | > | > |
+| 7 | W | RESERVED | > | > | > | > | > | > | > |
+| 8 | W | X3 | X2 | X1 | X0 | SSX3 | SSX2 | SSX1 | SSX0 |
+| 9 | W | --- | > | X9 | X8 | X7 | X6 | X5 | X4 |
+| 10 | W | Y3 | Y2 | Y1 | Y0 | SSY3 | SSY2 | SSY1 | SSY0 |
+| 11 | W | --- | > | > | > | Y7 | Y6 | Y5 | Y4 |
+```
 
 TILE_SIZE
 : if 1, tiles are 8 pixels wide by 8 tall. If 0, tiles are 16 pixels wide by 16 pixels tall
@@ -85,18 +81,14 @@ CLUT
 
 This attribute system makes tiles very powerful. Effectively, a single tile map can display 1,024 completely unique shapes at one time by using all eight tile sets. Also, since the CLUT is set for each tile in the attributes, the number of tiles needed can be reduced by clever use of recoloring.
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|} \hline
-            15 & 14 & 13 & 12 & 11 & 10 & 9 & 8 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\ \hline\hline
-            \multicolumn{3}{|c|}{---} & \multicolumn{2}{|c|}{CLUT} & \multicolumn{3}{|c|}{SET} & \multicolumn{8}{|c|}{TILE NUMBER} \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{A Tile Map Entry}
-    \label{tab:tile_bits}
-\end{table}
--->
+```{table} A Tile Map Entry
+:name: tab:tile_bits
+:class: cell-spans
+
+| 15 | 14 | 13 | 12 | 11 | 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| --- | > | > | CLUT | > | SET | > | > | TILE NUMBER | > | > | > | > | > | > | > |
+```
 
 ### Scrolling
 
@@ -112,98 +104,79 @@ Essentially, a tile set is just a bitmap, but of a smaller size and arranged in 
 
 As with bitmaps and sprites, the pixels of the tiles are each an individual byte. The contents of the byte (0 -- 255) serving as an index into a color lookup table. The pixels are also laid out in left-to-right and top-to-bottom order, just as with bitmaps and individual sprites.
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|} \hline
-            & \multicolumn{16}{|c|}{128 or 256 pixels} \\ \hline
-            \multirow{16}{*}{\rotatebox{90}{128 or 256 pixels}}
-            & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\ \cline{2-17}
-            & 16 & 17 & 18 & 19 & 20 & 21 & 22 & 23 & 24 & 25 & 26 & 27 & 28 & 29 & 30 & 31 \\ \cline{2-17}
-            & 32 & 33 & 34 & 35 & 36 & 37 & 38 & 39 & 40 & 41 & 42 & 43 & 44 & 45 & 46 & 46 \\ \cline{2-17}
-            & 48 & 49 & 50 & 51 & 52 & 53 & 54 & 55 & 56 & 57 & 58 & 59 & 60 & 61 & 62 & 63 \\ \cline{2-17}
-            & 64 & 65 & 66 & 67 & 68 & 69 & 60 & 71 & 72 & 73 & 74 & 75 & 76 & 77 & 78 & 79 \\ \cline{2-17}
-            & 80 & 81 & 82 & 83 & 84 & 85 & 86 & 87 & 88 & 89 & 90 & 91 & 92 & 93 & 94 & 95 \\ \cline{2-17}
-            & 96 & 97 & 98 & 99 & 100 & 101 & 102 & 103 & 104 & 105 & 106 & 107 & 108 & 109 & 110 & 111 \\ \cline{2-17}
-            & 112 & 113 & 114 & 115 & 116 & 117 & 118 & 119 & 120 & 121 & 122 & 123 & 124 & 125 & 126 & 127 \\ \cline{2-17}
-            & 128 & 129 & 130 & 131 & 132 & 133 & 134 & 135 & 136 & 137 & 138 & 139 & 140 & 141 & 142 & 143 \\ \cline{2-17}
-            & 144 & 145 & 146 & 147 & 148 & 149 & 150 & 151 & 152 & 153 & 154 & 155 & 156 & 157 & 158 & 159 \\ \cline{2-17}
-            & 160 & 161 & 162 & 163 & 164 & 165 & 166 & 167 & 168 & 169 & 170 & 171 & 172 & 173 & 174 & 175 \\ \cline{2-17}
-            & 176 & 177 & 178 & 179 & 180 & 181 & 182 & 183 & 184 & 185 & 186 & 187 & 188 & 189 & 190 & 191 \\ \cline{2-17}
-            & 192 & 193 & 194 & 195 & 196 & 197 & 198 & 199 & 200 & 201 & 202 & 203 & 204 & 205 & 206 & 207 \\ \cline{2-17}
-            & 208 & 209 & 210 & 211 & 212 & 213 & 214 & 215 & 216 & 217 & 218 & 219 & 220 & 221 & 222 & 223 \\ \cline{2-17}
-            & 224 & 225 & 226 & 227 & 228 & 229 & 230 & 231 & 232 & 233 & 234 & 235 & 236 & 237 & 238 & 239 \\ \cline{2-17}
-            & 240 & 241 & 242 & 243 & 244 & 245 & 246 & 247 & 248 & 249 & 250 & 251 & 252 & 253 & 254 & 255 \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{Arrangement of Tiles in a Tile Set Image}
-    \label{tab:tile_set_layout}
-\end{table}
--->
+```{table} Arrangement of Tiles in a Tile Set Image
+:name: tab:tile_set_layout
+:class: cell-spans
+
+|  | 128 or 256 pixels | > | > | > | > | > | > | > | > | > | > | > | > | > | > | > |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 128 or 256 pixels | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+| ^^ | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 |
+| ^^ | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 46 |
+| ^^ | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 58 | 59 | 60 | 61 | 62 | 63 |
+| ^^ | 64 | 65 | 66 | 67 | 68 | 69 | 60 | 71 | 72 | 73 | 74 | 75 | 76 | 77 | 78 | 79 |
+| ^^ | 80 | 81 | 82 | 83 | 84 | 85 | 86 | 87 | 88 | 89 | 90 | 91 | 92 | 93 | 94 | 95 |
+| ^^ | 96 | 97 | 98 | 99 | 100 | 101 | 102 | 103 | 104 | 105 | 106 | 107 | 108 | 109 | 110 | 111 |
+| ^^ | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119 | 120 | 121 | 122 | 123 | 124 | 125 | 126 | 127 |
+| ^^ | 128 | 129 | 130 | 131 | 132 | 133 | 134 | 135 | 136 | 137 | 138 | 139 | 140 | 141 | 142 | 143 |
+| ^^ | 144 | 145 | 146 | 147 | 148 | 149 | 150 | 151 | 152 | 153 | 154 | 155 | 156 | 157 | 158 | 159 |
+| ^^ | 160 | 161 | 162 | 163 | 164 | 165 | 166 | 167 | 168 | 169 | 170 | 171 | 172 | 173 | 174 | 175 |
+| ^^ | 176 | 177 | 178 | 179 | 180 | 181 | 182 | 183 | 184 | 185 | 186 | 187 | 188 | 189 | 190 | 191 |
+| ^^ | 192 | 193 | 194 | 195 | 196 | 197 | 198 | 199 | 200 | 201 | 202 | 203 | 204 | 205 | 206 | 207 |
+| ^^ | 208 | 209 | 210 | 211 | 212 | 213 | 214 | 215 | 216 | 217 | 218 | 219 | 220 | 221 | 222 | 223 |
+| ^^ | 224 | 225 | 226 | 227 | 228 | 229 | 230 | 231 | 232 | 233 | 234 | 235 | 236 | 237 | 238 | 239 |
+| ^^ | 240 | 241 | 242 | 243 | 244 | 245 | 246 | 247 | 248 | 249 | 250 | 251 | 252 | 253 | 254 | 255 |
+```
 
 TinyVicky supports eight separate tile sets. Each one has a single three byte address register, which provides the address to the tile set pixel data, and a configuration register (see table: {numref}`%s <tab:tile_set_addr>`). To use them, a program simply stores the address of the pixel data to use into the appropriate address register. The configuration register contains a single SQUARE flag, which indicates the layout of the tile set image. If SQUARE is set (1), the tile set image is square (128 × 128 pixels for 8 × 8 tiles or 256 × 256 pixels for 16 × 16 tiles). If SQUARE is clear (0), the tile set image is vertical (8 × 2,048 pixels for 8 × 8 tiles, or 16 × 4,096 pixels for 16 × 16 tiles).
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
-            Address & R/W & Tile Set & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\ \hline\hline
-            \verb+0xD280+ & W & \multirow{4}{*}{0} & AD7 & AD6 & AD5 & AD4 & AD3 & AD2 & AD1 & AD0 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD281+ & W &                    & AD15 & AD14 & AD13 & AD12 & AD11 & AD10 & AD9 & AD8 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD282+ & W &                    & \multicolumn{5}{|c|}{---} & AD18 & AD17 & AD16 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD283+ & W &                    & \multicolumn{4}{|c|}{---} & SQUARE & \multicolumn{3}{|c|}{---} \\ \hline\hline
+```{table} Tile Set 0--3 Registers
+:name: tab:tile_set_addr
+:class: cell-spans
 
-            \verb+0xD284+ & W & \multirow{4}{*}{1} & AD7 & AD6 & AD5 & AD4 & AD3 & AD2 & AD1 & AD0 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD285+ & W &                    & AD15 & AD14 & AD13 & AD12 & AD11 & AD10 & AD9 & AD8 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD286+ & W &                    & \multicolumn{5}{|c|}{---} & AD18 & AD17 & AD16 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD287+ & W &                    & \multicolumn{4}{|c|}{---} & SQUARE & \multicolumn{3}{|c|}{---} \\ \hline\hline
+| Address | R/W | Tile Set | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0xD280` | W | 0 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `0xD281` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `0xD282` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `0xD283` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+| `0xD284` | W | 1 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `0xD285` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `0xD286` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `0xD287` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+| `0xD288` | W | 2 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `0xD289` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `0xD28A` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `0xD28B` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+| `0xD28C` | W | 3 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `0xD28D` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `0xD28E` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `0xD28F` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+```
 
-            \verb+0xD288+ & W & \multirow{4}{*}{2} & AD7 & AD6 & AD5 & AD4 & AD3 & AD2 & AD1 & AD0 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD289+ & W &                    & AD15 & AD14 & AD13 & AD12 & AD11 & AD10 & AD9 & AD8 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD28A+ & W &                    & \multicolumn{5}{|c|}{---} & AD18 & AD17 & AD16 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD28B+ & W &                    & \multicolumn{4}{|c|}{---} & SQUARE & \multicolumn{3}{|c|}{---} \\ \hline\hline
+```{table} Tile Set Registers 4--7
+:name: tab:tile_set_addr_4_7
+:class: cell-spans
 
-            \verb+0xD28C+ & W & \multirow{4}{*}{3} & AD7 & AD6 & AD5 & AD4 & AD3 & AD2 & AD1 & AD0 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD28D+ & W &                    & AD15 & AD14 & AD13 & AD12 & AD11 & AD10 & AD9 & AD8 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD28E+ & W &                    & \multicolumn{5}{|c|}{---} & AD18 & AD17 & AD16 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD28F+ & W &                    & \multicolumn{4}{|c|}{---} & SQUARE & \multicolumn{3}{|c|}{---} \\ \hline\hline
-        \end{tabular}
-    \end{center}
-    \caption{Tile Set 0--3 Registers}
-    \label{tab:tile_set_addr}
-\end{table}
--->
-
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
-            Address & R/W & Tile Set & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\ \hline\hline
-            \verb+0xD290+ & W & \multirow{4}{*}{4} & AD7 & AD6 & AD5 & AD4 & AD3 & AD2 & AD1 & AD0 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD291+ & W &                    & AD15 & AD14 & AD13 & AD12 & AD11 & AD10 & AD9 & AD8 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD292+ & W &                    & \multicolumn{5}{|c|}{---} & AD18 & AD17 & AD16 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD293+ & W &                    & \multicolumn{4}{|c|}{---} & SQUARE & \multicolumn{3}{|c|}{---} \\ \hline\hline
-
-            \verb+0xD294+ & W & \multirow{4}{*}{5} & AD7 & AD6 & AD5 & AD4 & AD3 & AD2 & AD1 & AD0 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD295+ & W &                    & AD15 & AD14 & AD13 & AD12 & AD11 & AD10 & AD9 & AD8 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD296+ & W &                    & \multicolumn{5}{|c|}{---} & AD18 & AD17 & AD16 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD297+ & W &                    & \multicolumn{4}{|c|}{---} & SQUARE & \multicolumn{3}{|c|}{---} \\ \hline\hline
-
-            \verb+0xD298+ & W & \multirow{4}{*}{6} & AD7 & AD6 & AD5 & AD4 & AD3 & AD2 & AD1 & AD0 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD299+ & W &                    & AD15 & AD14 & AD13 & AD12 & AD11 & AD10 & AD9 & AD8 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD29A+ & W &                    & \multicolumn{5}{|c|}{---} & AD18 & AD17 & AD16 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD29B+ & W &                    & \multicolumn{4}{|c|}{---} & SQUARE & \multicolumn{3}{|c|}{---} \\ \hline\hline
-
-            \verb+0xD29C+ & W & \multirow{4}{*}{7} & AD7 & AD6 & AD5 & AD4 & AD3 & AD2 & AD1 & AD0 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD29D+ & W &                    & AD15 & AD14 & AD13 & AD12 & AD11 & AD10 & AD9 & AD8 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD29E+ & W &                    & \multicolumn{5}{|c|}{---} & AD18 & AD17 & AD16 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD29F+ & W &                    & \multicolumn{4}{|c|}{---} & SQUARE & \multicolumn{3}{|c|}{---} \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{Tile Set Registers 4--7}
-    \label{tab:tile_set_addr_4_7}
-\end{table}
--->
+| Address | R/W | Tile Set | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0xD290` | W | 4 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `0xD291` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `0xD292` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `0xD293` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+| `0xD294` | W | 5 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `0xD295` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `0xD296` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `0xD297` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+| `0xD298` | W | 6 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `0xD299` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `0xD29A` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `0xD29B` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+| `0xD29C` | W | 7 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `0xD29D` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `0xD29E` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `0xD29F` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+```
 
 ### Example: A Simple Tile Map
 

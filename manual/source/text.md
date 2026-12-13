@@ -41,33 +41,28 @@ The text LUTs are stored in I/O page 0. The foreground LUT starts at 0xD800, and
 
 Each LUT is a list of 16 entries. Each entry is a set of four bytes: blue, green, red, and alpha (in that order). Each byte indicates how much of that primary color is present as a component of the actual color. The values range from 0 (none) to 255 (as much as possible). Currently, the alpha channel is not used and is there for future expansion.
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|} \hline
-            Index & R/W & Foreground & Background & 0 & 1 & 2 & 3 \\ \hline\hline
-            0 & W & \verb+0xD800+ & \verb+0xD840+ & BLUE\_0 & GREEN\_0 & RED\_0 & X \\ \hline
-            1 & W & \verb+0xD804+ & \verb+0xD844+ & BLUE\_1 & GREEN\_1 & RED\_1 & X \\ \hline
-            2 & W & \verb+0xD808+ & \verb+0xD848+ & BLUE\_2 & GREEN\_2 & RED\_2 & X \\ \hline
-            3 & W & \verb+0xD80C+ & \verb+0xD84C+ & BLUE\_3 & GREEN\_3 & RED\_3 & X \\ \hline
-            4 & W & \verb+0xD810+ & \verb+0xD850+ & BLUE\_4 & GREEN\_4 & RED\_4 & X \\ \hline
-            5 & W & \verb+0xD814+ & \verb+0xD854+ & BLUE\_5 & GREEN\_5 & RED\_5 & X \\ \hline
-            6 & W & \verb+0xD818+ & \verb+0xD858+ & BLUE\_6 & GREEN\_6 & RED\_6 & X \\ \hline
-            7 & W & \verb+0xD81C+ & \verb+0xD85C+ & BLUE\_7 & GREEN\_7 & RED\_7 & X \\ \hline
-            8 & W & \verb+0xD820+ & \verb+0xD860+ & BLUE\_8 & GREEN\_8 & RED\_8 & X \\ \hline
-            9 & W & \verb+0xD824+ & \verb+0xD864+ & BLUE\_9 & GREEN\_9 & RED\_9 & X \\ \hline
-            10 & W & \verb+0xD828+ & \verb+0xD868+ & BLUE\_10 & GREEN\_10 & RED\_10 & X \\ \hline
-            11 & W & \verb+0xD82C+ & \verb+0xD86C+ & BLUE\_11 & GREEN\_11 & RED\_11 & X \\ \hline
-            12 & W & \verb+0xD830+ & \verb+0xD870+ & BLUE\_12 & GREEN\_12 & RED\_12 & X \\ \hline
-            13 & W & \verb+0xD834+ & \verb+0xD874+ & BLUE\_13 & GREEN\_13 & RED\_13 & X \\ \hline
-            14 & W & \verb+0xD838+ & \verb+0xD878+ & BLUE\_14 & GREEN\_14 & RED\_14 & X \\ \hline
-            15 & W & \verb+0xD83C+ & \verb+0xD87C+ & BLUE\_15 & GREEN\_15 & RED\_15 & X \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{Text Color Lookup Tables}
-    \label{tab:text_luts}
-\end{table}
--->
+```{table} Text Color Lookup Tables
+:name: tab:text_luts
+
+| Index | R/W | Foreground | Background | 0 | 1 | 2 | 3 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 | W | `0xD800` | `0xD840` | BLUE_0 | GREEN_0 | RED_0 | X |
+| 1 | W | `0xD804` | `0xD844` | BLUE_1 | GREEN_1 | RED_1 | X |
+| 2 | W | `0xD808` | `0xD848` | BLUE_2 | GREEN_2 | RED_2 | X |
+| 3 | W | `0xD80C` | `0xD84C` | BLUE_3 | GREEN_3 | RED_3 | X |
+| 4 | W | `0xD810` | `0xD850` | BLUE_4 | GREEN_4 | RED_4 | X |
+| 5 | W | `0xD814` | `0xD854` | BLUE_5 | GREEN_5 | RED_5 | X |
+| 6 | W | `0xD818` | `0xD858` | BLUE_6 | GREEN_6 | RED_6 | X |
+| 7 | W | `0xD81C` | `0xD85C` | BLUE_7 | GREEN_7 | RED_7 | X |
+| 8 | W | `0xD820` | `0xD860` | BLUE_8 | GREEN_8 | RED_8 | X |
+| 9 | W | `0xD824` | `0xD864` | BLUE_9 | GREEN_9 | RED_9 | X |
+| 10 | W | `0xD828` | `0xD868` | BLUE_10 | GREEN_10 | RED_10 | X |
+| 11 | W | `0xD82C` | `0xD86C` | BLUE_11 | GREEN_11 | RED_11 | X |
+| 12 | W | `0xD830` | `0xD870` | BLUE_12 | GREEN_12 | RED_12 | X |
+| 13 | W | `0xD834` | `0xD874` | BLUE_13 | GREEN_13 | RED_13 | X |
+| 14 | W | `0xD838` | `0xD878` | BLUE_14 | GREEN_14 | RED_14 | X |
+| 15 | W | `0xD83C` | `0xD87C` | BLUE_15 | GREEN_15 | RED_15 | X |
+```
 
 ## Color Matrix
 
@@ -109,19 +104,15 @@ Let's say the color value at 0xC123 is 0x45. This means that the foreground colo
 
 Whether text mode is being displayed (and in what resolution) is controlled by the VICKY Master Control Registers (see table {numref}`%s <tab:vky_master_ctrl_reg>`). For now, we're going to ignore most of the bits, which are used by other display modes. For text mode, we really only care about the TEXT bit, which needs to be set to turn on the text display. The resolution is controlled by DBL_Y, DBL_X, and CLK_70. If we set 0xD000 to 0x01 and 0xD001 to 0x00, that will put us into text mode at 80 × 60.
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|} \hline
-            Address & R/W & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\ \hline\hline
-            \verb+0xD000+ & R/W & X & GAMMA & SPRITE & TILE & BITMAP & GRAPH & OVRLY & TEXT \\ \hline
-            \verb+0xD001+ & R/W & \multicolumn{2}{|c|}{---} & FON\_SET & FON\_OVLY & MON\_SLP & DBL\_Y & DBL\_X & CLK\_70 \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{VICKY Master Control Registers}
-    \label{tab:vky_master_ctrl_reg}
-\end{table}
--->
+```{table} VICKY Master Control Registers
+:name: tab:vky_master_ctrl_reg
+:class: cell-spans
+
+| Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0xD000` | R/W | X | GAMMA | SPRITE | TILE | BITMAP | GRAPH | OVRLY | TEXT |
+| `0xD001` | R/W | --- | > | FON_SET | FON_OVLY | MON_SLP | DBL_Y | DBL_X | CLK_70 |
+```
 
 TEXT
 : if set (1), text mode display is enabled
@@ -172,23 +163,74 @@ The F256 treats each character as a square of pixels, 8 pixels on a side. A pixe
 
 As an example, let's say we wanted to have a fancy "F" for character 0:
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|} \hline
-            $\square$ & $\square$ & $\square$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & 0x1F \\ \hline
-            $\square$ & $\square$ & $\blacksquare$ & $\blacksquare$ & $\square$ & $\square$ & $\square$ & $\square$ & 0x30 \\ \hline
-            $\square$ & $\square$ & $\blacksquare$ & $\blacksquare$ & $\square$ & $\square$ & $\square$ & $\square$ & 0x30 \\ \hline
-            $\square$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\blacksquare$ & $\square$ & $\square$ & 0x7C \\ \hline
-            $\square$ & $\blacksquare$ & $\blacksquare$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & 0x60 \\ \hline
-            $\blacksquare$ & $\blacksquare$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & 0xC0 \\ \hline
-            $\blacksquare$ & $\blacksquare$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & 0xC0 \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{A sample character}
-    \label{tab:text_font}
-\end{table}
--->
+```{list-table} A sample character
+:name: tab:text_font
+:header-rows: 0
+
+* - □
+  - □
+  - □
+  - ■
+  - ■
+  - ■
+  - ■
+  - ■
+  - 0x1F
+* - □
+  - □
+  - ■
+  - ■
+  - □
+  - □
+  - □
+  - □
+  - 0x30
+* - □
+  - □
+  - ■
+  - ■
+  - □
+  - □
+  - □
+  - □
+  - 0x30
+* - □
+  - ■
+  - ■
+  - ■
+  - ■
+  - ■
+  - □
+  - □
+  - 0x7C
+* - □
+  - ■
+  - ■
+  - □
+  - □
+  - □
+  - □
+  - □
+  - 0x60
+* - ■
+  - ■
+  - □
+  - □
+  - □
+  - □
+  - □
+  - □
+  - 0xC0
+* - ■
+  - ■
+  - □
+  - □
+  - □
+  - □
+  - □
+  - □
+  - 0xC0
+```
 
 The glyph to display would be defined by the eight byte sequence 0x1F, 0x30, 0x30, 0x7C, 0x60, 0xC0, 0xC0. We would store that sequence in I/O page 0, starting at 0xC000 (0x1F), through 0xC007 (0xC0). After that was set, any time the byte 0x00 is written to screen memory, the glyph "F" would be displayed in that position.
 
@@ -196,23 +238,19 @@ The glyph to display would be defined by the eight byte sequence 0x1F, 0x30, 0x3
 
 F256 has a text mode cursor. The text mode cursor is implemented as a character which is displayed in a (*x*, *y*) position on the screen, visually replacing the character ordinarily at that position. It may be displayed continuously, or it may flash at one of four rates. When flashing, that position in the text screen will alternate between the text cursor and the character at that position in the text matrix. The color for the text cursor comes from the color for the position on the screen as specified in the color matrix. In other words, the text cursor does not have its own color. The text cursor registers are located in I/O bank 0.
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
-            Address & R/W & Name & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\\hline\hline
-            \verb+0xD010+ & R/W & CCR & \multicolumn{4}{|c|}{---} & FLASH\_DIS & \multicolumn{2}{|c|}{RATE} & ENABLE \\ \hline
-            \verb+0xD012+ & R/W & CCH & \multicolumn{8}{|c|}{Cursor character} \\ \hline
-            \verb+0xD014+ & R/W & \multirow{2}{*}{CURX} & X7 & X6 & X5 & X4 & X3 & X2 & X1 & X0 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD015+ & R/W &  & X15 & X14 & X13 & X12 & X11 & X10 & X9 & X8 \\ \hline
-            \verb+0xD016+ & R/W & \multirow{2}{*}{CURY} & Y7 & Y6 & Y5 & Y4 & Y3 & Y2 & Y1 & Y0 \\ \cline{1-2}\cline{4-11}
-            \verb+0xD017+ & R/W &  & Y15 & Y14 & Y13 & Y12 & Y11 & Y10 & Y9 & Y8 \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{Text Cursor Registers}
-    \label{tab:txt_crsr_reg}
-\end{table}
--->
+```{table} Text Cursor Registers
+:name: tab:txt_crsr_reg
+:class: cell-spans
+
+| Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0xD010` | R/W | CCR | --- | > | > | > | FLASH_DIS | RATE | > | ENABLE |
+| `0xD012` | R/W | CCH | Cursor character | > | > | > | > | > | > | > |
+| `0xD014` | R/W | CURX | X7 | X6 | X5 | X4 | X3 | X2 | X1 | X0 |
+| `0xD015` | R/W | ^^ | X15 | X14 | X13 | X12 | X11 | X10 | X9 | X8 |
+| `0xD016` | R/W | CURY | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
+| `0xD017` | R/W | ^^ | Y15 | Y14 | Y13 | Y12 | Y11 | Y10 | Y9 | Y8 |
+```
 
 ENABLE
 : if this flag is set (1), the cursor is enabled
@@ -232,18 +270,13 @@ CURX
 CURY
 : the row number (16-bit) for the cursor
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|} \hline
-            RATE1 & RATE0 & Rate \\\hline\hline
-            0 & 0 & 1s \\ \hline
-            0 & 1 & $1/2$s \\ \hline
-            1 & 0 & $1/4$s \\ \hline
-            1 & 1 & $1/5$s \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{Text Cursor Flash Rates}
-    \label{tab:txt_crsr_rates}
-\end{table}
--->
+```{table} Text Cursor Flash Rates
+:name: tab:txt_crsr_rates
+
+| RATE1 | RATE0 | Rate |
+| :---: | :---: | :---: |
+| 0 | 0 | 1s |
+| 0 | 1 | 1/2s |
+| 1 | 0 | 1/4s |
+| 1 | 1 | 1/5s |
+```

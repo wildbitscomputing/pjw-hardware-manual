@@ -2,22 +2,18 @@
 
 The F256 provides a single PS/2 port for use with either a keyboard or a mouse. This port is accessed through five registers, which provide very simple access to a PS/2 device. The F256 does not have a full PS/2 controller, but instead provides mostly raw access to the data stream. It does make some attempt to translate set 2 scan codes to ASCII character code, although raw scan codes may be read instead. See table {numref}`%s <tab:ps2_reg>` for details.
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
-            Address & R/W & Name & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\\hline\hline
-            \verb+0xD640+ & R/W & PS2\_CTRL & \multicolumn{2}{|c|}{---} & MCLR & KCLR & M\_WR & --- & K\_WR & --- \\\hline
-            \verb+0xD641+ & R/W & PS2\_OUT & \multicolumn{8}{|l|}{Data to send to keyboard} \\ \hline
-            \verb+0xD642+ & R & KBD\_IN & \multicolumn{8}{|l|}{Data from the keyboard input FIFO} \\ \hline
-            \verb+0xD643+ & R & MS\_IN & \multicolumn{8}{|l|}{Data from the mouse input FIFO} \\ \hline
-            \verb+0xD644+ & R & PS2\_STAT & K\_AK & K\_NK & M\_AK & M\_NK & \multicolumn{2}{|c|}{---} & MEMP & KEMP \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{PS/2 Port Registers}
-    \label{tab:ps2_reg}
-\end{table}
--->
+```{table} PS/2 Port Registers
+:name: tab:ps2_reg
+:class: cell-spans
+
+| Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0xD640` | R/W | PS2_CTRL | --- | > | MCLR | KCLR | M_WR | --- | K_WR | --- |
+| `0xD641` | R/W | PS2_OUT | Data to send to keyboard | > | > | > | > | > | > | > |
+| `0xD642` | R | KBD_IN | Data from the keyboard input FIFO | > | > | > | > | > | > | > |
+| `0xD643` | R | MS_IN | Data from the mouse input FIFO | > | > | > | > | > | > | > |
+| `0xD644` | R | PS2_STAT | K_AK | K_NK | M_AK | M_NK | --- | > | MEMP | KEMP |
+```
 
 K_WR
 : set to 1 then 0 to send a byte written on PS2_OUT to the keyboard
@@ -59,25 +55,21 @@ The F256 provides for a grayscale hardware mouse pointer. The pointer is a 16 ×
 
 The position of the mouse pointer is controlled in one of two ways. In the default approach (MODE = 0), the system software will monitor mouse movements, determine the mouse position programmatically, and set the TinyVicky mouse position registers directly. In the legacy approach (MODE = 1), the system software will receive the three byte PS/2 mouse data packet and set the TinyVicky mouse PS2_BYTE registers. In this legacy mode, TinyVicky will interpret the mouse packets and track the mouse position for the system. This approach is less work for the system software, but is less flexible.
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|} \hline
-            Address & R/W & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\\hline\hline
-            \verb+0xD6E0+ & W & \multicolumn{6}{|c|}{---} & MODE & EN \\\hline
-            \verb+0xD6E2+ & RW & X7 & X6 & X5 & X4 & X3 & X2 & X1 & X0 \\\hline
-            \verb+0xD6E3+ & RW & X15 & X14 & X13 & X12 & X11 & X10 & X9 & X8 \\\hline
-            \verb+0xD6E4+ & RW & Y7 & Y6 & Y5 & Y4 & Y3 & Y2 & Y1 & Y0 \\\hline
-            \verb+0xD6E5+ & RW & Y15 & Y14 & Y13 & Y12 & Y11 & Y10 & Y9 & Y8 \\\hline
-            \verb+0xD6E6+ & W & \multicolumn{8}{|c|}{PS2\_BYTE\_0} \\\hline
-            \verb+0xD6E7+ & W & \multicolumn{8}{|c|}{PS2\_BYTE\_1} \\\hline
-            \verb+0xD6E8+ & W & \multicolumn{8}{|c|}{PS2\_BYTE\_2} \\\hline
-        \end{tabular}
-    \end{center}
-    \caption{Mouse Pointer Registers}
-    \label{tab:mouse_reg}
-\end{table}
--->
+```{table} Mouse Pointer Registers
+:name: tab:mouse_reg
+:class: cell-spans
+
+| Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0xD6E0` | W | --- | > | > | > | > | > | MODE | EN |
+| `0xD6E2` | RW | X7 | X6 | X5 | X4 | X3 | X2 | X1 | X0 |
+| `0xD6E3` | RW | X15 | X14 | X13 | X12 | X11 | X10 | X9 | X8 |
+| `0xD6E4` | RW | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
+| `0xD6E5` | RW | Y15 | Y14 | Y13 | Y12 | Y11 | Y10 | Y9 | Y8 |
+| `0xD6E6` | W | PS2_BYTE_0 | > | > | > | > | > | > | > |
+| `0xD6E7` | W | PS2_BYTE_1 | > | > | > | > | > | > | > |
+| `0xD6E8` | W | PS2_BYTE_2 | > | > | > | > | > | > | > |
+```
 
 EN
 : if set (1), the mouse pointer is displayed. If clear (0), the mouse pointer is not displayed
@@ -121,25 +113,19 @@ The F256k includes a second WDC65C22 VIA chip at 0xDB00 on I/O page 0 (see {ref}
 
 The F256k keyboard includes three indicator RGB LEDs that can be set under program control. The three LEDs are for power, media access (SD and IEC), and the shift lock indicator. Each LED has three single byte registers to set the red, green, and blue component intensities for the desired colors. See table {numref}`%s <tab:f256k_kbd_leds>`.
 
-<!--
-\begin{table}
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|} \hline
-            Indicator & Address & R/W & Color \\\hline\hline
-            \multirow{3}{*}{Power} & 0xD6A7 & W & Blue \\\cline{2-4}
-                                   & 0xD6A8 & W & Green \\\cline{2-4}
-                                   & 0xD6A9 & W & Red \\\hline
+```{table} F256k Keyboard LEDs
+:name: tab:f256k_kbd_leds
+:class: cell-spans
 
-            \multirow{3}{*}{Media} & 0xD6AA & W & Blue \\\cline{2-4}
-                                   & 0xD6AB & W & Green \\\cline{2-4}
-                                   & 0xD6AC & W & Red \\\hline
-
-            \multirow{3}{*}{Shift} & 0xD6AD & W & Blue \\\cline{2-4}
-                                   & 0xD6AE & W & Green \\\cline{2-4}
-                                   & 0xD6AF & W & Red \\\hline
-        \end{tabular}
-    \end{center}
-    \caption{\fk\ Keyboard LEDs}
-    \label{tab:f256k_kbd_leds}
-\end{table}
--->
+| Indicator | Address | R/W | Color |
+| :---: | :---: | :---: | :---: |
+| Power | 0xD6A7 | W | Blue |
+| ^^ | 0xD6A8 | W | Green |
+| ^^ | 0xD6A9 | W | Red |
+| Media | 0xD6AA | W | Blue |
+| ^^ | 0xD6AB | W | Green |
+| ^^ | 0xD6AC | W | Red |
+| Shift | 0xD6AD | W | Blue |
+| ^^ | 0xD6AE | W | Green |
+| ^^ | 0xD6AF | W | Red |
+```

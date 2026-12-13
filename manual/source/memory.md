@@ -4,20 +4,15 @@ The F256 has 512 KB of system RAM which can be used for programs, data, and grap
 
 To understand how it all works, we first need to look at how RAM and flash memory are handled by the F256. Because there are 1,280 KB of total storage on the system, the system has a 21-bit address bus to manage the memory. RAM and flash have address on that 21-bit bus as shown in table {numref}`%s <tab:memory>`.
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{| l | l | l |} \hline
-			Start & End & Memory Type \\ \hline\hline
-		  	\verb+0x000000+ & \verb+0x07FFFF+ & System RAM (512 KB)\\ \hline
-			\verb+0x080000+ & \verb+0x0FFFFF+ & Flash Memory (512 KB) \\ \hline
-			\verb+0x100000+ & \verb+0x13FFFF+ & Expansion RAM (256 KB)\\ \hline
-		\end{tabular}
-	\end{center}
-	\caption{\jr\ memory layout}
-	\label{tab:memory}
-\end{table}
--->
+```{table} F256 memory layout
+:name: tab:memory
+
+| Start | End | Memory Type |
+| --- | --- | --- |
+| `0x000000` | `0x07FFFF` | System RAM (512 KB) |
+| `0x080000` | `0x0FFFFF` | Flash Memory (512 KB) |
+| `0x100000` | `0x13FFFF` | Expansion RAM (256 KB) |
+```
 
 This memory is divided up into "banks" of 8 KB each. The 16-bit address space of the CPU is also divided up into 8 KB banks. The MMU allows the program to assign any bank of system memory to any bank of the CPU's memory. It does this through the use of memory look-up tables (LUT), which provide the upper bits needed to select the bank out of system memory for any given bank in CPU memory. It takes 13 bits to specify an address within 8 KB, which means for a 16-bit address from the CPU, the upper 3 bits are the bank number. Since the system bus is 21 bits, the upper 8 bits are used to address the correct 8 KB bank in the full system memory. So a MLUT must provide a 8-bit system bank number for each 3-bit bank number provided by the CPU. Figure {numref}`%s <fig:mmu_address_xlate>` shows the translation of a CPU address to a full system address through the currently selected memory MLUT.
 
@@ -33,59 +28,45 @@ This memory is divided up into "banks" of 8 KB each. The 16-bit address space of
 
 The F256's MMU supports up to four MLUTs, only one of which is active at any given moment. This allows programs to define four different memory layouts and switch between them quickly, without having to alter a MLUT on the fly.
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{| c | c || c | c | c | c | c | c | c | c |} \hline
-			Bank & A[15..13] & Start & End \\ \hline\hline
-			0 & 000 & \verb+0x0000+ & \verb+0x1FFF+ \\ \hline
-			1 & 001 & \verb+0x2000+ & \verb+0x3FFF+ \\ \hline
-			2 & 010 & \verb+0x4000+ & \verb+0x5FFF+ \\ \hline
-			3 & 011 & \verb+0x6000+ & \verb+0x7FFF+ \\ \hline
-			4 & 100 & \verb+0x8000+ & \verb+0x9FFF+ \\ \hline
-			5 & 101 & \verb+0xA000+ & \verb+0xBFFF+ \\ \hline
-			6 & 110 & \verb+0xC000+ & \verb+0xDFFF+ \\ \hline
-			7 & 111 & \verb+0xE000+ & \verb+0xFFFF+ \\ \hline
-		\end{tabular}
-	\end{center}
-	\caption{CPU Memory Banks}
-	\label{tab:mem_banks}
-\end{table}
--->
+```{table} CPU Memory Banks
+:name: tab:mem_banks
+
+| Bank | A[15..13] | Start | End |
+| :---: | :---: | :---: | :---: |
+| 0 | 000 | `0x0000` | `0x1FFF` |
+| 1 | 001 | `0x2000` | `0x3FFF` |
+| 2 | 010 | `0x4000` | `0x5FFF` |
+| 3 | 011 | `0x6000` | `0x7FFF` |
+| 4 | 100 | `0x8000` | `0x9FFF` |
+| 5 | 101 | `0xA000` | `0xBFFF` |
+| 6 | 110 | `0xC000` | `0xDFFF` |
+| 7 | 111 | `0xE000` | `0xFFFF` |
+```
 
 Of the eight CPU memory banks, one is special. Bank 6 can be mapped to memory as the rest can, or it can be mapped to I/O registers, which are not memory mapped in the same way as RAM and flash. All I/O devices on the F256 therefore live within 0xC000 through 0xDFFF on the CPU, but only if the MMU is set to map I/O to bank 6. There is quite a lot of I/O to access on the F256, so there are four different banks of I/O registers and memory that can be mapped to bank 6 (see table {numref}`%s <tab:io_banks>`). Generally speaking, individual control registers for I/O are located in I/O bank 0, while larger I/O tables are stored in the other I/O banks:
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{| l | l |} \hline
-			I/O Bank & Purpose \\ \hline\hline
-			0 & Low level I/O registers \\ \hline
-			1 & Text display font memory and graphics color MLUTs \\ \hline
-			2 & Text display character matrix \\ \hline
-			3 & Text display color matrix \\ \hline
-		\end{tabular}
-	\end{center}
-	\caption{I/O Banks}
-	\label{tab:io_banks}
-\end{table}
--->
+```{table} I/O Banks
+:name: tab:io_banks
+
+| I/O Bank | Purpose |
+| --- | --- |
+| 0 | Low level I/O registers |
+| 1 | Text display font memory and graphics color MLUTs |
+| 2 | Text display character matrix |
+| 3 | Text display color matrix |
+```
 
 The MMU is controlled through two main registers, which are always at locations 0x0000 and 0x0001 in the CPU's address space (see table {numref}`%s <tab:mmu_registers>`). These registers allow programs to select an active MLUT, edit a MLUT, and control bank 6:
 
-<!--
-\begin{table}[ht]
-	\begin{center}
-		\begin{tabular}{| c | c | c || c | c | c | c | c | c | c | c |} \hline
-			Address & R/W & Name & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\ \hline\hline
-			\verb+0x0000+ & RW & MMU\_MEM\_CTRL & EDIT\_EN & --- & \multicolumn{2}{|c|}{EDIT\_LUT} & --- & --- & \multicolumn{2}{|c|}{ACT\_LUT} \\ \hline
-			\verb+0x0001+ & RW & MMU\_IO\_CTRL & \multicolumn{5}{|c|}{---} & IO\_DISABLE & \multicolumn{2}{|c|}{IO\_PAGE} \\ \hline
-		\end{tabular}
-	\end{center}
-	\caption{MMU Registers}
-	\label{tab:mmu_registers}
-\end{table}
--->
+```{table} MMU Registers
+:name: tab:mmu_registers
+:class: cell-spans
+
+| Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0x0000` | RW | MMU_MEM_CTRL | EDIT_EN | --- | EDIT_LUT | > | --- | --- | ACT_LUT | > |
+| `0x0001` | RW | MMU_IO_CTRL | --- | > | > | > | > | IO_DISABLE | IO_PAGE | > |
+```
 
 ACT_LUT
 : these two bits specify which MLUT (0--3) is used to translate CPU bus address to system bus addresses.

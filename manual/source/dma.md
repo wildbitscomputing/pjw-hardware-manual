@@ -10,54 +10,41 @@ Linear data (or "1D", if you prefer) is just a single block of sequential memory
 
 Rectangular data (or "2D") is a bit more complicated and is meant to be working with image data. With a bitmap, the pixel bytes are arranged in memory left to right and top to bottom. If the image starts at address *a* and is *w* pixels wide, then the pixel at (*x*, *y*) can be found at location *a* + *y* × *w* + *x*. Rectangular fills and copies are meant to work on data that is arranged in this fashion. In this case, you can use DMA to fill or copy a rectangular area within that image. As with linear fills and copies, you will need a destination address (and source address if doing a copy), but instead of a count of bytes you need the width and height of the rectangular areas affected. But you need one other thing, too. You need to tell the DMA the geometry of the over-all image... you need to tell it the width of the image containing the rectangular areas. This is called the "stride" and effectively tells the DMA how many pixels to skip between lines when it finishes one line of the rectangle before getting to the next line.
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|} \hline
-            Address & R/W & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\\hline\hline
-            \verb+0xDF00+ & R/W & START & \multicolumn{3}{|c|}{---} & INT\_EN & FILL & 2D & ENABLE \\ \hline
-            \verb+0xDF01+ & W & FD7 & FD6 & FD5 & FD4 & FD3 & FD2 & FD1 & FD0 \\ \hline
-            \verb+0xDF01+ & R & BUSY & \multicolumn{7}{|c|}{---}  \\ \hline\hline
+```{table} DMA Registers (Part 1)
+:name: tab:dma_reg
+:class: cell-spans
 
-            \verb+0xDF04+ & R/W & SA7 & SA6 & SA5 & SA4 & SA3 & SA2 & SA1 & SA0 \\ \hline
-            \verb+0xDF05+ & R/W & SA15 & SA14 & SA13 & SA12 & SA11 & SA10 & SA9 & SA8 \\ \hline
-            \verb+0xDF06+ & R/W & \multicolumn{5}{|c|}{---} & SA18 & SA17 & SA16 \\ \hline\hline
+| Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0xDF00` | R/W | START | --- | > | > | INT_EN | FILL | 2D | ENABLE |
+| `0xDF01` | W | FD7 | FD6 | FD5 | FD4 | FD3 | FD2 | FD1 | FD0 |
+| `0xDF01` | R | BUSY | --- | > | > | > | > | > | > |
+| `0xDF04` | R/W | SA7 | SA6 | SA5 | SA4 | SA3 | SA2 | SA1 | SA0 |
+| `0xDF05` | R/W | SA15 | SA14 | SA13 | SA12 | SA11 | SA10 | SA9 | SA8 |
+| `0xDF06` | R/W | --- | > | > | > | > | SA18 | SA17 | SA16 |
+| `0xDF08` | R/W | DA7 | DA6 | DA5 | DA4 | DA3 | DA2 | DA1 | DA0 |
+| `0xDF09` | R/W | DA15 | DA14 | DA13 | DA12 | DA11 | DA10 | DA9 | DA8 |
+| `0xDF0A` | R/W | --- | > | > | > | > | DA18 | DA17 | DA16 |
+```
 
-            \verb+0xDF08+ & R/W & DA7 & DA6 & DA5 & DA4 & DA3 & DA2 & DA1 & DA0 \\ \hline
-            \verb+0xDF09+ & R/W & DA15 & DA14 & DA13 & DA12 & DA11 & DA10 & DA9 & DA8 \\ \hline
-            \verb+0xDF0A+ & R/W & \multicolumn{5}{|c|}{---} & DA18 & DA17 & DA16 \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{DMA Registers (Part 1)}
-    \label{tab:dma_reg}
-\end{table}
--->
+```{table} DMA Registers (Part 2)
+:name: tab:dma_reg_2
+:class: cell-spans
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|} \hline
-            Address & R/W & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\\hline\hline
-            \verb+0xDF0C+ & R/W & CNT7 & CNT6 & CNT5 & CNT4 & CNT3 & CNT2 & CNT1 & CNT0 \\ \hline
-            \verb+0xDF0D+ & R/W & CNT15 & CNT14 & CNT13 & CNT12 & CNT11 & CNT10 & CNT9 & CNT8 \\ \hline
-            \verb+0xDF0E+ & R/W & \multicolumn{5}{|c|}{---} & CNT18 & CNT17 & CNT16 \\ \hline\hline
-
-            \verb+0xDF0C+ & R/W & W7 & W6 & W5 & W4 & W3 & W2 & W1 & W0 \\ \hline
-            \verb+0xDF0D+ & R/W & W15 & W14 & W13 & W12 & W11 & W10 & W9 & W8 \\ \hline
-            \verb+0xDF0E+ & R/W & H7 & H6 & H5 & H4 & H3 & H2 & H1 & H0 \\ \hline
-            \verb+0xDF0F+ & R/W & H15 & H14 & H13 & H12 & H11 & H10 & H9 & H8 \\ \hline\hline
-
-            \verb+0xDF10+ & R/W & SS7 & SS6 & SS5 & SS4 & SS3 & SS2 & SS1 & SS0 \\ \hline
-            \verb+0xDF11+ & R/W & SS15 & SS14 & SS13 & SS12 & SS11 & SS10 & SS9 & SS8 \\ \hline
-
-            \verb+0xDF12+ & R/W & SD7 & SD6 & SD5 & SD4 & SD3 & SD2 & SD1 & SD0 \\ \hline
-            \verb+0xDF13+ & R/W & SD15 & SD14 & SD13 & SD12 & SD11 & SD10 & SD9 & SD8 \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{DMA Registers (Part 2)}
-    \label{tab:dma_reg_2}
-\end{table}
--->
+| Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0xDF0C` | R/W | CNT7 | CNT6 | CNT5 | CNT4 | CNT3 | CNT2 | CNT1 | CNT0 |
+| `0xDF0D` | R/W | CNT15 | CNT14 | CNT13 | CNT12 | CNT11 | CNT10 | CNT9 | CNT8 |
+| `0xDF0E` | R/W | --- | > | > | > | > | CNT18 | CNT17 | CNT16 |
+| `0xDF0C` | R/W | W7 | W6 | W5 | W4 | W3 | W2 | W1 | W0 |
+| `0xDF0D` | R/W | W15 | W14 | W13 | W12 | W11 | W10 | W9 | W8 |
+| `0xDF0E` | R/W | H7 | H6 | H5 | H4 | H3 | H2 | H1 | H0 |
+| `0xDF0F` | R/W | H15 | H14 | H13 | H12 | H11 | H10 | H9 | H8 |
+| `0xDF10` | R/W | SS7 | SS6 | SS5 | SS4 | SS3 | SS2 | SS1 | SS0 |
+| `0xDF11` | R/W | SS15 | SS14 | SS13 | SS12 | SS11 | SS10 | SS9 | SS8 |
+| `0xDF12` | R/W | SD7 | SD6 | SD5 | SD4 | SD3 | SD2 | SD1 | SD0 |
+| `0xDF13` | R/W | SD15 | SD14 | SD13 | SD12 | SD11 | SD10 | SD9 | SD8 |
+```
 
 START
 : set to trigger the DMA

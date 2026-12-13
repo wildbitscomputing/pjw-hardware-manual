@@ -20,18 +20,13 @@ In order to use the joysticks, the DDR bits for the ports must be set to 0 for i
 
 As a reminder: be aware that the WDC65C22 on the F256 is being used with a 3.3 volt supply. This means that any device plugged into the joystick ports should be 3.3 volt tolerant and should not raise any pin above 3.3 volts, otherwise damage could occur.
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|} \hline
-            7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\\hline\hline
-            --- & BUTTON2 & BUTTON1 & BUTTON0 & RIGHT & LEFT & DOWN & UP \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{Joystick Flags}
-    \label{tab:via_joystick}
-\end{table}
--->
+```{table} Joystick Flags
+:name: tab:via_joystick
+
+| 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| --- | BUTTON2 | BUTTON1 | BUTTON0 | RIGHT | LEFT | DOWN | UP |
+```
 
 ### Example: Displaying Joystick 1
 
@@ -114,19 +109,15 @@ The process the program follows to read the state of the gamepad is:
 1. Check the appropriate NES or SNES control registers (see table {numref}`%s <tab:nes_data_reg>`)
 1. Clear NES_TRIG
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
-            Address & R/W & Name & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\\hline\hline
-            \verb+0xD880+ & W & NES\_CTRL & NES\_TRIG & \multicolumn{4}{|c|}{---} & MODE & --- & NES\_EN \\ \hline
-            \verb+0xD880+ & R & NES\_STAT & NES\_TRIG & DONE & \multicolumn{3}{|c|}{---} & MODE & --- & NES\_EN \\ \hline
-        \end{tabular}
-    \end{center}
-    \caption{NES/SNES Gamepad Registers}
-    \label{tab:nes_registers}
-\end{table}
--->
+```{table} NES/SNES Gamepad Registers
+:name: tab:nes_registers
+:class: cell-spans
+
+| Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0xD880` | W | NES_CTRL | NES_TRIG | --- | > | > | > | MODE | --- | NES_EN |
+| `0xD880` | R | NES_STAT | NES_TRIG | DONE | --- | > | > | MODE | --- | NES_EN |
+```
 
 NES_CTRL
 : Set (1) to start the process of sampling the buttons.
@@ -140,29 +131,24 @@ MODE
 NES_EN
 : If set (1), enables NES/SNES controller support.
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
-            MODE & Address & Pad & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\\hline\hline
-            \multirow{4}{*}{0} & 0xD884 & 0 & A & B & SELECT & START & UP & DOWN & LEFT & RIGHT \\\cline{2-11}
-                & 0xD886 & 1 & A & B & SELECT & START & UP & DOWN & LEFT & RIGHT \\\cline{2-11}
-                & 0xD888 & 2 & A & B & SELECT & START & UP & DOWN & LEFT & RIGHT \\\cline{2-11}
-                & 0xD88A & 3 & A & B & SELECT & START & UP & DOWN & LEFT & RIGHT \\\hline\hline
+```{table} NES/SNES Data Registers
+:name: tab:nes_data_reg
+:class: cell-spans
 
-            \multirow{8}{*}{1} & 0xD884 & \multirow{2}{*}{0} & B & Y & SELECT & START & UP & DOWN & LEFT & RIGHT \\\cline{2-2}\cline{4-11}
-                               & 0xD885 &                    & \multicolumn{4}{|c|}{---} & A & X & L & R \\\cline{2-11}
-                               & 0xD886 & \multirow{2}{*}{1} & B & Y & SELECT & START & UP & DOWN & LEFT & RIGHT \\\cline{2-2}\cline{4-11}
-                               & 0xD887 &                    & \multicolumn{4}{|c|}{---} & A & X & L & R \\\cline{2-11}
-                               & 0xD888 & \multirow{2}{*}{2} & B & Y & SELECT & START & UP & DOWN & LEFT & RIGHT \\\cline{2-2}\cline{4-11}
-                               & 0xD889 &                    & \multicolumn{4}{|c|}{---} & A & X & L & R \\\cline{2-11}
-                               & 0xD88A & \multirow{2}{*}{3} & B & Y & SELECT & START & UP & DOWN & LEFT & RIGHT \\\cline{2-2}\cline{4-11}
-                               & 0xD88B &                    & \multicolumn{4}{|c|}{---} & A & X & L & R \\\hline
-        \end{tabular}
-    \end{center}
-    \caption{NES/SNES Data Registers}
-    \label{tab:nes_data_reg}
-\end{table}
--->
+| MODE | Address | Pad | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 | 0xD884 | 0 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | 0xD886 | 1 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | 0xD888 | 2 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | 0xD88A | 3 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| 1 | 0xD884 | 0 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | 0xD885 | ^^ | --- | > | > | > | A | X | L | R |
+| ^^ | 0xD886 | 1 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | 0xD887 | ^^ | --- | > | > | > | A | X | L | R |
+| ^^ | 0xD888 | 2 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | 0xD889 | ^^ | --- | > | > | > | A | X | L | R |
+| ^^ | 0xD88A | 3 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | 0xD88B | ^^ | --- | > | > | > | A | X | L | R |
+```
 
 NOTE: If you want to use NES/SNES controllers with the F256, you will need to add an adapter to convert the common port to NES and SNES connectors. The Foenix shop has the adapter, which comes in one of two flavors: one for the F256 (which has an IDC pin header on the board for the NES/SNES controllers), and one for the F256k (which has a 9 pin mini-DIN connector on the back).

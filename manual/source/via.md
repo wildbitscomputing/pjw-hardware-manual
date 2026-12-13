@@ -19,49 +19,40 @@ While the F256jr has a single VIA, the F256k has two VIA chips. The second VIA c
 
 A complete description of the VIA would be rather long, so this guide will merely list out the register addresses and provide a quick break-down on the register functions. For a complete description, please see the data sheet from Western Design Center. See table {numref}`%s <tab:via_reg>` for a listing of all the VIA registers.
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|l|} \hline
-            Address & R/W & Name & Purpose \\\hline\hline
-            \verb+0xDC00+ & R/W & IORB & Port B data \\\hline
-            \verb+0xDC01+ & R/W & IORA & Port A data \\\hline
-            \verb+0xDC02+ & R/W & DDRB & Port B Data Direction Register \\\hline
-            \verb+0xDC03+ & R/W & DDRA & Port A Data Direction Register \\\hline
-            \verb+0xDC04+ & R/W & T1C\_L & Timer 1 Counter Low \\\hline
-            \verb+0xDC05+ & R/W & T1C\_H & Timer 1 Counter High \\\hline
-            \verb+0xDC06+ & R/W & T1L\_L & Timer 1 Latch Low \\\hline
-            \verb+0xDC07+ & R/W & T1L\_H & Timer 1 Latch High \\\hline
-            \verb+0xDC08+ & R/W & T2C\_L & Timer 2 Counter Low \\\hline
-            \verb+0xDC09+ & R/W & T2C\_H & Timer 2 Counter High \\\hline
-            \verb+0xDC0A+ & R/W & SDR & Serial Data Register \\\hline
-            \verb+0xDC0B+ & R/W & ACR & Auxiliary Control Register \\\hline
-            \verb+0xDC0C+ & R/W & PCR & Peripheral Control Register \\\hline
-            \verb+0xDC0D+ & R/W & IFR & Interrupt Flag Register \\\hline
-            \verb+0xDC0E+ & R/W & IER & Interrupt Enable Register \\\hline
-            \verb+0xDC0F+ & R/W & IORA2 & Port A data (no handshake) \\\hline
-        \end{tabular}
-    \end{center}
-    \caption{VIA Registers}
-    \label{tab:via_reg}
-\end{table}
--->
+```{table} VIA Registers
+:name: tab:via_reg
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|} \hline
-            Name & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\\hline\hline
-            ACR & \multicolumn{2}{|c|}{T1\_CTRL} & T2\_CTRL & \multicolumn{3}{|c|}{SR\_CTRL} & PBL\_EN & PAL\_EN \\\hline
-            PCR & \multicolumn{3}{|c|}{CB2\_CTRL} & CB1\_CTRL & \multicolumn{3}{|c|}{CA2\_CTRL} & CA1\_CTRL \\\hline
-            IFR & IRQF & T1F & T2F & CB1F & CB2F & SRF & CA1F & CA2F \\\hline
-            IER & SET & T1E & T2E & CB1E & CB2E & SRE & CA1E & CA2E \\\hline
-        \end{tabular}
-    \end{center}
-    \caption{VIA Control Registers}
-    \label{tab:via_ctrl_reg}
-\end{table}
--->
+| Address | R/W | Name | Purpose |
+| :---: | :---: | :---: | --- |
+| `0xDC00` | R/W | IORB | Port B data |
+| `0xDC01` | R/W | IORA | Port A data |
+| `0xDC02` | R/W | DDRB | Port B Data Direction Register |
+| `0xDC03` | R/W | DDRA | Port A Data Direction Register |
+| `0xDC04` | R/W | T1C_L | Timer 1 Counter Low |
+| `0xDC05` | R/W | T1C_H | Timer 1 Counter High |
+| `0xDC06` | R/W | T1L_L | Timer 1 Latch Low |
+| `0xDC07` | R/W | T1L_H | Timer 1 Latch High |
+| `0xDC08` | R/W | T2C_L | Timer 2 Counter Low |
+| `0xDC09` | R/W | T2C_H | Timer 2 Counter High |
+| `0xDC0A` | R/W | SDR | Serial Data Register |
+| `0xDC0B` | R/W | ACR | Auxiliary Control Register |
+| `0xDC0C` | R/W | PCR | Peripheral Control Register |
+| `0xDC0D` | R/W | IFR | Interrupt Flag Register |
+| `0xDC0E` | R/W | IER | Interrupt Enable Register |
+| `0xDC0F` | R/W | IORA2 | Port A data (no handshake) |
+```
+
+```{table} VIA Control Registers
+:name: tab:via_ctrl_reg
+:class: cell-spans
+
+| Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ACR | T1_CTRL | > | T2_CTRL | SR_CTRL | > | > | PBL_EN | PAL_EN |
+| PCR | CB2_CTRL | > | > | CB1_CTRL | CA2_CTRL | > | > | CA1_CTRL |
+| IFR | IRQF | T1F | T2F | CB1F | CB2F | SRF | CA1F | CA2F |
+| IER | SET | T1E | T2E | CB1E | CB2E | SRE | CA1E | CA2E |
+```
 
 IORA
 : Input/Output Register for Port A. The eight bits correspond to the eight pins on port A.

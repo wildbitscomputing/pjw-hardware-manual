@@ -2,18 +2,14 @@
 
 TinyVicky includes an interface to the SD card port on F256. This interface provides access to the SPI bus interface SD cards support. This interface will allow a program to exchange bytes of data with an SD card using one of two clock speeds for the transfer rate (400 kHz or 12.5 MHz).  Use of these registers requires an understanding of the SD card protocols and conventions, which are really outside the scope of this manual. So only the basic information about the control registers are provided here.
 
-<!--
-\begin{table}[ht]
-    \begin{center}
-        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline
-            Address & R/W & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\\hline\hline
-            \verb+0xDD00+ & RW & SPI\_BUSY & \multicolumn{5}{|c|}{---} & SPI\_CLK & CS\_EN \\\hline
-            \verb+0xDD01+ & RW & \multicolumn{8}{|c|}{SPI\_DATA} \\\hline
-        \end{tabular}
-    \end{center}
-    \caption{SD Card Interface Registers}
-\end{table}
--->
+```{table} SD Card Interface Registers
+:class: cell-spans
+
+| Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0xDD00` | RW | SPI_BUSY | --- | > | > | > | > | SPI_CLK | CS_EN |
+| `0xDD01` | RW | SPI_DATA | > | > | > | > | > | > | > |
+```
 
 CS_EN
 : This bit controls the chip select input on the SD card. If clear (0), the SD card is disabled. If set (1), the SD card is enabled.
