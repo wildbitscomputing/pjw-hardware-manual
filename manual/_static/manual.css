@@ -1,4 +1,4 @@
-/* Make headings bold */
+/* Headings styling */
 div.body h1,
 div.body h2,
 div.body h3,
@@ -6,4 +6,5 @@ div.body h4,
 div.body h5,
 div.body h6 {
     font-weight: 700;
+    color: var(--midnight-blue);
 }
