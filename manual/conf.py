@@ -90,6 +90,7 @@ latex_elements = {
             ),
             r"\input{headings.texp}",
             r"\input{toc.texp}",
+            r"\input{listings.texp}",
         ]
     ),
     # ToC entries are links; keep `hyperref`s link color from overriding their color
