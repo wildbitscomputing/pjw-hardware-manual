@@ -86,8 +86,16 @@ latex_elements = {
                 for name, value in BRAND_COLORS.items()
             ),
             r"\input{headings.texp}",
+            r"\input{toc.texp}",
         ]
     ),
+    # ToC entries are links; keep `hyperref`s link color from overriding their color
+    "tableofcontents": r"""
+\begingroup
+  \hypersetup{linkcolor=midnightblue}
+  \sphinxtableofcontents
+\endgroup
+""",
     # IBM Plex Mono lacks U+2423, which Sphinx uses to mark a wrapped space in code;
     # use a math symbol instead
     "sphinxsetup": r"verbatimvisiblespace={\textcolor{red}{\ensuremath{\sqcup}}}",
