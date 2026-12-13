@@ -30,9 +30,40 @@ numfig = True
 numfig_format = {"figure": "Figure %s"}
 highlight_language = "none"
 
+# HTML options
+#
+html_static_path = [
+    "_static",
+    "fonts",
+]  # dir contents to copy to the HTML output's  `_static/` dir
+
+html_css_files = ["fonts.css", "manual.css"]
+html_theme_options = {
+    "font_family": '"IBM Plex Serif", serif',
+    "head_font_family": "Poppins, sans-serif",
+    "code_font_family": '"IBM Plex Mono", monospace',
+}
+
+# LaTeX options
+#
 latex_engine = "xelatex"  # allow Unicode symbols such as × and ■
 latex_documents = [
     ("index", "f256-reference-manual.tex", project, author, "manual"),
 ]
 
 latex_table_style = ["standard"]
+
+latex_additional_files = [
+    "latex/fonts.texp",
+    *(
+        path.relative_to(BASE_PATH).as_posix()
+        for path in sorted((BASE_PATH / "fonts").rglob("*.ttf"))
+    ),
+]
+
+latex_elements = {
+    "fontpkg": r"\input{fonts.texp}",
+    # IBM Plex Mono lacks U+2423, which Sphinx uses to mark a wrapped space in code;
+    # use a math symbol instead
+    "sphinxsetup": r"verbatimvisiblespace={\textcolor{red}{\ensuremath{\sqcup}}}",
+}

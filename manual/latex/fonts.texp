@@ -1,0 +1,53 @@
+% Custom fonts: IBM Plex Serif for text, Poppins for headings, IBM Plex Mono for code
+% See the corresponding directories under `manual/fonts` for font licenses
+
+\usepackage{fontspec}
+\usepackage{notomath}
+
+% Scale main font to 90% to match `notomath`'s default config
+\setmainfont{IBMPlexSerif}[
+  Path=./,
+  Extension=.ttf,
+  Scale=0.9,
+  UprightFont=*-Regular,
+  BoldFont=*-Bold,
+  ItalicFont=*-Italic,
+  BoldItalicFont=*-BoldItalic,
+  FontFace={sb}{n}{*-SemiBold},
+  Numbers={Monospaced,Lining},
+  Ligatures=TeX
+]
+
+% Section and chapter styles use \sffamily
+\setsansfont{Poppins}[
+  Path=./,
+  Extension=.ttf,
+  Scale=0.9,
+  UprightFont=*-Regular,
+  BoldFont=*-Bold,
+  ItalicFont=*-Italic,
+  BoldItalicFont=*-BoldItalic,
+  Numbers={Monospaced,Lining},
+  FontFace={md}{n}{*-Medium},
+  FontFace={md}{it}{*-MediumItalic},
+  FontFace={sb}{n}{*-SemiBold},
+  Ligatures=TeX
+]
+
+\setmonofont{IBMPlexMono}[
+  Path=./,
+  Scale=0.9,
+  Extension=.ttf,
+  UprightFont=*-Regular,
+  BoldFont=*-SemiBold,
+  ItalicFont=*-Italic,
+  BoldItalicFont=*-SemiBoldItalic,
+  FontFace={md}{n}{*-Regular},
+  FontFace={sb}{n}{*-SemiBold},
+  FontFace={sb}{it}{*-SemiBoldItalic}
+]
+
+% IBM Plex has no geometric shapes; take the squares from the math font
+\usepackage{newunicodechar}
+\newunicodechar{■}{\ensuremath{\blacksquare}}
+\newunicodechar{□}{\ensuremath{\square}}
