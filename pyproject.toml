@@ -1,7 +1,7 @@
 [project]
 name = "f256-reference-manual"
 version = "0.0.0"
-requires-python = ">=3.11"
+requires-python = ">=3.15"
 dependencies = [
     "sphinx>=9.0,<10",
     "myst-parser>=5.0,<6",
@@ -9,3 +9,6 @@ dependencies = [
 
 [tool.uv]
 package = false
+
+[tool.ty.environment]
+python = ".venv"
