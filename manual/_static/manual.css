@@ -74,3 +74,13 @@ div.body h1 span.section-number {
     font-weight: 500;
     margin-bottom: 0.8em;
 }
+
+/* Unnumbered lists */
+div.body ul:not(.toctree-wrapper ul) {
+    list-style-type: "—";
+}
+
+div.body ul:not(.toctree-wrapper ul) > li {
+    padding-left: 0.8em;
+    margin-left: 0.6em;
+}
