@@ -1,0 +1,6 @@
+% List styling
+
+\usepackage{enumitem}
+
+% Unnumbered lists
+\setlist[itemize]{label=\textemdash,itemsep=0pt,parsep=2pt}
