@@ -5,8 +5,12 @@
 % Number only chapters
 \setcounter{secnumdepth}{0}
 
+% Chapter title format/styling
 \makeatletter
-\ChNameVar {\raggedleft\normalsize \py@HeaderFamily\py@TitleColor}
-\ChNumVar  {\raggedleft\Large      \py@HeaderFamily\py@TitleColor}
-\ChTitleVar{\raggedleft\Large      \py@HeaderFamily\py@TitleColor}
+\titleformat{\chapter}[display]
+  {\raggedright\sffamily\Huge\bfseries\py@TitleColor}
+  {\normalcolor\large\fontseries{md}\selectfont\chaptertitlename\ \thechapter}
+  {-3.5pt}
+  {}
+\titlespacing*{\chapter}{0pt}{58pt}{18pt}
 \makeatother

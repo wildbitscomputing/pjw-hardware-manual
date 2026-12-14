@@ -13,6 +13,7 @@ copyright = "Peter Weingartner, CC BY-SA 4.0"
 
 extensions = [
     "myst_parser",
+    "chapter_headings",
     "table_spans",  # merged table cells support
     "tass_lexer",
 ]
@@ -82,6 +83,7 @@ latex_additional_files = [
 ]
 
 latex_elements = {
+    "fncychap": "",  # chapter headings are styled in `headings.texp`
     "geometry": r"\usepackage[letterpaper,inner=1.5in,outer=1in,top=0.75in,bottom=0.75in,twoside]{geometry}",
     "fontpkg": r"\input{fonts.texp}",
     "preamble": "\n".join(
