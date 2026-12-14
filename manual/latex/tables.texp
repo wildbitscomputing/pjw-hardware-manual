@@ -1,0 +1,29 @@
+% Table styling
+
+% Left-aligned table captions; tables themselves are left-aligned by the
+% `table_align` extension
+\makeatletter
+
+% `tabular` and `tabulary` tables
+\long\def\manual@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  {\raggedright#1: #2\par}%
+  \vskip\belowcaptionskip
+}
+\g@addto@macro\sphinxattablestart{%
+  \def\sphinxtablecapwidth{\linewidth}%
+  \let\@makecaption\manual@makecaption
+}
+
+% `longtable` (tables over 30 rows or explicitly marked as such)
+\def\manual@LTmakecaption#1#2#3{%
+  \LT@mcol\LT@cols{@{}l}{\hbox to\z@{\parbox[t]\linewidth{%
+    \reset@font
+    \raggedright#1{#2: }#3%
+    \endgraf\vskip\baselineskip}%
+  \hss}}}
+\g@addto@macro\sphinxatlongtablestart{%
+  \let\LT@makecaption\manual@LTmakecaption
+}
+
+\makeatother
