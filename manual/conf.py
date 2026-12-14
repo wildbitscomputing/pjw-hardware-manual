@@ -70,16 +70,14 @@ latex_documents = [
 latex_table_style = ["standard"]
 
 
-def list_files(dir: str, pattern: str) -> list[str]:
-    return [
-        path.relative_to(BASE_PATH).as_posix()
-        for path in sorted((BASE_PATH / dir).rglob(pattern))
-    ]
+def list_files(dir: str, pattern: str) -> list[Path]:
+    return sorted(p.relative_to(BASE_PATH) for p in (BASE_PATH / dir).rglob(pattern))
 
+
+latex_partials = list_files("latex", "*.texp")
 
 latex_additional_files = [
-    *list_files("latex", "*.texp"),
-    *list_files("fonts", "*.ttf"),
+    p.as_posix() for p in [*latex_partials, *list_files("fonts", "*.ttf")]
 ]
 
 latex_elements = {
@@ -92,11 +90,7 @@ latex_elements = {
                 rf"\definecolor{{{c.latex_name}}}{{HTML}}{{{c.value[1:].upper()}}}"
                 for c in BrandColors
             ),
-            r"\input{headings.texp}",
-            r"\input{toc.texp}",
-            r"\input{listings.texp}",
-            r"\input{admonitions.texp}",
-            r"\input{lists.texp}",
+            *(rf"\input{{{p.name}}}" for p in latex_partials),
         ]
     ),
     # ToC entries are links; keep `hyperref`s link color from overriding their color
