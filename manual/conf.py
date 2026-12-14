@@ -15,6 +15,7 @@ extensions = [
     "myst_parser",
     "chapter_headings",
     "table_spans",  # merged table cells support
+    "table_align",  # left-aligned tables
     "tass_lexer",
 ]
 
