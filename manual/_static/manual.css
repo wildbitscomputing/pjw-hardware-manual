@@ -20,3 +20,42 @@ div.body div.highlight pre {
     padding: 0;
     margin: 15px 0 15px 1em;
 }
+
+/* Admonitions */
+div.body div.admonition {
+    background: color-mix(in srgb, var(--river-blue) 10%, white);
+    border: none;
+    border-radius: 6px;
+    padding: 0.25em 1.8em 1em;
+}
+
+div.body div.admonition p.admonition-title {
+    color: var(--midnight-blue);
+    font-size: 1em;
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 2.8;
+    margin: 0;
+}
+
+div.body div.admonition p.admonition-title::before {
+    content: "";
+    display: inline-block;
+    width: 1.25em;
+    height: 1.25em;
+    margin-right: 0.4em;
+    vertical-align: -0.4em;
+    background-color: currentColor;
+    /* inline bookmark icon for now */
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='m21,5H7c-2.206,0-4,1.794-4,4v22.921l11-7.7,11,7.7V9c0-2.206-1.794-4-4-4Z'/%3E%3Cpath d='m29,27h-2V9c0-3.309-2.691-6-6-6h-11V1h11c4.411,0,8,3.589,8,8v18Z'/%3E%3C/svg%3E")
+        no-repeat center / contain;
+}
+
+/* No colon after the title */
+div.body div.admonition p.admonition-title::after {
+    content: none;
+}
+
+div.body div.admonition p.admonition-title + * {
+    margin-top: 0;
+}
