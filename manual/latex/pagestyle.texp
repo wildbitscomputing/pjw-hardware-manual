@@ -1,6 +1,0 @@
-% Running header and footer styling
-
-% Redefine Sphinx `\py@HeaderFamily` wrapper
-\makeatletter
-\fancyhfinit{\renewcommand{\py@HeaderFamily}{\sffamily\fontseries{sb}\selectfont}}
-\makeatother

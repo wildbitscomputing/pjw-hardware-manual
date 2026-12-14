@@ -1,11 +1,17 @@
 % Heading styling
 
-\sphinxsetup{TitleColor={midnightblue}}
+\sphinxsetup{
+  % Title color for all headings
+  TitleColor={midnightblue},
+  % Default font for all headings, including running header and footer, and
+  % title page
+  HeaderFamily={\sffamily\fontseries{sb}\selectfont},
+}
 
 % Number only chapters
 \setcounter{secnumdepth}{0}
 
-% Chapter title format/styling
+% Chapter headings styling
 \makeatletter
 \titleformat{\chapter}[display]
   {\raggedright\sffamily\Huge\bfseries\py@TitleColor}
