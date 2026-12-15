@@ -1,10 +1,8 @@
 % Table styling
+\makeatletter
 
 % Left-aligned table captions; tables themselves are left-aligned by the
 % `table_align` extension
-\makeatletter
-
-\newcommand{\manual@captionfont}{\small\sffamily\fontseries{md}\selectfont}
 
 % `tabular` and `tabulary` tables
 \long\def\manual@makecaption#1#2{%
