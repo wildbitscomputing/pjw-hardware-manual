@@ -1,0 +1,17 @@
+% Figure styling
+\makeatletter
+
+% Figure captions
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \sbox\@tempboxa{\manual@captionfont#1: #2}%
+  \ifdim\wd\@tempboxa>\hsize
+    {\manual@captionfont#1: #2\par}%
+  \else
+    \global\@minipagefalse
+    \hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip
+}
+
+\makeatother

@@ -1,0 +1,6 @@
+\makeatletter
+
+% Shared caption font
+\newcommand{\manual@captionfont}{\small\sffamily\fontseries{md}\selectfont}
+
+\makeatother
