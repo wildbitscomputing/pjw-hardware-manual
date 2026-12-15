@@ -92,4 +92,13 @@ div.body ul:not(.toctree-wrapper ul) > li {
 /* Table captions */
 div.body table caption {
     text-align: left;
+    font-family: Poppins, sans-serif;
+    font-weight: 500;
+    font-size: 0.9em;
+    margin-bottom: 0.5em;
+    white-space: nowrap;
+}
+
+div.body table caption span.caption-number {
+    font-style: normal;
 }
