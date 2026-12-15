@@ -4,10 +4,12 @@
 % `table_align` extension
 \makeatletter
 
+\newcommand{\manual@captionfont}{\small\sffamily\fontseries{md}\selectfont}
+
 % `tabular` and `tabulary` tables
 \long\def\manual@makecaption#1#2{%
   \vskip\abovecaptionskip
-  {\raggedright#1: #2\par}%
+  {\raggedright\manual@captionfont#1: #2\par}%
   \vskip\belowcaptionskip
 }
 \g@addto@macro\sphinxattablestart{%
@@ -19,7 +21,7 @@
 \def\manual@LTmakecaption#1#2#3{%
   \LT@mcol\LT@cols{@{}l}{\hbox to\z@{\parbox[t]\linewidth{%
     \reset@font
-    \raggedright#1{#2: }#3%
+    \raggedright\manual@captionfont#1{#2: }#3%
     \endgraf\vskip\baselineskip}%
   \hss}}}
 \g@addto@macro\sphinxatlongtablestart{%
