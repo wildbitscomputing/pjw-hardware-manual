@@ -89,6 +89,14 @@ div.body ul:not(.toctree-wrapper ul) > li {
     margin-left: 0.6em;
 }
 
+/* Tables styling */
+div.body table.docutils thead th {
+    font-family: Poppins, sans-serif;
+    font-weight: 600;
+    font-size: 0.9em;
+    background: color-mix(in srgb, var(--river-blue) 10%, white);
+}
+
 /* Figure and table captions */
 div.body :is(table caption, figcaption) {
     font-family: Poppins, sans-serif;

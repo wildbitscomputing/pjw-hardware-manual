@@ -1,5 +1,18 @@
 % Table styling
+
 \makeatletter
+
+% Header rows
+\renewcommand{\sphinxstyletheadfamily}{\small\sffamily\fontseries{sb}\selectfont}
+\colorlet{sphinxTableRowColorHeader}{riverblue!10}
+\g@addto@macro\sphinxtableatstartofbodyhook{\noalign{\sphinxrowcolorOFF}}
+
+% Row padding
+\g@addto@macro\sphinxattablestart{\renewcommand{\arraystretch}{1.33}}
+\g@addto@macro\sphinxatlongtablestart{\renewcommand{\arraystretch}{1.33}}
+
+% Space from the caption's baseline to the table's top rule
+\renewcommand*{\sphinxbelowcaptionspace}{7pt}
 
 % Left-aligned table captions; tables themselves are left-aligned by the
 % `table_align` extension
