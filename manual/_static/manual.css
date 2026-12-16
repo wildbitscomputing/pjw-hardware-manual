@@ -83,11 +83,11 @@ div.body h1 span.section-number {
 }
 
 /* Unnumbered lists */
-div.body ul:not(.toctree-wrapper ul, .list-of-tables) {
+div.body ul:not(.toctree-wrapper ul, .toc-items-list) {
     list-style-type: "—";
 }
 
-div.body ul:not(.toctree-wrapper ul, .list-of-tables) > li {
+div.body ul:not(.toctree-wrapper ul, .toc-items-list) > li {
     padding-left: 0.8em;
     margin-left: 0.6em;
 }
@@ -134,13 +134,13 @@ div.body table caption {
     white-space: nowrap;
 }
 
-/* List of tables; a block per chapter */
-div.body ul.list-of-tables {
+/* Lists of tables and examples; a block per chapter */
+div.body ul.toc-items-list {
     list-style: none;
     margin: 0 0 1.4em;
 }
 
-div.body ul.list-of-tables span.table-number {
+div.body ul.toc-items-list span.item-number {
     display: inline-block;
     min-width: 3em;
 }

@@ -11,20 +11,18 @@ Like tables, examples are numbered per chapter, e.g. "Example 2.1"
 from typing import Any
 
 from docutils import nodes
+from list_of import NumberedItems
 from sphinx.application import Sphinx
 from sphinx.environment import BuildEnvironment
 
 SECTION_NAME_PREFIX = "ex:"
-
-# Example number (chapter, example) by section ID
-type ExampleNumber = dict[str, tuple[int, ...]]
 
 
 def is_example(section: nodes.section) -> bool:
     return any(name.startswith(SECTION_NAME_PREFIX) for name in section["names"])
 
 
-def get_example_num(env: BuildEnvironment, docname: str) -> ExampleNumber:
+def get_example_num(env: BuildEnvironment, docname: str) -> NumberedItems:
     chapter_num = env.toc_secnumbers.get(docname, {}).get("")
     if not chapter_num:
         return {}
@@ -40,7 +38,7 @@ def number_examples(app: Sphinx, doctree: nodes.document, docname: str) -> None:
     example_sections = [s for s in doctree.findall(nodes.section) if is_example(s)]
 
     if app.builder.format == "latex":
-        # add an empty `example` container to marks the heading for LaTeX
+        # add an empty `example` container to mark the heading for LaTeX
         for section in example_sections:
             section.insert(0, nodes.container(classes=["example"]))
     else:

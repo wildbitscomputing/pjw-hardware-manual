@@ -50,3 +50,9 @@
 % List of examples
 \newcommand{\listexamplename}{List of Examples}
 \newlistof[chapter]{example}{loe}{\listexamplename}
+
+\setlength{\cftbeforeloetitleskip}{\cftbeforelottitleskip}
+\renewcommand{\cftloetitlefont}{\cftlottitlefont}
+\renewcommand{\cftafterloetitle}{\cftafterlottitle}
+\setlength{\cftexamplenumwidth}{\cfttabnumwidth}
+\renewcommand{\cftexampleleader}{\cfttableader}

@@ -17,8 +17,9 @@ extensions = [
     "chapter_headings",
     "table_spans",  # merged table cells support
     "table_align",  # left-aligned tables
-    "list_of_tables",
     "example_numbering",
+    "list_of_tables",
+    "list_of_examples",
     "tass_lexer",
 ]
 
@@ -97,7 +98,7 @@ latex_elements = {
             *(rf"\input{{{p.name}}}" for p in latex_partials),
         ]
     ),
-    # Custom ToC followed by the list of tables
+    # Custom ToC followed by the lists of tables and examples
     "tableofcontents": r"""
 \begingroup
   \hypersetup{linkcolor=midnightblue}
@@ -107,6 +108,10 @@ latex_elements = {
   \phantomsection
   \addcontentsline{toc}{chapter}{\listtablename}
   \listoftables
+  \cleardoublepage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\listexamplename}
+  \listofexample
 \endgroup
 \cleardoublepage
 """,
