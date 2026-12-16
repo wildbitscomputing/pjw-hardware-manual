@@ -152,3 +152,11 @@ div.body span.example-number {
     font-weight: 500;
     font-size: calc(17px * 0.9);
 }
+
+/* Inline code literals */
+div.body code.literal {
+    background-color: color-mix(in srgb, var(--river-blue) 8%, white);
+    border-radius: 3px;
+    padding: 0.1em 0.1em;
+    margin: 0 0.1em;
+}
