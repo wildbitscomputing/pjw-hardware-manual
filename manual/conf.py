@@ -13,9 +13,11 @@ copyright = "Peter Weingartner, CC BY-SA 4.0"
 
 extensions = [
     "myst_parser",
+    "html_only",
     "chapter_headings",
     "table_spans",  # merged table cells support
     "table_align",  # left-aligned tables
+    "list_of_tables",
     "tass_lexer",
 ]
 
@@ -94,12 +96,18 @@ latex_elements = {
             *(rf"\input{{{p.name}}}" for p in latex_partials),
         ]
     ),
-    # ToC entries are links; keep `hyperref`s link color from overriding their color
+    # Custom ToC followed by the list of tables
     "tableofcontents": r"""
 \begingroup
   \hypersetup{linkcolor=midnightblue}
-  \sphinxtableofcontents
+  \parskip 0pt
+  \tableofcontents
+  \cleardoublepage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\listtablename}
+  \listoftables
 \endgroup
+\cleardoublepage
 """,
     # IBM Plex Mono lacks U+2423, which Sphinx uses to mark a wrapped space in code;
     # use a math symbol instead

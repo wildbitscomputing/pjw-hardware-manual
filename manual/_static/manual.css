@@ -80,11 +80,11 @@ div.body h1 span.section-number {
 }
 
 /* Unnumbered lists */
-div.body ul:not(.toctree-wrapper ul) {
+div.body ul:not(.toctree-wrapper ul, .list-of-tables) {
     list-style-type: "—";
 }
 
-div.body ul:not(.toctree-wrapper ul) > li {
+div.body ul:not(.toctree-wrapper ul, .list-of-tables) > li {
     padding-left: 0.8em;
     margin-left: 0.6em;
 }
@@ -129,4 +129,15 @@ div.body table caption {
     text-align: left;
     margin-bottom: 0.5em;
     white-space: nowrap;
+}
+
+/* List of tables; a block per chapter */
+div.body ul.list-of-tables {
+    list-style: none;
+    margin: 0 0 1.4em;
+}
+
+div.body ul.list-of-tables span.table-number {
+    display: inline-block;
+    min-width: 3em;
 }

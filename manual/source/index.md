@@ -1,9 +1,21 @@
 # Foenix F256 Reference Manual
 
-```{toctree}
-:maxdepth: 2
-:numbered: 1
+% Unnumbered entries
 
+```{toctree}
+---
+maxdepth: 2
+---
+tables
+```
+
+% Chapters
+
+```{toctree}
+---
+maxdepth: 2
+numbered: 1
+---
 introduction
 memory
 text

@@ -39,3 +39,10 @@
 \renewcommand{\cftchapleader}{{\color{riverblue}\cftdotfill{\cftdotsep}}}
 \renewcommand{\cftsecleader}{{\color{riverblue}\cftdotfill{\cftdotsep}}}
 \renewcommand{\cftsubsecleader}{{\color{riverblue}\cftdotfill{\cftdotsep}}}
+
+% List of tables
+\setlength{\cftbeforelottitleskip}{\cftbeforetoctitleskip}
+\renewcommand{\cftlottitlefont}{\cfttoctitlefont}
+\renewcommand{\cftafterlottitle}{\cftaftertoctitle}
+\setlength{\cfttabnumwidth}{3em}
+\renewcommand{\cfttableader}{{\color{riverblue}\cftdotfill{\cftdotsep}}}
