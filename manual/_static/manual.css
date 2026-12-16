@@ -89,6 +89,23 @@ div.body ul:not(.toctree-wrapper ul) > li {
     margin-left: 0.6em;
 }
 
+/* Definition lists */
+div.body dl.myst {
+    margin-left: 1.5em;
+}
+
+div.body dl.myst > dt {
+    font-weight: 600;
+}
+
+div.body dl.myst > dd {
+    margin-left: 2.5em;
+}
+
+div.body table.docutils + dl.myst {
+    margin-top: 1em;
+}
+
 /* Tables styling */
 div.body table.docutils thead th {
     font-family: Poppins, sans-serif;

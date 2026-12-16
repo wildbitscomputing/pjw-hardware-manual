@@ -4,3 +4,6 @@
 
 % Unnumbered lists
 \setlist[itemize]{label=\textemdash,itemsep=0pt,parsep=2pt}
+
+% Definition lists
+\setlist[description]{leftmargin=4em,labelsep=-1.5em}
