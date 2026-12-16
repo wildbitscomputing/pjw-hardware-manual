@@ -18,6 +18,7 @@ extensions = [
     "table_spans",  # merged table cells support
     "table_align",  # left-aligned tables
     "list_of_tables",
+    "example_numbering",
     "tass_lexer",
 ]
 

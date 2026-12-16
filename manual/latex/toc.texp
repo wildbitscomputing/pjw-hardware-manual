@@ -46,3 +46,7 @@
 \renewcommand{\cftafterlottitle}{\cftaftertoctitle}
 \setlength{\cfttabnumwidth}{3em}
 \renewcommand{\cfttableader}{{\color{riverblue}\cftdotfill{\cftdotsep}}}
+
+% List of examples
+\newcommand{\listexamplename}{List of Examples}
+\newlistof[chapter]{example}{loe}{\listexamplename}

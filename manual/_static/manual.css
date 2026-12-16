@@ -7,10 +7,13 @@ div.body h5,
 div.body h6 {
     font-weight: 600;
     color: var(--midnight-blue);
+    line-height: 1.25;
+    padding-top: 0.5em;
 }
 
 div.body h1 {
     font-weight: 700;
+    padding-top: 0;
 }
 
 /* Listings styling; despite its misleading name, `div.highlight` is used
@@ -140,4 +143,12 @@ div.body ul.list-of-tables {
 div.body ul.list-of-tables span.table-number {
     display: inline-block;
     min-width: 3em;
+}
+
+/* Example titles */
+div.body span.example-number {
+    display: block;
+    color: var(--black);
+    font-weight: 500;
+    font-size: calc(17px * 0.9);
 }
