@@ -68,7 +68,7 @@ latex_documents = [
     ("index", "f256-reference-manual.tex", project, author, "manual"),
 ]
 
-latex_table_style = ["standard"]
+latex_table_style = ["standard", "colorrows"]
 
 
 def list_files(dir: str, pattern: str) -> list[Path]:
