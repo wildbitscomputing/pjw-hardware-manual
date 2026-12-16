@@ -45,7 +45,7 @@ To set up and display a bitmap, the following things need to be done. The order 
 1. Set the bitmap's CLUT and ENABLE bit in its control register.
 
 (ex:bitmap)=
-### Example: Display a Bitmap
+### Display a Bitmap
 
 This example will build on the previous examples of setting up the CLUT and display a gradient on the screen. First, it needs to turn on the bitmap graphics:
 

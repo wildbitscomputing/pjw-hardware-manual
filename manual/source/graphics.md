@@ -31,7 +31,8 @@ However, there is a key difference from text mode. In text mode, there are two c
 | `0xDC00` | R/W | Graphics CLUT 3 |
 ```
 
-### Example: A Simple Gradient
+(ex:gradient)=
+### A Simple Gradient
 
 Let's set up a CLUT so that we have the colors for a gradient fill between red and blue. In this example, `pointer` is a two byte variable down in zero page, which will be used to point to the first byte of the CLUT entry the code is updating. The `Y` register is being used to point to the individual components of the entry.
 
@@ -129,7 +130,8 @@ Bitmaps and tile maps are assigned to their layers using the layer control regis
 | 6 | Tile Map Layer 2 |
 ```
 
-### Example: Put Bitmap 0 on Layer 0
+(ex:bitmap-layer)=
+### Put Bitmap 0 on Layer 0
 
 As an example of how to use layers, we can set things up for future examples by putting bitmap 0 in the front layer (0), tile map 0 in the next layer (1), and bitmap 1 in the back layer (2).
 

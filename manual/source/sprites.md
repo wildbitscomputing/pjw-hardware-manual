@@ -72,7 +72,8 @@ The coordinate system for sprites is similar to that for bitmap graphics, but it
 Sprite Positions
 ```
 
-### Example: Displaying a Sprite
+(ex:display-sprite)=
+### Displaying a Sprite
 
 In this example, we'll just put a ball on the screen. First, the program needs to set up TinyVicky to be in sprite mode with no border and a light purple background:
 

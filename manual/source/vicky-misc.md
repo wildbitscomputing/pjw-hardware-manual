@@ -112,7 +112,8 @@ RAST_COL
 RAST_ROW
 : the number (12 bits) of the current line being drawn (read only)
 
-### Example: Changing Border with the Line
+(ex:line-border)=
+### Changing Border with the Line
 
 In this example, we will play with a split-screen style effect changing the color of the border so that the top and bottom borders are blue while the left and right borders are red. To do this, we will use the line interrupt twice for each frame: once when we are on the line just below the last line of the top border, and once when we are on the first line of the bottom border.
 

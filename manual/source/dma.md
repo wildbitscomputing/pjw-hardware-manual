@@ -100,7 +100,7 @@ A 2D Copy DMA Operation
 ```
 
 (ex:dma)=
-### Example: Using DMA to Fill a Bitmap
+### Using DMA to Fill a Bitmap
 
 In this example, we will use the 1D fill operation to set the bitmap shown on the screen to a set color. Note that the full example code includes the various setup operations for the bitmap mode and the graphics CLUTs, which are exactly the same as were used in the bitmap example (see {ref}`ex:bitmap`).
 
@@ -178,7 +178,7 @@ wait_dma:   lda DMA_STATUS      ; Wait until DMA is not busy
 ```
 
 (ex:dma_2d)=
-### Example: Using DMA to Fill a Rectangle
+### Using DMA to Fill a Rectangle
 
 We can extend our 1D DMA example to draw a 2D rectangle at a given coordinate on the screen. In this example, we will calculate the starting address based on coordinates using the assembler's built-in math functions for constants. In general, a program will need to calculate these values at runtime and could use the built-in integer math coprocessor.
 

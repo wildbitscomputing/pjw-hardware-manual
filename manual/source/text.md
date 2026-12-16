@@ -15,7 +15,8 @@ The memory for the characters to display on the screen is the text matrix, which
 
 The text screen has two core resolutions, tied to the refresh rate of the screen: 80 by 60 at 60 Hz, and 80 by 50 at 70 Hz. Beyond that, the character display may be made double width or double height, or both. This gives the following possible character displays: 80 × 60, 40 × 60, 80 × 30, 40 × 30, 80 × 50, 40 × 50, 80 × 25, and 40 × 25.
 
-### Example: Print an A to the Screen
+(ex:print-a)=
+### Print an A to the Screen
 
 ```64tass
     lda $0001       ; Save the current MMU setting
@@ -72,7 +73,8 @@ Each byte in the color matrix specifies two colors by providing an index into ea
 
 Let's say the color value at 0xC123 is 0x45. This means that the foreground color of the character is color 4 from the text foreground LUT, which starts at 0xD810 (0xD800 + 4 * 4), and the background color of the character is 5 from the text background LUT, which starts at 0xD854 (0xD840 + 4 * 5). If the bytes at 0xD810 are 0x00, 0x80, 0x80, that means the foreground will be a medium yellow. If the bytes at 0xD854 are 0xFF, 0x00, 0x00, that means the background will be blue.
 
-### Example: Make That "A" Yellow on Blue
+(ex:color-a)=
+### Make That "A" Yellow on Blue
 
 ```64tass
     lda $0001       ; Save the MMU state
