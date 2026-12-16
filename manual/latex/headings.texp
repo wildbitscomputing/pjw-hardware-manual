@@ -20,3 +20,34 @@
   {}
 \titlespacing*{\chapter}{0pt}{58pt}{18pt}
 \makeatother
+
+% Example headings, marked by an empty `example` container at the start of the
+% example's section
+\makeatletter
+
+\newif\ifmanual@example
+\newenvironment{sphinxclassexample}{\global\manual@exampletrue}{}
+
+\newcommand{\manual@headingtitle}[1]{%
+  \ifmanual@example
+    \global\manual@examplefalse % don't prefix the example's subsections
+    \refstepcounter{example}%
+    \ifnum\value{example}=1
+      \addtocontents{loe}{\protect\addvspace{10\p@}}%
+    \fi
+    \addcontentsline{loe}{example}{\protect\numberline{\theexample}#1}%
+    {\normalfont\normalcolor\manual@captionfont Example~\theexample}\newline
+  \fi
+  #1%
+}
+
+\titleformat{\section}{\Large\py@HeaderFamily}%
+  {\py@TitleColor\thesection}{0.5em}{\py@TitleColor\manual@headingtitle}
+
+\titleformat{\subsection}{\large\py@HeaderFamily}%
+  {\py@TitleColor\thesubsection}{0.5em}{\py@TitleColor\manual@headingtitle}
+
+\titleformat{\subsubsection}{\normalsize\py@HeaderFamily}%
+  {\py@TitleColor\thesubsubsection}{0.5em}{\py@TitleColor\manual@headingtitle}
+
+\makeatother
