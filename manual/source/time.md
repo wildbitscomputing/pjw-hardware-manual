@@ -164,7 +164,8 @@ The Rates register controls the watchdog timer and the periodic interrupt. The w
 | 1 | 1 | 1 | 1 | 500 ms |
 ```
 
-### Example: Display the Time
+(ex:display-time)=
+### Display the Time
 
 In this example, we will read the time from the real time clock chip and print it out to the screen in *hh:mm:ss* format. The basic procedure is fairly simple: first the code disables the update of the transfer registers, then the code reads the hours and prints them, then the code reads the minutes and prints them, then the code fetches the seconds and prints them. Finally, the code re-enables the update of the transfer registers by dropping the UTI flag.
 

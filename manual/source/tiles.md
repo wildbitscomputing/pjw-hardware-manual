@@ -178,7 +178,8 @@ TinyVicky supports eight separate tile sets. Each one has a single three byte ad
 | `0xD29F` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
 ```
 
-### Example: A Simple Tile Map
+(ex:simple-tile-map)=
+### A Simple Tile Map
 
 ```64tass
             ;

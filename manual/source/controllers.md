@@ -25,7 +25,8 @@ As a reminder: be aware that the WDC65C22 on the F256 is being used with a 3.3 v
 | --- | BUTTON2 | BUTTON1 | BUTTON0 | RIGHT | LEFT | DOWN | UP |
 ```
 
-### Example: Displaying Joystick 1
+(ex:read-joystick)=
+### Displaying Joystick 1
 
 In this example, we will poll joystick 1 and print out the state of all the buttons by printing the byte we read from the joystick port as a simple binary number. The example will try to be a little smart by only printing the value when the value has changed. NOTE: this example expects OpenKernal to be installed, and will call two of its routines for initializing the screen and printing a character.
 

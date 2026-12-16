@@ -80,7 +80,8 @@ IO_DISABLE
 IO_PAGE
 : if IO_DISABLE is clear, these two bits specify which bank of I/O memory (0 - 3) is mapped to bank 6.
 
-### Example: Setting up a MLUT
+(ex:set-up-mlut)=
+### Setting up a MLUT
 
 In this example, we will set up MLUT 1 so that the first six banks of CPU memory map to the first banks of RAM, bank 7 of CPU memory maps to the first bank of flash memory, and bank 6 maps to the first I/O bank.
 
