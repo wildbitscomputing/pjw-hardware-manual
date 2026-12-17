@@ -30,17 +30,17 @@ The F256's MMU supports up to four MLUTs, only one of which is active at any giv
 
 | Bank | A[15..13] | Start | End |
 | :---: | :---: | :---: | :---: |
-| 0 | 000 | `0x0000` | `0x1FFF` |
-| 1 | 001 | `0x2000` | `0x3FFF` |
-| 2 | 010 | `0x4000` | `0x5FFF` |
-| 3 | 011 | `0x6000` | `0x7FFF` |
-| 4 | 100 | `0x8000` | `0x9FFF` |
-| 5 | 101 | `0xA000` | `0xBFFF` |
-| 6 | 110 | `0xC000` | `0xDFFF` |
-| 7 | 111 | `0xE000` | `0xFFFF` |
+| 0 | `000` | `0x0000` | `0x1FFF` |
+| 1 | `001` | `0x2000` | `0x3FFF` |
+| 2 | `010` | `0x4000` | `0x5FFF` |
+| 3 | `011` | `0x6000` | `0x7FFF` |
+| 4 | `100` | `0x8000` | `0x9FFF` |
+| 5 | `101` | `0xA000` | `0xBFFF` |
+| 6 | `110` | `0xC000` | `0xDFFF` |
+| 7 | `111` | `0xE000` | `0xFFFF` |
 ```
 
-Of the eight CPU memory banks, one is special. Bank 6 can be mapped to memory as the rest can, or it can be mapped to I/O registers, which are not memory mapped in the same way as RAM and flash. All I/O devices on the F256 therefore live within 0xC000 through 0xDFFF on the CPU, but only if the MMU is set to map I/O to bank 6. There is quite a lot of I/O to access on the F256, so there are four different banks of I/O registers and memory that can be mapped to bank 6 (see table {numref}`%s <tab:io_banks>`). Generally speaking, individual control registers for I/O are located in I/O bank 0, while larger I/O tables are stored in the other I/O banks:
+Of the eight CPU memory banks, one is special. Bank 6 can be mapped to memory as the rest can, or it can be mapped to I/O registers, which are not memory mapped in the same way as RAM and flash. All I/O devices on the F256 therefore live within `0xC000` through `0xDFFF` on the CPU, but only if the MMU is set to map I/O to bank 6. There is quite a lot of I/O to access on the F256, so there are four different banks of I/O registers and memory that can be mapped to bank 6 (see table {numref}`%s <tab:io_banks>`). Generally speaking, individual control registers for I/O are located in I/O bank 0, while larger I/O tables are stored in the other I/O banks:
 
 ```{table} I/O Banks
 :name: tab:io_banks
@@ -53,7 +53,7 @@ Of the eight CPU memory banks, one is special. Bank 6 can be mapped to memory as
 | 3 | Text display color matrix |
 ```
 
-The MMU is controlled through two main registers, which are always at locations 0x0000 and 0x0001 in the CPU's address space (see table {numref}`%s <tab:mmu_registers>`). These registers allow programs to select an active MLUT, edit a MLUT, and control bank 6:
+The MMU is controlled through two main registers, which are always at locations `0x0000` and `0x0001` in the CPU's address space (see table {numref}`%s <tab:mmu_registers>`). These registers allow programs to select an active MLUT, edit a MLUT, and control bank 6:
 
 ```{table} MMU Registers
 :name: tab:mmu_registers
@@ -61,21 +61,21 @@ The MMU is controlled through two main registers, which are always at locations 
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0x0000` | RW | MMU_MEM_CTRL | EDIT_EN | --- | EDIT_LUT | > | --- | --- | ACT_LUT | > |
-| `0x0001` | RW | MMU_IO_CTRL | --- | > | > | > | > | IO_DISABLE | IO_PAGE | > |
+| `0x0000` | RW | `MMU_MEM_CTRL` | EDIT_EN | --- | EDIT_LUT | > | --- | --- | ACT_LUT | > |
+| `0x0001` | RW | `MMU_IO_CTRL` | --- | > | > | > | > | IO_DISABLE | IO_PAGE | > |
 ```
 
 ACT_LUT
 : these two bits specify which MLUT (0--3) is used to translate CPU bus address to system bus addresses.
 
 EDIT_EN
-: if set (1), this bit allows a MLUT to be edited by the program, and memory addresses 0x0008--0x0010 will be used by the MLUT being edited. If clear (0), those memory locations will be standard memory locations and will be mapped like the rest of bank 0.
+: if set (`1`), this bit allows a MLUT to be edited by the program, and memory addresses `0x0008`--`0x0010` will be used by the MLUT being edited. If clear (`0`), those memory locations will be standard memory locations and will be mapped like the rest of bank 0.
 
 EDIT_LUT
-: if EDIT_EN is set, these two bits will specify which MLUT (0 - 3) is being edited and will appear in memory addresses 0x0008--0x0010.
+: if EDIT_EN is set, these two bits will specify which MLUT (0 - 3) is being edited and will appear in memory addresses `0x0008`--`0x0010`.
 
 IO_DISABLE
-: if set (1), bank 6 is mapped like any other memory bank. If clear (0), bank 6 is mapped to I/O memory.
+: if set (`1`), bank 6 is mapped like any other memory bank. If clear (`0`), bank 6 is mapped to I/O memory.
 
 IO_PAGE
 : if IO_DISABLE is clear, these two bits specify which bank of I/O memory (0 - 3) is mapped to bank 6.
@@ -110,7 +110,7 @@ l1: txa           ; First 6 banks will just be the first banks of RAM
 
 While the MMU registers allow the MMU to select one of four memory MLUTs to be used for address translation or to be edited, in fact the F256's MMU actually has eight MLUTs in two sets of four. At any given time, only one of those sets of four MLUTs is active. One set of MLUTs is the "boot from RAM" set, and the other is the "boot from flash" set. As the names imply, one set is meant to allow you to boot the F256 to run code you have loaded into RAM (useful for development and debugging), while the other is meant to be used to boot up an operating system you have loaded into flash memory (useful for just running programs and playing games).
 
-When the F256 powers on, it initializes the MLUTs in two different ways. The "boot from RAM" MLUTs are initialized so the 64KB of CPU address space is simply mapped to the first 64KB of system RAM. The "boot from flash" MLUTs are initialized to be the same, except that the last bank of CPU address space (0xE000 -- 0xFFFF) is mapped to the last bank of flash memory (0x07E000 -- 0x07FFFF). After the MLUTs are initialized, the F256 checks to see which of the two sets of MLUTs should be used and enables them. The memory MLUTs that are not selected are completely ignored. See figure {numref}`%s <fig:lut_choice>` to see how the MLUTs are related and how they are initialized on power up.
+When the F256 powers on, it initializes the MLUTs in two different ways. The "boot from RAM" MLUTs are initialized so the 64KB of CPU address space is simply mapped to the first 64KB of system RAM. The "boot from flash" MLUTs are initialized to be the same, except that the last bank of CPU address space (`0xE000` -- `0xFFFF`) is mapped to the last bank of flash memory (`0x07E000` -- `0x07FFFF`). After the MLUTs are initialized, the F256 checks to see which of the two sets of MLUTs should be used and enables them. The memory MLUTs that are not selected are completely ignored. See figure {numref}`%s <fig:lut_choice>` to see how the MLUTs are related and how they are initialized on power up.
 
 ```{figure} images/MemoryLUTSelection.*
 :name: fig:lut_choice

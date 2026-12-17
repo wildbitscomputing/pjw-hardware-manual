@@ -23,7 +23,12 @@ extensions = [
     "tass_lexer",
 ]
 
-myst_enable_extensions = ["deflist", "dollarmath"]
+myst_enable_extensions = [
+    "colon_fence",
+    "deflist",
+    "dollarmath",
+]
+
 include_patterns = ["*.md"]  # top-level Markdown only
 exclude_patterns = [
     # included by other chapters

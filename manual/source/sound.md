@@ -10,7 +10,7 @@ The CODEC is a rather complex chip with many features, and the full details are 
 
 Raw access to the CODEC chip is fairly complex. Fortunately, the FPGA on the F256 provides three registers to simply access for programs. The FPGA takes care of the actual timing of transmitting data to the CODEC, serializing the data correctly, and so on. All the program needs to know about are the correct format for the 16-bit command words that are sent to the CODEC, and then a status register to monitor.
 
-The CODEC commands are based around a number of registers. Each command is really just writing values to those registers. The command words are 16-bits wide, with the 7 most significant bits being the number of the register to write, and the 9 least significant bits being the data to write. For instance, there is a register to enable and disable the headphone output. Bit 0 of the register controls whether or not the headphone output is enabled (0 = enabled, 1 = disabled). The register number is 13. So, to disable the output on the headphones, we would need to write `000000001` to register 13. The register number in binary is `0001101`, So the command word we would need to send is `0001101000000001` or `0x1A01`.
+The CODEC commands are based around a number of registers. Each command is really just writing values to those registers. The command words are 16-bits wide, with the 7 most significant bits being the number of the register to write, and the 9 least significant bits being the data to write. For instance, there is a register to enable and disable the headphone output. Bit 0 of the register controls whether or not the headphone output is enabled (`0` = enabled, `1` = disabled). The register number is 13. So, to disable the output on the headphones, we would need to write `000000001` to register 13. The register number in binary is `0001101`, So the command word we would need to send is `0001101000000001` or `0x1A01`.
 
 The registers for the CODEC on the F256 are shown in table {numref}`%s <tab:codec_registers>`.
 
@@ -26,7 +26,7 @@ The registers for the CODEC on the F256 are shown in table {numref}`%s <tab:cod
 | `0xD622` | W | X | > | > | > | > | > | > | START | Control |
 ```
 
-Bit 0 of the status/control register both triggers sending the command (on a write) and indicates if the CODEC is busy receiving a command (writing a 1 triggers the sending of the command, reading a 1 indicates that the CODEC is busy).
+Bit 0 of the status/control register both triggers sending the command (on a write) and indicates if the CODEC is busy receiving a command (writing a `1` triggers the sending of the command, reading a `1` indicates that the CODEC is busy).
 
 So to mute the headphones, we would issue the following:
 
@@ -56,14 +56,14 @@ Access to each PSG is through a single memory address, but that single address a
 
 | R2 | R1 | R0 | Channel | Purpose |
 | :---: | :---: | :---: | :---: | --- |
-| 0 | 0 | 0 | Tone 1 | Frequency |
-| 0 | 0 | 1 | Tone 1 | Attenuation |
-| 0 | 1 | 0 | Tone 2 | Frequency |
-| 0 | 1 | 1 | Tone 2 | Attenuation |
-| 1 | 0 | 0 | Tone 3 | Frequency |
-| 1 | 0 | 1 | Tone 3 | Attenuation |
-| 1 | 1 | 0 | Noise | Control |
-| 1 | 1 | 1 | Noise | Attenuation |
+| `0` | `0` | `0` | Tone 1 | Frequency |
+| `0` | `0` | `1` | Tone 1 | Attenuation |
+| `0` | `1` | `0` | Tone 2 | Frequency |
+| `0` | `1` | `1` | Tone 2 | Attenuation |
+| `1` | `0` | `0` | Tone 3 | Frequency |
+| `1` | `0` | `1` | Tone 3 | Attenuation |
+| `1` | `1` | `0` | Noise | Control |
+| `1` | `1` | `1` | Noise | Attenuation |
 ```
 
 There are four basic formats of bytes that can be written to the port, as shown in table {numref}`%s <tab:psg_commands>`.
@@ -73,19 +73,19 @@ There are four basic formats of bytes that can be written to the port, as shown 
 
 | D7 | D6 | D5 | D4 | D3 | D2 | D1 | D0 | Purpose |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
-| 1 | R2 | R1 | R0 | F3 | F2 | F1 | F0 | Set the low four bits of the frequency |
-| 0 | X | F9 | F8 | F7 | F6 | F5 | F4 | Set the high six bits of the frequency |
-| 1 | 1 | 1 | 0 | X | FB | F1 | F0 | Set the type and frequency of the noise generator |
-| 1 | R2 | R1 | R0 | A3 | A2 | A1 | A0 | Set the attenuation (four bits) |
+| `1` | R2 | R1 | R0 | F3 | F2 | F1 | F0 | Set the low four bits of the frequency |
+| `0` | X | F9 | F8 | F7 | F6 | F5 | F4 | Set the high six bits of the frequency |
+| `1` | `1` | `1` | `0` | X | FB | F1 | F0 | Set the type and frequency of the noise generator |
+| `1` | R2 | R1 | R0 | A3 | A2 | A1 | A0 | Set the attenuation (four bits) |
 ```
 
-Note: there is a PSG sound device for the left stereo channel and one for the right. The left channel PSG can be accessed at 0xD600, and the right channel at 0xD610. Both are in I/O page 0. There is also a sound "device" for managing the left and right PSGs together, which starts at 0xD608. The combined registers work in the same way as the left and right PSGs. Writing to the combined registers is equivalent to writing to the left and right channel registers simultaneously.
+Note: there is a PSG sound device for the left stereo channel and one for the right. The left channel PSG can be accessed at `0xD600`, and the right channel at `0xD610`. Both are in I/O page 0. There is also a sound "device" for managing the left and right PSGs together, which starts at `0xD608`. The combined registers work in the same way as the left and right PSGs. Writing to the combined registers is equivalent to writing to the left and right channel registers simultaneously.
 
 The PSGs can be used with their outputs mixed in one of two modes. They can either be used as independent 4 voice stereo sound (one PSG on the left and one on the right), or they can be used as 8 voice monaural sound (both PSGs are routed to both left and right sound channels). This is controlled by the PSG_ST flag in the system control registers (see {ref}`tab:sys_ctrl_reg`).
 
 ### Attenuation
 
-All the channels support attenuation or volume control. The PSG expresses the loudness of the sound with how much it is attenuated or dampened. Therefore, an attenuation of 0 will be the loudest sound, while an attenuation of 15 will make the channel silent.
+All the channels support attenuation or volume control. The PSG expresses the loudness of the sound with how much it is attenuated or dampened. Therefore, an attenuation of `0` will be the loudest sound, while an attenuation of `15` will make the channel silent.
 
 ### Tones
 
@@ -101,7 +101,7 @@ For the F256 the system clock is 3.57 MHz, which means:
 ```{math}
 n = \frac{111,563}{f}
 ```
-So, let us say we want channel 1 to produce a concert A, which is 440Hz at maximum volume. The value we need to set for the frequency code is 111,320 / 440 = 253 or 0xFE. We can do that with this code:
+So, let us say we want channel 1 to produce a concert A, which is 440Hz at maximum volume. The value we need to set for the frequency code is 111,320 / 440 = 253 or `0xFE`. We can do that with this code:
 
 ```64tass
     lda #$90        ; %10010000 = Channel 1 attenuation = 0
@@ -127,17 +127,17 @@ To turn it off later, we just need to write:
 
 ### Noise
 
-Noise works differently from tones, since it is random. The noise generator on the PSG can produce two styles of noise determined by the FB bit: white noise (FB = 1), and periodic (FB = 0). The noise has a sort of frequency, based on either the system clock or the current output of tone 3. This frequency is set using the F1 and F0 bits:
+Noise works differently from tones, since it is random. The noise generator on the PSG can produce two styles of noise determined by the FB bit: white noise (FB = `1`), and periodic (FB = `0`). The noise has a sort of frequency, based on either the system clock or the current output of tone 3. This frequency is set using the F1 and F0 bits:
 
 ```{table} SN76489 Noise Frequencies
 :name: tab:psg_noise_freq
 
 | F1 | F0 | Frequency |
 | :---: | :---: | :---: |
-| 0 | 0 | *C* / 512 |
-| 0 | 1 | *C* / 1024 |
-| 1 | 0 | *C* / 2048 |
-| 1 | 1 | Tone 3 output |
+| `0` | `0` | *C* / 512 |
+| `0` | `1` | *C* / 1024 |
+| `1` | `0` | *C* / 2048 |
+| `1` | `1` | Tone 3 output |
 ```
 
 As an example, to set white noise of the highest frequency (*C* / 512 or around 6 kHz), we could use the code:
@@ -166,7 +166,7 @@ The SID is a full-featured analog sound synthesizer, and a full explanation of h
 
 The SID chip provides three independent voices (so it can play three notes at once). The three voices are almost identical in their features, with voice 3 being the only one different. Each voice can produce one of four basic sound wave forms: randomized noise, square waves, saw tooth waves, and triangle waves. These waves can be generated over a range of frequencies, and for the square waves, the width of the pulse (*i.e.* duty cycle) may be adjusted.
 
-The type of wave form produced by a voice is controlled by the NOISE, PULSE, SAW, and TRI bits. If NOISE is set to 1, the output is random noise. If PULSE is set, a square wave is produced. If SAW is set, a saw tooth wave is produced. If TRI is set, the voice produces a triangle wave. If PULSE is set, the duty cycle of the square wave (or pulse width, if you prefer) is set by the PW bits according to the formula
+The type of wave form produced by a voice is controlled by the NOISE, PULSE, SAW, and TRI bits. If NOISE is set to `1`, the output is random noise. If PULSE is set, a square wave is produced. If SAW is set, a saw tooth wave is produced. If TRI is set, the voice produces a triangle wave. If PULSE is set, the duty cycle of the square wave (or pulse width, if you prefer) is set by the PW bits according to the formula
 PW / 40.95 (expressed as a percent).
 
 ```{table} SID V1 and V2 Registers
@@ -224,9 +224,9 @@ or:
 ```{math}
 F = 16.404f_{\rm out}
 ```
-For example: concert A, which is 440 Hz, would be: *F* = 16.405 × 440 ≈ 7218. So, to play a concert A, you would set the frequency to 7218, or 0x1C32.
+For example: concert A, which is 440 Hz, would be: *F* = 16.405 × 440 ≈ 7218. So, to play a concert A, you would set the frequency to `7218`, or `0x1C32`.
 
-Each of the three voices has a sound "envelope" which changes the volume of the sound during the duration of the note. There are four phases to the sound envelope: attack, decay, sustain, and release (ADSR). When the note first starts playing (that is, the GATE bit for the voice is set to 1), it starts at the attack phase when the volume starts at zero and goes up to the current maximum volume (which is controlled by VOL3-0). How fast this happens is determined by the attack rate (ATK3-0 in the registers). Once the volume reaches the maximum, the volume goes down again to the sustain volume. This phase is called decay, and the speed at which the volume drops is determined by the DCY3-0 register values. Next, the envelope enters the sustain phase, where the volume is held steady at the sustain level (STN3-0). It stays here until the note is to stop playing (GATE is set to 0). At this point, the envelope enters the release stage, where the volume drops back to zero at the release rate (RLS3-0).
+Each of the three voices has a sound "envelope" which changes the volume of the sound during the duration of the note. There are four phases to the sound envelope: attack, decay, sustain, and release (ADSR). When the note first starts playing (that is, the GATE bit for the voice is set to `1`), it starts at the attack phase when the volume starts at zero and goes up to the current maximum volume (which is controlled by VOL3-0). How fast this happens is determined by the attack rate (ATK3-0 in the registers). Once the volume reaches the maximum, the volume goes down again to the sustain volume. This phase is called decay, and the speed at which the volume drops is determined by the DCY3-0 register values. Next, the envelope enters the sustain phase, where the volume is held steady at the sustain level (STN3-0). It stays here until the note is to stop playing (GATE is set to `0`). At this point, the envelope enters the release stage, where the volume drops back to zero at the release rate (RLS3-0).
 
 The ADSR envelope allows the SID chip to mimic the qualities of various musical instruments or shape various sound effects. For instance, a pipe organ's notes are typically either on or off, so the attack, decay, and release rates would be set to be instantaneous, and the sustain level would be set to full. A piano, on the other hand tends to have a sharp, somewhat percussive sound at the beginning with the note holding a long time on release if not dampened.
 
@@ -248,7 +248,7 @@ NOTE: Voice 3 can be muted by setting MUTEV3. This is useful to have the wave fo
 
 ### Filtering
 
-The SID chip can apply a filter to the audio before sending it out for amplification. The filter works at an adjustable frequency and may be used as either a high-pass filter (if HIGH is set), a low-pass filter (if LOW is set), or as a band-pass filter (if BAND is set). The filter frequency is set by the bits FC0-10. The filter may be applied or not to each voice independently. Bits FILTV1, FILTV2, and FILTV3 control whether the filter is applied to voices 1, 2, and 3 respectively. Finally, a resonance effect may be tuned on the filter using the RES0-3 bits: 0 indicates no resonance, and 15 indicates maximum resonance.
+The SID chip can apply a filter to the audio before sending it out for amplification. The filter works at an adjustable frequency and may be used as either a high-pass filter (if HIGH is set), a low-pass filter (if LOW is set), or as a band-pass filter (if BAND is set). The filter frequency is set by the bits FC0-10. The filter may be applied or not to each voice independently. Bits FILTV1, FILTV2, and FILTV3 control whether the filter is applied to voices 1, 2, and 3 respectively. Finally, a resonance effect may be tuned on the filter using the RES0-3 bits: `0` indicates no resonance, and `15` indicates maximum resonance.
 
 ## OPL3
 
@@ -258,14 +258,14 @@ This section is relevant to the F256k only. It does not apply to any of the F256
 
 The F256k includes a physical OPL3 sound chip, specifically the Yamaha YMF262 sound chip. The OPL3 provides for complex, FM synthesized sound, which allows numerous oscillators to be combined in various ways to generate musical tones. An explanation of the various registers and functions provided by the OPL3 device is well outside the scope of this manual as it deserves its own book. Only how to access those ports will be covered here.
 
-The OPL3 provides many registers or ports for setting the various parameters. These ports are arranged in an address space of 9 bits (0x000--0x1FF). To access these ports, the CPU must first write the address of the port desired into one of two address registers. It then must write the data to be written to that port into the data register. To maintain compatibility with older versions of the Yamaha FM synthesizer chips, these ports are accessed through two different sets of address registers. For ports 0x000 through 0x0FF, the first address register is used. For ports 0x100 through 0x1FF, the second address register is used. See table {numref}`%s <tab:opl3_registers>`.
+The OPL3 provides many registers or ports for setting the various parameters. These ports are arranged in an address space of 9 bits (`0x000`--`0x1FF`). To access these ports, the CPU must first write the address of the port desired into one of two address registers. It then must write the data to be written to that port into the data register. To maintain compatibility with older versions of the Yamaha FM synthesizer chips, these ports are accessed through two different sets of address registers. For ports `0x000` through `0x0FF`, the first address register is used. For ports `0x100` through `0x1FF`, the second address register is used. See table {numref}`%s <tab:opl3_registers>`.
 
 ```{table} OPL3 Registers
 :name: tab:opl3_registers
 
 | Address | R/W | Purpose |
 | :---: | :---: | --- |
-| `0xD580` | W | Address pointer register for ports 0x000--0x0FF |
+| `0xD580` | W | Address pointer register for ports `0x000`--`0x0FF` |
 | `0xD581` | W | Data register for all ports |
-| `0xD582` | W | Address pointer register for ports 0x100--0x1FF |
+| `0xD582` | W | Address pointer register for ports `0x100`--`0x1FF` |
 ```

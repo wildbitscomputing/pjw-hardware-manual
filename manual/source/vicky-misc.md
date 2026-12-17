@@ -2,7 +2,7 @@
 
 ## DIP Switches
 
-F256 has eight DIP switches on the board, which can be used to configure various options. The DIP switches are present on a single register (see table: {numref}`%s <tab:dip_reg>`). The DIP switches ground their signals when placed in their "on" positions. So a true or asserted value is 0, while the false or de-asserted value is 1.
+F256 has eight DIP switches on the board, which can be used to configure various options. The DIP switches are present on a single register (see table: {numref}`%s <tab:dip_reg>`). The DIP switches ground their signals when placed in their "on" positions. So a true or asserted value is `0`, while the false or de-asserted value is `1`.
 
 ```{table} DIP Switch Register
 :name: tab:dip_reg
@@ -16,10 +16,10 @@ F256 has eight DIP switches on the board, which can be used to configure various
 There are five fields of switches:
 
 GAMMA
-: this is a dedicated switch to indicate if gamma correction should be turned on (0) or not (1)
+: this is a dedicated switch to indicate if gamma correction should be turned on (`0`) or not (`1`)
 
 USER0, USER1, USER2
-: these three switches are reserved for use by the operating system or programs. On is 0, off is 1.
+: these three switches are reserved for use by the operating system or programs. On is `0`, off is `1`.
 
 BOOT
 : these four switches provide information to the operating system for boot options.
@@ -36,28 +36,28 @@ When using graphics modes, the border simply hides the graphics elements underne
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD004` | R/W | BRDR_CTRL | --- | SCROLL_X | > | > | --- | > | > | ENABLE |
-| `0xD005` | R/W | BRDR_BLUE | Blue component of border color | > | > | > | > | > | > | > |
-| `0xD006` | R/W | BRDR_GREEN | Green component of border color | > | > | > | > | > | > | > |
-| `0xD007` | R/W | BRDR_RED | Red component of border color | > | > | > | > | > | > | > |
-| `0xD008` | R/W | BRDR_WIDTH | --- | > | > | SIZE_X | > | > | > | > |
-| `0xD009` | R/W | BRDR_HEIGHT | --- | > | > | SIZE_Y | > | > | > | > |
+| `0xD004` | R/W | `BRDR_CTRL` | --- | SCROLL_X | > | > | --- | > | > | ENABLE |
+| `0xD005` | R/W | `BRDR_BLUE` | Blue component of border color | > | > | > | > | > | > | > |
+| `0xD006` | R/W | `BRDR_GREEN` | Green component of border color | > | > | > | > | > | > | > |
+| `0xD007` | R/W | `BRDR_RED` | Red component of border color | > | > | > | > | > | > | > |
+| `0xD008` | R/W | `BRDR_WIDTH` | --- | > | > | SIZE_X | > | > | > | > |
+| `0xD009` | R/W | `BRDR_HEIGHT` | --- | > | > | SIZE_Y | > | > | > | > |
 ```
 
 ENABLE
-: when set (1), the border will be displayed
+: when set (`1`), the border will be displayed
 
 SCROLL_X
 : the number of pixels the border should be shifted in the horizontal direction
 
-BRDR_BLUE
-: the amount of blue in the border (0 = none, 255 = maximum amount)
+`BRDR_BLUE`
+: the amount of blue in the border (`0` = none, `255` = maximum amount)
 
-BRDR_GREEN
-: the amount of green in the border (0 = none, 255 = maximum amount)
+`BRDR_GREEN`
+: the amount of green in the border (`0` = none, `255` = maximum amount)
 
-BRDR_RED
-: the amount of red in the border (0 = none, 255 = maximum amount)
+`BRDR_RED`
+: the amount of red in the border (`0` = none, `255` = maximum amount)
 
 SIZE_X
 : the width of the left and right sides of the border in pixels (from 0 to 31)
@@ -67,7 +67,7 @@ SIZE_Y
 
 ## Background Color
 
-In text mode, the background color is determined by the color matrix and the text color LUTs. For the graphics modes, however, a background color is specified separately. There are three registers to specify the background color's red, green, and blue components (see table: {numref}`%s <tab:back_reg>`). This is the color that will be displayed in graphics modes, if all the layers specify that a given pixel has the color 0 (which is always the transparent pixel color).
+In text mode, the background color is determined by the color matrix and the text color LUTs. For the graphics modes, however, a background color is specified separately. There are three registers to specify the background color's red, green, and blue components (see table: {numref}`%s <tab:back_reg>`). This is the color that will be displayed in graphics modes, if all the layers specify that a given pixel has the color `0` (which is always the transparent pixel color).
 
 ```{table} Background Color Registers
 :name: tab:back_reg
@@ -75,9 +75,9 @@ In text mode, the background color is determined by the color matrix and the tex
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD00D` | R/W | BGND_BLUE | Blue component of background color | > | > | > | > | > | > | > |
-| `0xD00E` | R/W | BGND_GREEN | Green component of background color | > | > | > | > | > | > | > |
-| `0xD00F` | R/W | BGND_RED | Red component of background color | > | > | > | > | > | > | > |
+| `0xD00D` | R/W | `BGND_BLUE` | Blue component of background color | > | > | > | > | > | > | > |
+| `0xD00E` | R/W | `BGND_GREEN` | Green component of background color | > | > | > | > | > | > | > |
+| `0xD00F` | R/W | `BGND_RED` | Red component of background color | > | > | > | > | > | > | > |
 ```
 
 ## Line Interrupt and Beam Position
@@ -90,26 +90,26 @@ TinyVicky can trigger a SOL interrupt (see table: {numref}`%s <tab:int_group_0>
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD018` | W | LINT_CTRL | --- | > | > | > | > | > | > | ENABLE |
-| `0xD019` | W | LINT_L | L7 | L6 | L5 | L4 | L3 | L2 | L1 | L0 |
+| `0xD018` | W | `LINT_CTRL` | --- | > | > | > | > | > | > | ENABLE |
+| `0xD019` | W | `LINT_L` | L7 | L6 | L5 | L4 | L3 | L2 | L1 | L0 |
 | `0xD01A` | W | ^^ | --- | > | > | > | L11 | L10 | L9 | L8 |
 | `0xD01B` | W | --- | Reserved | > | > | > | > | > | > | > |
-| `0xD018` | R | RAST_COL | X7 | X6 | X5 | X4 | X3 | X2 | X1 | X0 |
+| `0xD018` | R | `RAST_COL` | X7 | X6 | X5 | X4 | X3 | X2 | X1 | X0 |
 | `0xD019` | R | ^^ | --- | > | > | > | X11 | X10 | X9 | X8 |
-| `0xD01A` | R | RAST_ROW | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
+| `0xD01A` | R | `RAST_ROW` | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
 | `0xD01B` | R | ^^ | --- | > | > | > | Y11 | Y10 | Y9 | Y8 |
 ```
 
 ENABLE
-: if set (1), TinyVicky will trigger line interrupts (write only)
+: if set (`1`), TinyVicky will trigger line interrupts (write only)
 
-LINT_L
+`LINT_L`
 : the line number (12 bits) on which to trigger the next line interrupt (write only). The top of the display is line 0, and the bottom of the screen is 400 for 320 × 200 mode, and 480 for 320 × 240 mode.
 
-RAST_COL
+`RAST_COL`
 : the number (12 bits) of the current pixel being drawn (read only)
 
-RAST_ROW
+`RAST_ROW`
 : the number (12 bits) of the current line being drawn (read only)
 
 (ex:line-border)=
@@ -117,7 +117,7 @@ RAST_ROW
 
 In this example, we will play with a split-screen style effect changing the color of the border so that the top and bottom borders are blue while the left and right borders are red. To do this, we will use the line interrupt twice for each frame: once when we are on the line just below the last line of the top border, and once when we are on the first line of the bottom border.
 
-To make this work, the example has a single `state` variable, which will track which color border is being rendered. It will enable the line interrupt, and then set the line number to wait for. When that interrupt comes in, it will check the state variable, setting the border color and new line number based on `state`. It will also flip `state` to the other value (0 or 1).
+To make this work, the example has a single `state` variable, which will track which color border is being rendered. It will enable the line interrupt, and then set the line number to wait for. When that interrupt comes in, it will check the state variable, setting the border color and new line number based on `state`. It will also flip `state` to the other value (`0` or `1`).
 
 ```64tass
 INT_PEND_0 = $D660              ; Pending register for interrupts 0 - 7
@@ -279,7 +279,7 @@ return:     pla
 (sec:gamma)=
 ## Gamma Correction
 
-TinyVicky has the ability to apply gamma correction to the video signal. This allows users to adjust their images to match their monitors. Activating gamma correction is done by setting the GAMMA flag in the Vicky master control register (see table: {numref}`%s <tab:vky_master_ctrl_reg>`). When enabled, colors will be adjusted through the gamma look up tables. There are three tables: blue is at 0xC000, green is at 0xC400, and red is at 0xC800.
+TinyVicky has the ability to apply gamma correction to the video signal. This allows users to adjust their images to match their monitors. Activating gamma correction is done by setting the GAMMA flag in the Vicky master control register (see table: {numref}`%s <tab:vky_master_ctrl_reg>`). When enabled, colors will be adjusted through the gamma look up tables. There are three tables: blue is at `0xC000`, green is at `0xC400`, and red is at `0xC800`.
 
 The way that the gamma look up tables work is very straight forward. When drawing a pixel, the separate color components are used as indexes into their respective gamma LUTs, and the value in the LUT is used as the new component value. For instance, if a pixel's color is (*r*, *g*, *b*), then the new color is:
 

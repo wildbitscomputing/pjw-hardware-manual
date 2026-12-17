@@ -4,11 +4,11 @@
 
 The F256 provides two 24-bit timers. The two timers work on different clocks: timer 0 works off the video dot clock (25.175 MHz), while timer 1 works off the start-of-frame timing (either 60 Hz or 70 Hz, depending on the resolution). The timers have a few features in how they time things:
 
-- they can count up from 0 or down from a starting value
+- they can count up from `0` or down from a starting value
 
 - they can be set to trigger an interrupt on a specific value
 
-- they can either reload a start value or reset the value to 0 on reaching the target value
+- they can either reload a start value or reset the value to `0` on reaching the target value
 
 ```{table} Timer Registers
 :name: tab:timer_reg
@@ -16,53 +16,53 @@ The F256 provides two 24-bit timers. The two timers work on different clocks: ti
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `D650` | W | T0_CTR | --- | --- | > | > | UP | LD | CLR | EN |
-| `D650` | R | T0_STAT | --- | > | > | > | > | > | > | EQ |
-| `D651` | R/W | T0_VAL | V7 | V6 | V5 | V4 | V3 | V2 | V1 | V0 |
+| `D650` | W | `T0_CTR` | --- | --- | > | > | UP | LD | CLR | EN |
+| `D650` | R | `T0_STAT` | --- | > | > | > | > | > | > | EQ |
+| `D651` | R/W | `T0_VAL` | V7 | V6 | V5 | V4 | V3 | V2 | V1 | V0 |
 | `D652` | R/W | ^^ | V15 | V14 | V13 | V12 | V11 | V10 | V9 | V8 |
 | `D653` | R/W | ^^ | V23 | V22 | V21 | V20 | V19 | V18 | V7 | V6 |
-| `D654` | R/W | T0_CMP_CTR | --- | > | > | > | > | > | RELD | RECLR |
-| `D655` | R/W | T0_CMP | C7 | C6 | C5 | C4 | C3 | C2 | C1 | C0 |
+| `D654` | R/W | `T0_CMP_CTR` | --- | > | > | > | > | > | RELD | RECLR |
+| `D655` | R/W | `T0_CMP` | C7 | C6 | C5 | C4 | C3 | C2 | C1 | C0 |
 | `D656` | R/W | ^^ | C15 | C14 | C13 | C12 | C11 | C10 | C9 | C8 |
 | `D657` | R/W | ^^ | C23 | C22 | C21 | C20 | C19 | C18 | C17 | C16 |
-| `D658` | W | T1_CTR | INT_EN | --- | > | > | UP | LD | CLR | EN |
-| `D658` | R | T1_STAT | --- | > | > | > | > | > | > | EQ |
-| `D659` | R/W | T1_VAL | V7 | V6 | V5 | V4 | V3 | V2 | V1 | V0 |
+| `D658` | W | `T1_CTR` | INT_EN | --- | > | > | UP | LD | CLR | EN |
+| `D658` | R | `T1_STAT` | --- | > | > | > | > | > | > | EQ |
+| `D659` | R/W | `T1_VAL` | V7 | V6 | V5 | V4 | V3 | V2 | V1 | V0 |
 | `D65A` | R/W | ^^ | V15 | V14 | V13 | V12 | V11 | V10 | V9 | V8 |
 | `D65B` | R/W | ^^ | V23 | V22 | V21 | V20 | V19 | V18 | V7 | V6 |
-| `D65C` | R/W | T1_CMP_CTR | --- | > | > | > | > | > | RELD | RECLR |
-| `D65D` | R/W | T1_CMP | C7 | C6 | C5 | C4 | C3 | C2 | C1 | C0 |
+| `D65C` | R/W | `T1_CMP_CTR` | --- | > | > | > | > | > | RELD | RECLR |
+| `D65D` | R/W | `T1_CMP` | C7 | C6 | C5 | C4 | C3 | C2 | C1 | C0 |
 | `D65E` | R/W | ^^ | C15 | C14 | C13 | C12 | C11 | C10 | C9 | C8 |
 | `D65F` | R/W | ^^ | C23 | C22 | C21 | C20 | C19 | C18 | C17 | C16 |
 ```
 
 There are five registers for each timer:
 
-CTR
+`CTR`
 : the master control register for the timer. There are five flags:
 
    UP
    : if set, the timer will count up. If clear, it will count down.
 
    CLR
-   : if set, the timer will reset to 0
+   : if set, the timer will reset to `0`
 
    LD
-   : if set, the timer will be set to the last value written to VAL
+   : if set, the timer will be set to the last value written to `VAL`
 
    EN
    : if set, the timer will count clock ticks
 
-STAT
-: this register (read on the same address as CTR) has just one flag EQ, which indicates if the timer has reached the target value
+`STAT`
+: this register (read on the same address as `CTR`) has just one flag EQ, which indicates if the timer has reached the target value
 
-VAL
+`VAL`
 : when read, gives the current value of the timer. When written, sets the value to use when loading the timer.
 
-CMP_CTR
-: this register contains two flags to control what happens when the target value is reached. When RECLR is set, the timer will return to 0 on reaching the target value. When RELD is set, the timer will be set to the last value written to VAL.
+`CMP_CTR`
+: this register contains two flags to control what happens when the target value is reached. When RECLR is set, the timer will return to `0` on reaching the target value. When RELD is set, the timer will be set to the last value written to `VAL`.
 
-CMP
+`CMP`
 : this register contains the target value for comparison
 
 ## Real Time Clock
@@ -77,67 +77,67 @@ The RTC is relatively straightforward to use, but one potentially tricky thing t
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD690` | R/W | Seconds | 0 | second 10s digit | > | > | second 1s digit | > | > | > |
-| `0xD691` | R/W | Seconds Alarm | 0 | second 10s digit | > | > | second 1s digit | > | > | > |
-| `0xD692` | R/W | Minutes | 0 | minute 10s digit | > | > | minute 1s digit | > | > | > |
-| `0xD693` | R/W | Minutes Alarm | 0 | minute 10s digit | > | > | minute 1s digit | > | > | > |
-| `0xD694` | R/W | Hours | AM/PM | 0 | hour 10s digit | > | hour 1s digit | > | > | > |
-| `0xD695` | R/W | Hours Alarm | AM/PM | 0 | hour 10s digit | > | hour 1s digit | > | > | > |
-| `0xD696` | R/W | Days | 0 | 0 | day 10s digit | > | day 1s digit | > | > | > |
-| `0xD697` | R/W | Days Alarm | 0 | 0 | day 10s digit | > | day 1s digit | > | > | > |
-| `0xD698` | R/W | Day of Week | 0 | 0 | 0 | 0 | 0 | day of week digit | > | > |
-| `0xD699` | R/W | Month | 0 | 0 | 0 | month 10s digit | month 1s digit | > | > | > |
+| `0xD690` | R/W | Seconds | `0` | second 10s digit | > | > | second 1s digit | > | > | > |
+| `0xD691` | R/W | Seconds Alarm | `0` | second 10s digit | > | > | second 1s digit | > | > | > |
+| `0xD692` | R/W | Minutes | `0` | minute 10s digit | > | > | minute 1s digit | > | > | > |
+| `0xD693` | R/W | Minutes Alarm | `0` | minute 10s digit | > | > | minute 1s digit | > | > | > |
+| `0xD694` | R/W | Hours | AM/PM | `0` | hour 10s digit | > | hour 1s digit | > | > | > |
+| `0xD695` | R/W | Hours Alarm | AM/PM | `0` | hour 10s digit | > | hour 1s digit | > | > | > |
+| `0xD696` | R/W | Days | `0` | `0` | day 10s digit | > | day 1s digit | > | > | > |
+| `0xD697` | R/W | Days Alarm | `0` | `0` | day 10s digit | > | day 1s digit | > | > | > |
+| `0xD698` | R/W | Day of Week | `0` | `0` | `0` | `0` | `0` | day of week digit | > | > |
+| `0xD699` | R/W | Month | `0` | `0` | `0` | month 10s digit | month 1s digit | > | > | > |
 | `0xD69A` | R/W | Year | year 10s digit | > | > | > | year 1s digit | > | > | > |
-| `0xD69B` | R/W | Rates | 0 | WD | > | > | RS | > | > | > |
-| `0xD69C` | R/W | Enables | 0 | 0 | 0 | 0 | AIE | PIE | PWRIE | ABE |
-| `0xD69D` | R/W | Flags | 0 | 0 | 0 | 0 | AF | PF | PWRF | BVF |
-| `0xD69E` | R/W | Control | 0 | 0 | 0 | 0 | UTI | STOP | 12/24 | DSE |
+| `0xD69B` | R/W | Rates | `0` | WD | > | > | RS | > | > | > |
+| `0xD69C` | R/W | Enables | `0` | `0` | `0` | `0` | AIE | PIE | PWRIE | ABE |
+| `0xD69D` | R/W | Flags | `0` | `0` | `0` | `0` | AF | PF | PWRF | BVF |
+| `0xD69E` | R/W | Control | `0` | `0` | `0` | `0` | UTI | STOP | 12/24 | DSE |
 | `0xD69F` | R/W | Century | century 10s digit | > | > | > | century 1s digit | > | > | > |
 ```
 
-There are 16 registers for the RTC (see table {numref}`%s <tab:rtc_registers>`). There is a register each for century, year, month, day of the week (*i.e.* Sunday-Saturday), day, hour, minute, and second. Each one is expressed in binary-coded-decimal, meaning the lower four bits are the ones digit (0-9), and the upper bits are the 10s digit. In most cases, the upper digit is limited (*e.g.* seconds and minutes can only have 0-5 as the tens digit). For seconds, minutes, hours, and day there is a separate alarm register, which will be described later. Finally, there are the four registers for rates, enabled, flags, and control:
+There are 16 registers for the RTC (see table {numref}`%s <tab:rtc_registers>`). There is a register each for century, year, month, day of the week (*i.e.* Sunday-Saturday), day, hour, minute, and second. Each one is expressed in binary-coded-decimal, meaning the lower four bits are the ones digit (`0-9`), and the upper bits are the 10s digit. In most cases, the upper digit is limited (*e.g.* seconds and minutes can only have `0-5` as the tens digit). For seconds, minutes, hours, and day there is a separate alarm register, which will be described later. Finally, there are the four registers for rates, enabled, flags, and control:
 
 The Enables register has four separate enable bits:
 
 AIE
-: if set (1), the alarm interrupt will be enabled. The RTC will raise an interrupt when the current time matches the time specified in the alarm registers.
+: if set (`1`), the alarm interrupt will be enabled. The RTC will raise an interrupt when the current time matches the time specified in the alarm registers.
 
 PIE
-: if set (1), the RTC will raise an interrupt periodically, where the period is specified by the RS field.
+: if set (`1`), the RTC will raise an interrupt periodically, where the period is specified by the RS field.
 
 PWRIE
-: if set (1), the RTC will raise an interrupt on a power failure (not relevant to the F256).
+: if set (`1`), the RTC will raise an interrupt on a power failure (not relevant to the F256).
 
 ABE
-: if set (1), the RTC will allow alarm interrupts when on battery backup (not relevant to the F256).
+: if set (`1`), the RTC will allow alarm interrupts when on battery backup (not relevant to the F256).
 
 The Flags register has four separate flags, which generally reflect why an interrupt was raised:
 
 AF
-: if set (1), the alarm was triggered
+: if set (`1`), the alarm was triggered
 
 PF
-: if set (1), the periodic interrupt was triggered
+: if set (`1`), the periodic interrupt was triggered
 
 PWRF
-: if set (1), the power failure interrupt was triggered
+: if set (`1`), the power failure interrupt was triggered
 
 BVF
-: if set (1), the battery voltage is within safe range. If clear (0), the battery voltage is low, and the time may be invalid.
+: if set (`1`), the battery voltage is within safe range. If clear (`0`), the battery voltage is low, and the time may be invalid.
 
 The Control register has four bits which change how the RTC operates:
 
 UTI
-: if set (1), the update of the externally facing registers by the internal timers is inhibited. In order to read or write those registers, the program must first set UTI and then clear it when done.
+: if set (`1`), the update of the externally facing registers by the internal timers is inhibited. In order to read or write those registers, the program must first set UTI and then clear it when done.
 
 STOP
-: this bit allows for a battery saving feature. If it is clear (0) before the system is powered down, it will avoid draining the battery and may stop tracking the time. If it is set (1), it will keep using the battery as long as possible.
+: this bit allows for a battery saving feature. If it is clear (`0`) before the system is powered down, it will avoid draining the battery and may stop tracking the time. If it is set (`1`), it will keep using the battery as long as possible.
 
 12/24
 : sets whether the RTC is using 12 or 24 hour accounting.
 
 DSE
-: if set (1), daylight savings is in effect.
+: if set (`1`), daylight savings is in effect.
 
 The Rates register controls the watchdog timer and the periodic interrupt. The watchdog timer is not really relevant to the F256, but it monitors for activity and raises an interrupt if activity has not been seen within a certain amount of time (specified by the WD field). The periodic interrupt will be raised repeatedly, the period of which is set by the RS field (see table {numref}`%s <tab:rtc_rs>`).
 
@@ -146,22 +146,22 @@ The Rates register controls the watchdog timer and the periodic interrupt. The w
 
 | RS3 | RS2 | RS1 | RS0 | Period |
 | :---: | :---: | :---: | :---: | :---: |
-| 0 | 0 | 0 | 0 | None |
-| 0 | 0 | 0 | 1 | 30.5175 μs |
-| 0 | 0 | 1 | 0 | 61.035 μs |
-| 0 | 0 | 1 | 1 | 122.070 μs |
-| 0 | 1 | 0 | 0 | 244.141 μs |
-| 0 | 1 | 0 | 1 | 488.281 μs |
-| 0 | 1 | 1 | 0 | 976.5625 μs |
-| 0 | 1 | 1 | 1 | 1.95315 ms |
-| 1 | 0 | 0 | 0 | 3.90625 ms |
-| 1 | 0 | 0 | 1 | 7.8125 ms |
-| 1 | 0 | 1 | 0 | 15.625 ms |
-| 1 | 0 | 1 | 1 | 31.25 ms |
-| 1 | 1 | 0 | 0 | 62.5 ms |
-| 1 | 1 | 0 | 1 | 125 ms |
-| 1 | 1 | 1 | 0 | 250 ms |
-| 1 | 1 | 1 | 1 | 500 ms |
+| `0` | `0` | `0` | `0` | None |
+| `0` | `0` | `0` | `1` | 30.5175 μs |
+| `0` | `0` | `1` | `0` | 61.035 μs |
+| `0` | `0` | `1` | `1` | 122.070 μs |
+| `0` | `1` | `0` | `0` | 244.141 μs |
+| `0` | `1` | `0` | `1` | 488.281 μs |
+| `0` | `1` | `1` | `0` | 976.5625 μs |
+| `0` | `1` | `1` | `1` | 1.95315 ms |
+| `1` | `0` | `0` | `0` | 3.90625 ms |
+| `1` | `0` | `0` | `1` | 7.8125 ms |
+| `1` | `0` | `1` | `0` | 15.625 ms |
+| `1` | `0` | `1` | `1` | 31.25 ms |
+| `1` | `1` | `0` | `0` | 62.5 ms |
+| `1` | `1` | `0` | `1` | 125 ms |
+| `1` | `1` | `1` | `0` | 250 ms |
+| `1` | `1` | `1` | `1` | 500 ms |
 ```
 
 (ex:display-time)=
