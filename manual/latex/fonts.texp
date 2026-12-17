@@ -13,6 +13,8 @@
   BoldFont=*-Bold,
   ItalicFont=*-Italic,
   BoldItalicFont=*-BoldItalic,
+  FontFace={md}{n}{*-Medium},
+  FontFace={md}{it}{*-MediumItalic},
   FontFace={sb}{n}{*-SemiBold},
   Numbers={Monospaced,Lining},
   Ligatures=TeX
