@@ -2,7 +2,7 @@
 
 ## DIP Switches
 
-F256 has eight DIP switches on the board, which can be used to configure various options. The DIP switches are present on a single register (see table: {numref}`%s <tab:dip_reg>`). The DIP switches ground their signals when placed in their "on" positions. So a true or asserted value is `0`, while the false or de-asserted value is `1`.
+F256 has eight DIP switches on the board, which can be used to configure various options. The DIP switches are present on a single register (see {tableref}`dip_reg`). The DIP switches ground their signals when placed in their "on" positions. So a true or asserted value is `0`, while the false or de-asserted value is `1`.
 
 ```{table} DIP Switch Register
 :name: tab:dip_reg
@@ -67,7 +67,7 @@ SIZE_Y
 
 ## Background Color
 
-In text mode, the background color is determined by the color matrix and the text color LUTs. For the graphics modes, however, a background color is specified separately. There are three registers to specify the background color's red, green, and blue components (see table: {numref}`%s <tab:back_reg>`). This is the color that will be displayed in graphics modes, if all the layers specify that a given pixel has the color `0` (which is always the transparent pixel color).
+In text mode, the background color is determined by the color matrix and the text color LUTs. For the graphics modes, however, a background color is specified separately. There are three registers to specify the background color's red, green, and blue components (see {tableref}`back_reg`). This is the color that will be displayed in graphics modes, if all the layers specify that a given pixel has the color `0` (which is always the transparent pixel color).
 
 ```{table} Background Color Registers
 :name: tab:back_reg
@@ -82,7 +82,7 @@ In text mode, the background color is determined by the color matrix and the tex
 
 ## Line Interrupt and Beam Position
 
-TinyVicky can trigger a SOL interrupt (see table: {numref}`%s <tab:int_group_0>`) when the display has reached a given raster line. This can be useful for split-screen style effects or other programming tricks that work off of partitioning the screen into separate areas. To use this feature, a program would enable the line interrupt and set a register to the number of the line on the screen when the interrupt should be triggered. In addition to setting a line interrupt, there are two 12-bit registers that allow the program to see what line and column is TinyVicky is currently drawing. The addresses for all these registers overlap. The line interrupt registers are write-only, and the current beam position registers are read only (see table: {numref}`%s <tab:lint_reg>`)
+TinyVicky can trigger a SOL interrupt (see {tableref}`int_group_0`) when the display has reached a given raster line. This can be useful for split-screen style effects or other programming tricks that work off of partitioning the screen into separate areas. To use this feature, a program would enable the line interrupt and set a register to the number of the line on the screen when the interrupt should be triggered. In addition to setting a line interrupt, there are two 12-bit registers that allow the program to see what line and column is TinyVicky is currently drawing. The addresses for all these registers overlap. The line interrupt registers are write-only, and the current beam position registers are read only (see {tableref}`lint_reg`)
 
 ```{table} Line Interrupt and Beam Position Registers
 :name: tab:lint_reg
@@ -279,7 +279,7 @@ return:     pla
 (sec:gamma)=
 ## Gamma Correction
 
-TinyVicky has the ability to apply gamma correction to the video signal. This allows users to adjust their images to match their monitors. Activating gamma correction is done by setting the GAMMA flag in the Vicky master control register (see table: {numref}`%s <tab:vky_master_ctrl_reg>`). When enabled, colors will be adjusted through the gamma look up tables. There are three tables: blue is at `0xC000`, green is at `0xC400`, and red is at `0xC800`.
+TinyVicky has the ability to apply gamma correction to the video signal. This allows users to adjust their images to match their monitors. Activating gamma correction is done by setting the GAMMA flag in the Vicky master control register (see {tableref}`vky_master_ctrl_reg`). When enabled, colors will be adjusted through the gamma look up tables. There are three tables: blue is at `0xC000`, green is at `0xC400`, and red is at `0xC800`.
 
 The way that the gamma look up tables work is very straight forward. When drawing a pixel, the separate color components are used as indexes into their respective gamma LUTs, and the value in the LUT is used as the new component value. For instance, if a pixel's color is (*r*, *g*, *b*), then the new color is:
 

@@ -27,7 +27,7 @@ The USB debug port is accessed over the USB Serial protocol. Data is sent from t
 
 ### Command Packets
 
-The commands sent from the host PC are in the form of command packets show in table {numref}`%s <tab:debug_cmd_packet>`. The command codes themselves are listed in table {numref}`%s <tab:debug_commands>`. The F256 will respond to each command packet with a response packet as shown in table {numref}`%s <tab:debug_resp_packet>`. The size of a packet can vary depending on the command. Some commands and responses include no actual data payload bytes. Others will transfer actual data and will include however many bytes of payload are needed.
+The commands sent from the host PC are in the form of command packets show in {tableref}`debug_cmd_packet`. The command codes themselves are listed in {tableref}`debug_commands`. The F256 will respond to each command packet with a response packet as shown in {tableref}`debug_resp_packet`. The size of a packet can vary depending on the command. Some commands and responses include no actual data payload bytes. Others will transfer actual data and will include however many bytes of payload are needed.
 
 Each command and response packet includes an LRC check byte, which is simply the exclusive or of all the bytes in the packet, except for the LRC value itself. This provides only rudimentary error checking, but the connection itself is generally pretty reliable, so more sophisticated error checking is really not needed.
 
@@ -48,7 +48,7 @@ Command sync byte
 : This is always `0x55` and signals the start of a command packet
 
 Command byte
-: This byte specifies what command is being sent (see table: {numref}`%s <tab:debug_commands>`)
+: This byte specifies what command is being sent (see {tableref}`debug_commands`)
 
 Address
 : This is a three byte, big-endian integer that provides the address relevant to the command. For a write command, it is the address of the first block of memory to receive data. For a read command, it is the address of the first byte of memory to read. For the program flash command, it is the address of the first byte of data to write to flash.
@@ -64,7 +64,7 @@ LRC check byte
 
 ### Response Packets
 
-Response packets follow the same general structure as a command packet (see table {numref}`%s <tab:debug_resp_packet>`):
+Response packets follow the same general structure as a command packet (see {tableref}`debug_resp_packet`):
 
 ```{table} USB Debug Port Reponse Packet
 :name: tab:debug_resp_packet

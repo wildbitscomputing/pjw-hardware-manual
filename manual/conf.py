@@ -18,6 +18,7 @@ extensions = [
     "table_spans",  # merged table cells support
     "table_align",  # left-aligned tables
     "example_numbering",
+    "object_refs",
     "list_of_tables",
     "list_of_examples",
     "tass_lexer",
@@ -41,7 +42,11 @@ suppress_warnings = [
 ]
 
 numfig = True
-numfig_format = {"figure": "Figure %s"}
+numfig_format = {
+    "table": "Table\u00a0%s",
+    "figure": "Figure\u00a0%s",
+    "section": "Chapter\u00a0{number}, {name}",
+}
 
 highlight_language = "none"  # default language
 highlight_options = {"64tass": {"tabsize": 4}}
@@ -106,7 +111,6 @@ latex_elements = {
     # Custom ToC followed by the lists of tables and examples
     "tableofcontents": r"""
 \begingroup
-  \hypersetup{linkcolor=midnightblue}
   \parskip 0pt
   \tableofcontents
   \cleardoublepage

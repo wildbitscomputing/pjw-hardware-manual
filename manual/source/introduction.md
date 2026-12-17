@@ -35,7 +35,7 @@ Example code in this manual is presented as assembly language. While the code is
 
 ### F256jr Ports
 
-The connectors of the back of the F256jr from left to right are (see figure: {numref}`%s <fig:rear>`):
+The connectors of the back of the F256jr from left to right are (see {figref}`rear`):
 
 Audio Line Out
 : the stereo audio output. These are standard RCA style line level outputs.
@@ -56,7 +56,7 @@ IEC Serial Port
 F256jr Rear Connectors
 ```
 
-The top of the F256jr board has several connectors and other features that should be explained (see figure: {numref}`%s <fig:top>`):
+The top of the F256jr board has several connectors and other features that should be explained (see {figref}`top`):
 
 Power In
 : this is a standard ITX/ATX style power connector. Pretty much any PC power supply should work here, and a Pico-ATX style power adapter is more than sufficient.
@@ -112,7 +112,7 @@ F256jr Top View
 
 ### F256k Ports
 
-The connectors of the back of the F256k from left to right are (see figure: {numref}`%s <fig:rear_k>`):
+The connectors of the back of the F256k from left to right are (see {figref}`rear_k`):
 
 Power Jack
 : The F256k requires a 12 volt DC power supply that can provide at least 2 amps. They are available from several suppliers and should be readily available. The connector needed is a 2.5mm barrel plug with a center-positive connection (*i.e.* the outer sleave is ground).
@@ -148,7 +148,7 @@ Audio Line Out
 F256k Rear Connectors
 ```
 
-The top of the F256k board contains a few connectors and jumpers (see figure {numref}`%s <fig:top_k>`). Note that, for the F256k, the JTAG port and DIP switches that are on top of the F256jr board are on the bottom side of the F256k, and they are accessible without removing the board from the case.
+The top of the F256k board contains a few connectors and jumpers (see {figref}`top_k`). Note that, for the F256k, the JTAG port and DIP switches that are on top of the F256jr board are on the bottom side of the F256k, and they are accessible without removing the board from the case.
 
 Audio Line-input
 : this three pin header provides an stereo audio line level input for the CODEC.

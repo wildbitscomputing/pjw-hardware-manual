@@ -95,7 +95,7 @@ The RTC is relatively straightforward to use, but one potentially tricky thing t
 | `0xD69F` | R/W | Century | century 10s digit | > | > | > | century 1s digit | > | > | > |
 ```
 
-There are 16 registers for the RTC (see table {numref}`%s <tab:rtc_registers>`). There is a register each for century, year, month, day of the week (*i.e.* Sunday-Saturday), day, hour, minute, and second. Each one is expressed in binary-coded-decimal, meaning the lower four bits are the ones digit (`0-9`), and the upper bits are the 10s digit. In most cases, the upper digit is limited (*e.g.* seconds and minutes can only have `0-5` as the tens digit). For seconds, minutes, hours, and day there is a separate alarm register, which will be described later. Finally, there are the four registers for rates, enabled, flags, and control:
+There are 16 registers for the RTC (see {tableref}`rtc_registers`). There is a register each for century, year, month, day of the week (*i.e.* Sunday-Saturday), day, hour, minute, and second. Each one is expressed in binary-coded-decimal, meaning the lower four bits are the ones digit (`0-9`), and the upper bits are the 10s digit. In most cases, the upper digit is limited (*e.g.* seconds and minutes can only have `0-5` as the tens digit). For seconds, minutes, hours, and day there is a separate alarm register, which will be described later. Finally, there are the four registers for rates, enabled, flags, and control:
 
 The Enables register has four separate enable bits:
 
@@ -139,7 +139,7 @@ STOP
 DSE
 : if set (`1`), daylight savings is in effect.
 
-The Rates register controls the watchdog timer and the periodic interrupt. The watchdog timer is not really relevant to the F256, but it monitors for activity and raises an interrupt if activity has not been seen within a certain amount of time (specified by the WD field). The periodic interrupt will be raised repeatedly, the period of which is set by the RS field (see table {numref}`%s <tab:rtc_rs>`).
+The Rates register controls the watchdog timer and the periodic interrupt. The watchdog timer is not really relevant to the F256, but it monitors for activity and raises an interrupt if activity has not been seen within a certain amount of time (specified by the WD field). The periodic interrupt will be raised repeatedly, the period of which is set by the RS field (see {tableref}`rtc_rs`).
 
 ```{table} RTC Periodic Interrupt Rates
 :name: tab:rtc_rs

@@ -2,7 +2,8 @@
 
 Markup and editorial conventions for the manual's sources in `manual/source/`:
 
-## [Code literals](style/code-literals.md)
+- [Code literals](style/code-literals.md)
+- [Cross-references](style/cross-references.md)
 
 Every change has to work in both outputs, HTML and PDF; build and review both
 (`just build-docs`) before committing.
