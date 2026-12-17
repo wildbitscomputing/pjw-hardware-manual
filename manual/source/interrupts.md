@@ -7,17 +7,17 @@ The individual devices route their interrupt request signals to the interrupt co
 
 Each interrupt that the interrupt controller manages belongs to one of three separate groups. Each group manages at most eight interrupts, and each interrupt within that group has its own bit within the group. That bit is used in the four registers that control the interrupts for that group (see table {numref}`%s <tab:int_reg>`). The four different registers for each group are:
 
-PENDING
+`PENDING`
 : In this register, there are eight flags, one for each interrupt in the group. When reading the register, if the flag is set, the interrupt controller has received that interrupt. When writing to the register, setting a flag will clear the pending status of the interrupt.
 
-POLARITY
-: This register, together with EDGE, controls how the interrupt controller interprets the inputs to recognize an interrupt condition (see table {numref}`%s <tab:int_pol_edge>`).
+`POLARITY`
+: This register, together with `EDGE`, controls how the interrupt controller interprets the inputs to recognize an interrupt condition (see table {numref}`%s <tab:int_pol_edge>`).
 
-EDGE
-: This register, together with POLARITY, controls how the interrupt controller interprets the inputs to recognize an interrupt condition (see table {numref}`%s <tab:int_pol_edge>`).
+`EDGE`
+: This register, together with `POLARITY`, controls how the interrupt controller interprets the inputs to recognize an interrupt condition (see table {numref}`%s <tab:int_pol_edge>`).
 
-MASK
-: This register controls whether interrupts asserted by the devices will trigger an IRQ. If an interrupt's flag is set in the MASK register, then the interrupt will be ignored. If the flag is clear, the interrupt being asserted by the device will trigger an IRQ on the processor.
+`MASK`
+: This register controls whether interrupts asserted by the devices will trigger an IRQ. If an interrupt's flag is set in the `MASK` register, then the interrupt will be ignored. If the flag is clear, the interrupt being asserted by the device will trigger an IRQ on the processor.
 
 ```{table} Interrupt Registers
 :name: tab:int_reg
@@ -25,18 +25,18 @@ MASK
 
 | Group | Address | Name |
 | :---: | :---: | :---: |
-| 0 | 0xD660 | INT_PENDING_0 |
-| ^^ | 0xD664 | INT_POLARITY_0 |
-| ^^ | 0xD668 | INT_EDGE_0 |
-| ^^ | 0xD66C | INT_MASK_0 |
-| 1 | 0xD661 | INT_PENDING_1 |
-| ^^ | 0xD665 | INT_POLARITY_1 |
-| ^^ | 0xD669 | INT_EDGE_1 |
-| ^^ | 0xD66D | INT_MASK_1 |
-| 2 | 0xD662 | INT_PENDING_2 |
-| ^^ | 0xD666 | INT_POLARITY_2 |
-| ^^ | 0xD66A | INT_EDGE_2 |
-| ^^ | 0xD66E | INT_MASK_2 |
+| 0 | `0xD660` | `INT_PENDING_0` |
+| ^^ | `0xD664` | `INT_POLARITY_0` |
+| ^^ | `0xD668` | `INT_EDGE_0` |
+| ^^ | `0xD66C` | `INT_MASK_0` |
+| 1 | `0xD661` | `INT_PENDING_1` |
+| ^^ | `0xD665` | `INT_POLARITY_1` |
+| ^^ | `0xD669` | `INT_EDGE_1` |
+| ^^ | `0xD66D` | `INT_MASK_1` |
+| 2 | `0xD662` | `INT_PENDING_2` |
+| ^^ | `0xD666` | `INT_POLARITY_2` |
+| ^^ | `0xD66A` | `INT_EDGE_2` |
+| ^^ | `0xD66E` | `INT_MASK_2` |
 ```
 
 The interrupt controller registers are divided on the F256 into three groups: 0, 1, and 2. Group 0 represents seven of the interrupts: two video interrupts, two PS/2 controller interrupts, two timer interrupts, and the DMA interrupt. Group 1 represents the other interrupts: UART, real time clock, VIA, and the SD card controller. Group 2 represents interrupts used by the IEC serial port. See tables {numref}`%s <tab:int_group_0>`, {numref}`%s <tab:int_group_1>`, and {numref}`%s <tab:int_group_2>` to see how device interrupts are assigned to their groups.
@@ -158,7 +158,7 @@ start:      ; Disable IRQ handling
             cli
 ```
 
-To actually process the interrupt, we need to read and then increment the character at the start of the screen, clear the pending flag for the SOF interrupt, and then return. However, the screen and the interrupt control registers are in different I/O banks, so we'll need to change the I/O bank a couple of times during interrupt processing. So, the first thing we will do is to save the value of the system control register at 0x0001, so we can restore it before we return from the interrupt.
+To actually process the interrupt, we need to read and then increment the character at the start of the screen, clear the pending flag for the SOF interrupt, and then return. However, the screen and the interrupt control registers are in different I/O banks, so we'll need to change the I/O bank a couple of times during interrupt processing. So, the first thing we will do is to save the value of the system control register at `0x0001`, so we can restore it before we return from the interrupt.
 
 ```64tass
 SYS_CTRL_1 = $0001
@@ -199,7 +199,7 @@ return:     pla
 
 ### Polarity and Edge Controls
 
-The POLARITY and EDGE registers work together to control how the interrupt controller recognizes an interrupt condition from the input signal. The EDGE register controls if the interrupt is triggered by the transition of the signal between high and low, and POLARITY controls which direction or logic level is the triggering condition. Table {numref}`%s <tab:int_pol_edge>` lists how the two work together to choose the specific condition.
+The `POLARITY` and `EDGE` registers work together to control how the interrupt controller recognizes an interrupt condition from the input signal. The `EDGE` register controls if the interrupt is triggered by the transition of the signal between high and low, and `POLARITY` controls which direction or logic level is the triggering condition. Table {numref}`%s <tab:int_pol_edge>` lists how the two work together to choose the specific condition.
 
 For groups 0 and 1, these registers are really not needed, and they should be left in their default settings. For group 2, these registers will be more useful for recognizing changes to the IEC input lines.
 
@@ -208,8 +208,8 @@ For groups 0 and 1, these registers are really not needed, and they should be le
 
 | EDGE | POLARITY | Function |
 | :---: | :---: | --- |
-| 0 | 0 | Interrupt is triggered if input line is LOW |
-| 0 | 1 | Interrupt is triggered if input line is HIGH |
-| 1 | 0 | Interrupt is triggered when the input transitions from HIGH to LOW |
-| 1 | 1 | Interrupt is triggered when the input transitions from LOW to HIGH |
+| `0` | `0` | Interrupt is triggered if input line is LOW |
+| `0` | `1` | Interrupt is triggered if input line is HIGH |
+| `1` | `0` | Interrupt is triggered when the input transitions from HIGH to LOW |
+| `1` | `1` | Interrupt is triggered when the input transitions from LOW to HIGH |
 ```

@@ -22,7 +22,7 @@ There are several differences with tile maps, however:
 
 ## Tile Maps
 
-There are three tile maps supported by TinyVicky, each of which has 12 bytes worth of registers (see table: {numref}`%s <tab:tilemap_reg>`). Tile map 0 starts at 0xD200. Tile map 1 starts at 0xD20C. Tile map 2 starts at 0xD218.
+There are three tile maps supported by TinyVicky, each of which has 12 bytes worth of registers (see table: {numref}`%s <tab:tilemap_reg>`). Tile map 0 starts at `0xD200`. Tile map 1 starts at `0xD20C`. Tile map 2 starts at `0xD218`.
 
 ```{table} Tile Map Registers
 :name: tab:tilemap_reg
@@ -45,7 +45,7 @@ There are three tile maps supported by TinyVicky, each of which has 12 bytes wor
 ```
 
 TILE_SIZE
-: if 1, tiles are 8 pixels wide by 8 tall. If 0, tiles are 16 pixels wide by 16 pixels tall
+: if `1`, tiles are 8 pixels wide by 8 tall. If `0`, tiles are 16 pixels wide by 16 pixels tall
 
 ENABLE
 : if set, the tile map will be displayed (if GRAPH and TILES are set in TinyVicky's Master Control Register)
@@ -102,7 +102,7 @@ To make sure that scrolling will work properly, the tile map needs to be at leas
 
 Essentially, a tile set is just a bitmap, but of a smaller size and arranged in a specific pattern. A tile set can be either a linear arrangement of tiles or a square arrangement of tiles. In the linear arrangement, the image is one tile wide by 256 tiles high. So for 8 × 8 tiles, the tile set is 8 pixels wide by 2,048 pixels high. For 16 × 16 tiles, the tile set is 16 pixels wide by 4,096 pixels high. The tiles are arranged vertically, so the first 8 or 16 (depending on tile size) rows are tile 0, the second set of rows are tile 1, and so on. For the square arrangement, the tile set is either 128 pixels wide by 128 pixels high (for 8 × 8 tiles), or it is 256 pixels wide by 256 pixels high (for 16 × 16 tiles). In both cases, the tiles are laid out left to right and top to bottom in a grid that is 16 tiles wide by 16 tiles high (see table {numref}`%s <tab:tile_set_layout>`).
 
-As with bitmaps and sprites, the pixels of the tiles are each an individual byte. The contents of the byte (0 -- 255) serving as an index into a color lookup table. The pixels are also laid out in left-to-right and top-to-bottom order, just as with bitmaps and individual sprites.
+As with bitmaps and sprites, the pixels of the tiles are each an individual byte. The contents of the byte (`0` -- `255`) serving as an index into a color lookup table. The pixels are also laid out in left-to-right and top-to-bottom order, just as with bitmaps and individual sprites.
 
 ```{table} Arrangement of Tiles in a Tile Set Image
 :name: tab:tile_set_layout
@@ -128,7 +128,7 @@ As with bitmaps and sprites, the pixels of the tiles are each an individual byte
 | ^^ | 240 | 241 | 242 | 243 | 244 | 245 | 246 | 247 | 248 | 249 | 250 | 251 | 252 | 253 | 254 | 255 |
 ```
 
-TinyVicky supports eight separate tile sets. Each one has a single three byte address register, which provides the address to the tile set pixel data, and a configuration register (see table: {numref}`%s <tab:tile_set_addr>`). To use them, a program simply stores the address of the pixel data to use into the appropriate address register. The configuration register contains a single SQUARE flag, which indicates the layout of the tile set image. If SQUARE is set (1), the tile set image is square (128 × 128 pixels for 8 × 8 tiles or 256 × 256 pixels for 16 × 16 tiles). If SQUARE is clear (0), the tile set image is vertical (8 × 2,048 pixels for 8 × 8 tiles, or 16 × 4,096 pixels for 16 × 16 tiles).
+TinyVicky supports eight separate tile sets. Each one has a single three byte address register, which provides the address to the tile set pixel data, and a configuration register (see table: {numref}`%s <tab:tile_set_addr>`). To use them, a program simply stores the address of the pixel data to use into the appropriate address register. The configuration register contains a single SQUARE flag, which indicates the layout of the tile set image. If SQUARE is set (`1`), the tile set image is square (128 × 128 pixels for 8 × 8 tiles or 256 × 256 pixels for 16 × 16 tiles). If SQUARE is clear (`0`), the tile set image is vertical (8 × 2,048 pixels for 8 × 8 tiles, or 16 × 4,096 pixels for 16 × 16 tiles).
 
 ```{table} Tile Set 0--3 Registers
 :name: tab:tile_set_addr

@@ -13,7 +13,7 @@ The F256jr has two IDC headers that can be connected to a DE-9 socket to allow A
 Joystick Port Pinouts
 ```
 
-In order to use the joysticks, the DDR bits for the ports must be set to 0 for input. Then the input/output register for the port may be read. If a button or switch is closed on the joystick, the corresponding bit in the I/O register will be clear (0). If the button is not pressed, the bit will be set (1).
+In order to use the joysticks, the DDR bits for the ports must be set to `0` for input. Then the input/output register for the port may be read. If a button or switch is closed on the joystick, the corresponding bit in the I/O register will be clear (`0`). If the button is not pressed, the bit will be set (`1`).
 
 As a reminder: be aware that the WDC65C22 on the F256 is being used with a 3.3 volt supply. This means that any device plugged into the joystick ports should be 3.3 volt tolerant and should not raise any pin above 3.3 volts, otherwise damage could occur.
 
@@ -101,9 +101,9 @@ Before any transfer is done, the program must specify (by setting or clearing th
 
 The process the program follows to read the state of the gamepad is:
 
-1. Set NES_EN of NES_CTRL to enable the NES/SNES support (see table {numref}`%s <tab:nes_registers>`) and set or clear MODE, to choose between NES mode or SNES mode.
-1. Set NES_TRIG of NES_CTRL to sample the buttons and transfer the data to the registers.
-1. Read NES_STAT and wait until the DONE bit is set
+1. Set NES_EN of `NES_CTRL` to enable the NES/SNES support (see table {numref}`%s <tab:nes_registers>`) and set or clear MODE, to choose between NES mode or SNES mode.
+1. Set NES_TRIG of `NES_CTRL` to sample the buttons and transfer the data to the registers.
+1. Read `NES_STAT` and wait until the DONE bit is set
 1. Check the appropriate NES or SNES control registers (see table {numref}`%s <tab:nes_data_reg>`)
 1. Clear NES_TRIG
 
@@ -113,21 +113,21 @@ The process the program follows to read the state of the gamepad is:
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD880` | W | NES_CTRL | NES_TRIG | --- | > | > | > | MODE | --- | NES_EN |
-| `0xD880` | R | NES_STAT | NES_TRIG | DONE | --- | > | > | MODE | --- | NES_EN |
+| `0xD880` | W | `NES_CTRL` | NES_TRIG | --- | > | > | > | MODE | --- | NES_EN |
+| `0xD880` | R | `NES_STAT` | NES_TRIG | DONE | --- | > | > | MODE | --- | NES_EN |
 ```
 
-NES_CTRL
-: Set (1) to start the process of sampling the buttons.
+`NES_CTRL`
+: Set (`1`) to start the process of sampling the buttons.
 
 DONE
-: If set (1), the gamepad status has been read into the registers, and is available for reading
+: If set (`1`), the gamepad status has been read into the registers, and is available for reading
 
 MODE
-: If set (1), the gamepad is expected to be an SNES compatible controller. If clear (0), the gamepad is expected to be an NES compatible controller.
+: If set (`1`), the gamepad is expected to be an SNES compatible controller. If clear (`0`), the gamepad is expected to be an NES compatible controller.
 
 NES_EN
-: If set (1), enables NES/SNES controller support.
+: If set (`1`), enables NES/SNES controller support.
 
 ```{table} NES/SNES Data Registers
 :name: tab:nes_data_reg
@@ -135,18 +135,18 @@ NES_EN
 
 | MODE | Address | Pad | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 0 | 0xD884 | 0 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | 0xD886 | 1 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | 0xD888 | 2 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | 0xD88A | 3 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| 1 | 0xD884 | 0 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | 0xD885 | ^^ | --- | > | > | > | A | X | L | R |
-| ^^ | 0xD886 | 1 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | 0xD887 | ^^ | --- | > | > | > | A | X | L | R |
-| ^^ | 0xD888 | 2 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | 0xD889 | ^^ | --- | > | > | > | A | X | L | R |
-| ^^ | 0xD88A | 3 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | 0xD88B | ^^ | --- | > | > | > | A | X | L | R |
+| `0` | `0xD884` | 0 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | `0xD886` | 1 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | `0xD888` | 2 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | `0xD88A` | 3 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| `1` | `0xD884` | 0 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | `0xD885` | ^^ | --- | > | > | > | A | X | L | R |
+| ^^ | `0xD886` | 1 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | `0xD887` | ^^ | --- | > | > | > | A | X | L | R |
+| ^^ | `0xD888` | 2 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | `0xD889` | ^^ | --- | > | > | > | A | X | L | R |
+| ^^ | `0xD88A` | 3 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | `0xD88B` | ^^ | --- | > | > | > | A | X | L | R |
 ```
 
 NOTE: If you want to use NES/SNES controllers with the F256, you will need to add an adapter to convert the common port to NES and SNES connectors. The Foenix shop has the adapter, which comes in one of two flavors: one for the F256 (which has an IDC pin header on the board for the NES/SNES controllers), and one for the F256k (which has a 9 pin mini-DIN connector on the back).

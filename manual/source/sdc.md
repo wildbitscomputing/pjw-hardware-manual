@@ -8,19 +8,19 @@ TinyVicky includes an interface to the SD card port on F256. This interface prov
 | Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `0xDD00` | RW | SPI_BUSY | --- | > | > | > | > | SPI_CLK | CS_EN |
-| `0xDD01` | RW | SPI_DATA | > | > | > | > | > | > | > |
+| `0xDD01` | RW | `SPI_DATA` | > | > | > | > | > | > | > |
 ```
 
 CS_EN
-: This bit controls the chip select input on the SD card. If clear (0), the SD card is disabled. If set (1), the SD card is enabled.
+: This bit controls the chip select input on the SD card. If clear (`0`), the SD card is disabled. If set (`1`), the SD card is enabled.
 
 SPI_CLK
-: This bit controls the clock speed for the SPI interface to the SD card. If set (1), the clock speed is 400 kHz. If clear (0), the clock speed is 12.5 MHz.
+: This bit controls the clock speed for the SPI interface to the SD card. If set (`1`), the clock speed is 400 kHz. If clear (`0`), the clock speed is 12.5 MHz.
 
 SPI_BUSY
-: This read only bit indicates if the SPI bus is busy exchanging bits with the SD card. The SPI_DATA register will not be ready for access while SPI_BUSY is set (1).
+: This read only bit indicates if the SPI bus is busy exchanging bits with the SD card. The `SPI_DATA` register will not be ready for access while SPI_BUSY is set (`1`).
 
-SPI_DATA
+`SPI_DATA`
 : this register is for the data to exchange with the SD card. A byte written to this register will be send to the SD card. The data read from this register are the bits received from the SD card. If SPI_BUSY is set, the program must way until SPI_BUSY is clear before reading or writing data to this register
 
 NOTE: The system control registers have two bits relevant to the SD card interface: SD_WP, which indicates the write-protect status of the card, and SD_CD which indicates if a card is detected in the slot. See table {numref}`%s <tab:sys_ctrl_reg>` for details.

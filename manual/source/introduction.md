@@ -6,7 +6,7 @@ One thing this manual will not provide is a tutorial in programming the 65C02 pr
 
 There are two models of F256 available: the F256jr, and the F256k. The F256jr is a single board computer, designed to fit within a mini-ITX case, that requires a separate PS/2 keyboard. The F256k is a complete system with a case and a built-in custom keyboard. The two versions do have differences but are mostly compatible. Differences between the systems will be clearly noted.
 
-Several of chapters in this manual include example assembly code to show how the various features of the F256 work. While the code included in the text should be executable, the complete examples can be found on the Github repository that hosts the manual itself. Most of the examples are able to run on their own, but a few of them expect there to be some sort of operating system providing text display routines compatible with the old Commodore kernel. The examples were all written on a machine using OpenKERNAL, which was written for the F256, but really anything that provides the CINT and CHROUT calls should work fine. Of course, the examples could be tweaked without too much trouble to run on essentially any operating system.
+Several of chapters in this manual include example assembly code to show how the various features of the F256 work. While the code included in the text should be executable, the complete examples can be found on the Github repository that hosts the manual itself. Most of the examples are able to run on their own, but a few of them expect there to be some sort of operating system providing text display routines compatible with the old Commodore kernel. The examples were all written on a machine using OpenKERNAL, which was written for the F256, but really anything that provides the `CINT` and `CHROUT` calls should work fine. Of course, the examples could be tweaked without too much trouble to run on essentially any operating system.
 
 ### A Note on Notation
 
@@ -14,7 +14,7 @@ Important side notes are called out with a black bar in the margin. These notes 
 
 Example code in this manual is presented as assembly language. While the code is fairly generic 65C02 assembly code, the code was tested using the 64TASS assembler, and there are aspects of its syntax that are worth explaining.
 
-- Numeric literals are in decimal unless prefixed by the dollar sign (\$)
+- Numeric literals are in decimal unless prefixed by the dollar sign (`$`)
 - There are several math and logical operators that can be used to calculate a numeric literal value at assembly time: `+` adds numbers, `-` subtracts, `*` multiplies, `|` calculates the bitwise OR of two values, and `~` computes the bitwise NOT or negation of a value.
 - The `.byte` directive stores a set of 8-bit values into the assembled code. The directive takes a list of values puts them into the assembled code as bytes.
 - The `.word` directive stores a set of 16-bit values into the assembled code. The directive takes a list of values and treats them as 16-bit (even if they are less than 256).

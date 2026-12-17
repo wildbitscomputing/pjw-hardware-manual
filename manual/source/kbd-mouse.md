@@ -8,42 +8,42 @@ The F256 provides a single PS/2 port for use with either a keyboard or a mouse. 
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD640` | R/W | PS2_CTRL | --- | > | MCLR | KCLR | M_WR | --- | K_WR | --- |
-| `0xD641` | R/W | PS2_OUT | Data to send to keyboard | > | > | > | > | > | > | > |
-| `0xD642` | R | KBD_IN | Data from the keyboard input FIFO | > | > | > | > | > | > | > |
-| `0xD643` | R | MS_IN | Data from the mouse input FIFO | > | > | > | > | > | > | > |
-| `0xD644` | R | PS2_STAT | K_AK | K_NK | M_AK | M_NK | --- | > | MEMP | KEMP |
+| `0xD640` | R/W | `PS2_CTRL` | --- | > | MCLR | KCLR | M_WR | --- | K_WR | --- |
+| `0xD641` | R/W | `PS2_OUT` | Data to send to keyboard | > | > | > | > | > | > | > |
+| `0xD642` | R | `KBD_IN` | Data from the keyboard input FIFO | > | > | > | > | > | > | > |
+| `0xD643` | R | `MS_IN` | Data from the mouse input FIFO | > | > | > | > | > | > | > |
+| `0xD644` | R | `PS2_STAT` | K_AK | K_NK | M_AK | M_NK | --- | > | MEMP | KEMP |
 ```
 
 K_WR
-: set to 1 then 0 to send a byte written on PS2_OUT to the keyboard
+: set to `1` then `0` to send a byte written on `PS2_OUT` to the keyboard
 
 M_WR
-: set to 1 then 0 to send a byte written on PS2_OUT to the mouse
+: set to `1` then `0` to send a byte written on `PS2_OUT` to the mouse
 
 KCLR
-: set to 1 then 0 to clear the keyboard input FIFO queue.
+: set to `1` then `0` to clear the keyboard input FIFO queue.
 
 MCLR
-: set to 1 then 0 to clear the mouse input FIFO queue.
+: set to `1` then `0` to clear the mouse input FIFO queue.
 
 K_AK
-: when 1, the code sent to the keyboard has been acknowledged
+: when `1`, the code sent to the keyboard has been acknowledged
 
 K_NK
-: when 1, the code sent to the keyboard has resulted in an error
+: when `1`, the code sent to the keyboard has resulted in an error
 
 M_AK
-: when 1, the code sent to the mouse has been acknowledged
+: when `1`, the code sent to the mouse has been acknowledged
 
 M_NK
-: when 1, the code sent to the mouse has resulted in an error
+: when `1`, the code sent to the mouse has resulted in an error
 
 KEMP
-: when 1, the keyboard input FIFO is empty
+: when `1`, the keyboard input FIFO is empty
 
 MEMP
-: when 1, the mouse input FIFO is empty
+: when `1`, the mouse input FIFO is empty
 
 ## Mouse Support
 
@@ -51,9 +51,9 @@ The F256 provides special support for a PS/2 mouse, including support for a hard
 
 ### Mouse Pointer
 
-The F256 provides for a grayscale hardware mouse pointer. The pointer is a 16 × 16 grayscale image of 256 levels. Each pixel of the image is a single byte. The bitmap data is stored in the address range 0xCC00--0xCFFF.
+The F256 provides for a grayscale hardware mouse pointer. The pointer is a 16 × 16 grayscale image of 256 levels. Each pixel of the image is a single byte. The bitmap data is stored in the address range `0xCC00`--`0xCFFF`.
 
-The position of the mouse pointer is controlled in one of two ways. In the default approach (MODE = 0), the system software will monitor mouse movements, determine the mouse position programmatically, and set the TinyVicky mouse position registers directly. In the legacy approach (MODE = 1), the system software will receive the three byte PS/2 mouse data packet and set the TinyVicky mouse PS2_BYTE registers. In this legacy mode, TinyVicky will interpret the mouse packets and track the mouse position for the system. This approach is less work for the system software, but is less flexible.
+The position of the mouse pointer is controlled in one of two ways. In the default approach (MODE = `0`), the system software will monitor mouse movements, determine the mouse position programmatically, and set the TinyVicky mouse position registers directly. In the legacy approach (MODE = `1`), the system software will receive the three byte PS/2 mouse data packet and set the TinyVicky mouse `PS2_BYTE` registers. In this legacy mode, TinyVicky will interpret the mouse packets and track the mouse position for the system. This approach is less work for the system software, but is less flexible.
 
 ```{table} Mouse Pointer Registers
 :name: tab:mouse_reg
@@ -66,31 +66,31 @@ The position of the mouse pointer is controlled in one of two ways. In the defau
 | `0xD6E3` | RW | X15 | X14 | X13 | X12 | X11 | X10 | X9 | X8 |
 | `0xD6E4` | RW | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
 | `0xD6E5` | RW | Y15 | Y14 | Y13 | Y12 | Y11 | Y10 | Y9 | Y8 |
-| `0xD6E6` | W | PS2_BYTE_0 | > | > | > | > | > | > | > |
-| `0xD6E7` | W | PS2_BYTE_1 | > | > | > | > | > | > | > |
-| `0xD6E8` | W | PS2_BYTE_2 | > | > | > | > | > | > | > |
+| `0xD6E6` | W | `PS2_BYTE_0` | > | > | > | > | > | > | > |
+| `0xD6E7` | W | `PS2_BYTE_1` | > | > | > | > | > | > | > |
+| `0xD6E8` | W | `PS2_BYTE_2` | > | > | > | > | > | > | > |
 ```
 
 EN
-: if set (1), the mouse pointer is displayed. If clear (0), the mouse pointer is not displayed
+: if set (`1`), the mouse pointer is displayed. If clear (`0`), the mouse pointer is not displayed
 
 MODE
-: if clear (0), the mouse position is specified by setting the X and Y registers. If set (1), the program must pass along the 3 byte PS/2 mouse packet to the packet registers (this is a legacy mode).
+: if clear (`0`), the mouse position is specified by setting the X and Y registers. If set (`1`), the program must pass along the 3 byte PS/2 mouse packet to the packet registers (this is a legacy mode).
 
 X
-: this is the X coordinate of the mouse and both readable and writable if MODE is clear (0)
+: this is the X coordinate of the mouse and both readable and writable if MODE is clear (`0`)
 
 Y
-: this is the Y coordinate of the mouse and both readable and writable if MODE is clear (0)
+: this is the Y coordinate of the mouse and both readable and writable if MODE is clear (`0`)
 
-PS2_BYTE_0
-: the first byte of the PS/2 mouse message packet. Only used if MODE is set (1).
+`PS2_BYTE_0`
+: the first byte of the PS/2 mouse message packet. Only used if MODE is set (`1`).
 
-PS2_BYTE_1
-: the second byte of the PS/2 mouse message packet. Only used if MODE is set (1).
+`PS2_BYTE_1`
+: the second byte of the PS/2 mouse message packet. Only used if MODE is set (`1`).
 
-PS2_BYTE_2
-: the third byte of the PS/2 mouse message packet. Only used if MODE is set (1).
+`PS2_BYTE_2`
+: the third byte of the PS/2 mouse message packet. Only used if MODE is set (`1`).
 
 (sec_f256k_kbd)=
 ## F256k Keyboard
@@ -99,7 +99,7 @@ PS2_BYTE_2
 this section pertains to the F256k only.
 ```
 
-The F256k includes a second WDC65C22 VIA chip at 0xDB00 on I/O page 0 (see {ref}`chap_via` for details on the VIAs) which manages the keyboard input from the F256k's built-in keyboard. The F256K's keyboard is a matrix keyboard. Except for the RESTORE key, all keys on the keyboard are arranged in a matrix with the columns assigned to VIA1's PB pins and the rows assigned to VIA1's PA pins. VIA0's PB7 pin is also used for a column. See figure {numref}`%s <fig:f256k_matrix>`.
+The F256k includes a second WDC65C22 VIA chip at `0xDB00` on I/O page 0 (see {ref}`chap_via` for details on the VIAs) which manages the keyboard input from the F256k's built-in keyboard. The F256K's keyboard is a matrix keyboard. Except for the RESTORE key, all keys on the keyboard are arranged in a matrix with the columns assigned to VIA1's PB pins and the rows assigned to VIA1's PA pins. VIA0's PB7 pin is also used for a column. See figure {numref}`%s <fig:f256k_matrix>`.
 
 ```{figure} images/f256k_matrix.*
 :name: fig:f256k_matrix
@@ -116,13 +116,13 @@ The F256k keyboard includes three indicator RGB LEDs that can be set under progr
 
 | Indicator | Address | R/W | Color |
 | :---: | :---: | :---: | :---: |
-| Power | 0xD6A7 | W | Blue |
-| ^^ | 0xD6A8 | W | Green |
-| ^^ | 0xD6A9 | W | Red |
-| Media | 0xD6AA | W | Blue |
-| ^^ | 0xD6AB | W | Green |
-| ^^ | 0xD6AC | W | Red |
-| Shift | 0xD6AD | W | Blue |
-| ^^ | 0xD6AE | W | Green |
-| ^^ | 0xD6AF | W | Red |
+| Power | `0xD6A7` | W | Blue |
+| ^^ | `0xD6A8` | W | Green |
+| ^^ | `0xD6A9` | W | Red |
+| Media | `0xD6AA` | W | Blue |
+| ^^ | `0xD6AB` | W | Green |
+| ^^ | `0xD6AC` | W | Red |
+| Shift | `0xD6AD` | W | Blue |
+| ^^ | `0xD6AE` | W | Green |
+| ^^ | `0xD6AF` | W | Red |
 ```

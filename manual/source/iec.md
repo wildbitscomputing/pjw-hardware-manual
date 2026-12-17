@@ -8,8 +8,8 @@ The F256 has an IEC serial port included (this is the Commodore serial port vari
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD680` | R | IEC_I | SRQ_i | --- | > | ATN_i | --- | > | CLK_i | DAT_i |
-| `0xD681` | R/W | IEC_O | SRQ_o | RST_o | NMI_EN | ATN_o | --- | > | CLK_o | DAT_o |
+| `0xD680` | R | `IEC_I` | SRQ_i | --- | > | ATN_i | --- | > | CLK_i | DAT_i |
+| `0xD681` | R/W | `IEC_O` | SRQ_o | RST_o | NMI_EN | ATN_o | --- | > | CLK_o | DAT_o |
 ```
 
 DAT_i
@@ -40,4 +40,4 @@ RST_o
 : Resets the IEC bus (and any installed SIDs on the F256jr).
 
 NMI_EN
-: If set (1), the IEC interrupts will trigger an NMI interrupt. If clear (0), the IEC interrupts will trigger an IRQ interrupt.
+: If set (`1`), the IEC interrupts will trigger an NMI interrupt. If clear (`0`), the IEC interrupts will trigger an IRQ interrupt.

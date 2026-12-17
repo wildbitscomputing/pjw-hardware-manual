@@ -8,36 +8,36 @@ The F256 has a simple UART for serial communications. This UART can be used to p
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| DLAB = 0 | > | > | > | > | > | > | > | > | > | > |
-| `0xD630` | R | RXD | RX_DATA | > | > | > | > | > | > | > |
-| `0xD630` | W | TXR | TX_DATA | > | > | > | > | > | > | > |
-| `0xD631` | R/W | IER | --- | > | > | > | STAT | ERR | TXE | RXA |
-| `0xD632` | R | ISR | --- | > | > | > | STAT | ERR | TXE | RXA |
-| `0xD632` | W | FCR | RXT | > | FIFO64 | --- | --- | TXR | RXR | FIFOE |
-| `0xD633` | R/W | LCR | DLAB | --- | PARITY | > | > | STOP | DATA | > |
-| `0xD634` | R/W | MCR | --- | > | > | LOOP | OUT2 | OUT1 | RTS | DTR |
-| `0xD635` | R | LSR | ERR | TEMT | THRE | BI | FE | PE | OE | DR |
-| `0xD636` | R/W | MSR | DCD | RI | DSR | CTS | DDCD | TERI | DDSR | DCTS |
-| `0xD637` | R | SPR | scratch data | > | > | > | > | > | > | > |
-| DLAB = 1 | > | > | > | > | > | > | > | > | > | > |
-| `0xD630` | R/W | DLL | DIV7 | DIV6 | DIV5 | DIV4 | DIV3 | DIV2 | DIV1 | DIV0 |
-| `0xD631` | R/W | DLH | DIV15 | DIV14 | DIV13 | DIV12 | DIV11 | DIV10 | DIV9 | DIV8 |
-| `0xD632` | W | PSD | prescaler division | > | > | > | > | > | > | > |
+| DLAB = `0` | > | > | > | > | > | > | > | > | > | > |
+| `0xD630` | R | `RXD` | RX_DATA | > | > | > | > | > | > | > |
+| `0xD630` | W | `TXR` | TX_DATA | > | > | > | > | > | > | > |
+| `0xD631` | R/W | `IER` | --- | > | > | > | STAT | ERR | TXE | RXA |
+| `0xD632` | R | `ISR` | --- | > | > | > | STAT | ERR | TXE | RXA |
+| `0xD632` | W | `FCR` | RXT | > | FIFO64 | --- | --- | TXR | RXR | FIFOE |
+| `0xD633` | R/W | `LCR` | DLAB | --- | PARITY | > | > | STOP | DATA | > |
+| `0xD634` | R/W | `MCR` | --- | > | > | LOOP | OUT2 | OUT1 | RTS | DTR |
+| `0xD635` | R | `LSR` | ERR | TEMT | THRE | BI | FE | PE | OE | DR |
+| `0xD636` | R/W | `MSR` | DCD | RI | DSR | CTS | DDCD | TERI | DDSR | DCTS |
+| `0xD637` | R | `SPR` | scratch data | > | > | > | > | > | > | > |
+| DLAB = `1` | > | > | > | > | > | > | > | > | > | > |
+| `0xD630` | R/W | `DLL` | DIV7 | DIV6 | DIV5 | DIV4 | DIV3 | DIV2 | DIV1 | DIV0 |
+| `0xD631` | R/W | `DLH` | DIV15 | DIV14 | DIV13 | DIV12 | DIV11 | DIV10 | DIV9 | DIV8 |
+| `0xD632` | W | `PSD` | prescaler division | > | > | > | > | > | > | > |
 ```
 
-RXD
+`RXD`
 : (read only) register contains data from the receive FIFO
 
-TXR
+`TXR`
 : (write only) writing a byte stores it in the transmission FIFO to be sent over the serial connection
 
-IER
+`IER`
 : this is the interrupt enable register. There are flags for each of the four conditions that the UART can use to trigger an interrupt
 
-ISR
+`ISR`
 : this is the interrupt STAT register. There are flags for each of the four conditions that can trigger an interrupt
 
-FCR
+`FCR`
 : FIFO control register. This register controls the FIFOs for transmission and receiving:
 
    RXT
@@ -60,10 +60,10 @@ FCR
 
 | LCR1 | LCR0 | Length |
 | :---: | :---: | :---: |
-| 0 | 0 | 5 |
-| 0 | 1 | 6 |
-| 1 | 0 | 7 |
-| 1 | 1 | 8 |
+| `0` | `0` | 5 |
+| `0` | `1` | 6 |
+| `1` | `0` | 7 |
+| `1` | `1` | 8 |
 ```
 
 ```{table} UART Stop Bits
@@ -71,8 +71,8 @@ FCR
 
 | LCR2 | Stop Bits |
 | :---: | :---: |
-| 0 | 1 |
-| 1 | 1.5 or 2 |
+| `0` | 1 |
+| `1` | 1.5 or 2 |
 ```
 
 ```{table} UART Parity
@@ -80,11 +80,11 @@ FCR
 
 | LCR5 | LCR4 | LCR3 | Parity |
 | :---: | :---: | :---: | :---: |
-| --- | --- | 0 | NONE |
-| 0 | 0 | 1 | ODD |
-| 0 | 1 | 1 | EVEN |
-| 1 | 0 | 1 | MARK |
-| 1 | 1 | 1 | SPACE |
+| --- | --- | `0` | NONE |
+| `0` | `0` | `1` | ODD |
+| `0` | `1` | `1` | EVEN |
+| `1` | `0` | `1` | MARK |
+| `1` | `1` | `1` | SPACE |
 ```
 
 ```{table} UART RX FIFO Trigger
@@ -92,10 +92,10 @@ FCR
 
 | FCR7 | FCR6 | Trigger Level (bytes) |
 | :---: | :---: | :---: |
-| 0 | 0 | 1 |
-| 0 | 1 | 4 |
-| 1 | 0 | 8 |
-| 1 | 1 | 14 |
+| `0` | `0` | 1 |
+| `0` | `1` | 4 |
+| `1` | `0` | 8 |
+| `1` | `1` | 14 |
 ```
 
 ```{table} UART Divisors

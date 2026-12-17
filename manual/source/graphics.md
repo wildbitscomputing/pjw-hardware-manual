@@ -10,7 +10,7 @@ The F256 provides three separate graphics engines, giving programs a choice in h
 
 ## Graphics Colors
 
-The graphics modes use a color lookup system similar to text mode to determine colors. The pixel data for a tile, bitmap, or sprite is composed of bytes, where each byte specifies the color of that pixel. The byte serves as an index into a color lookup table where the red, green, and blue components of the desired color are stored (see figure: {numref}`%s <fig:bitmap_colors>`). As with text, the color components are bytes and specify an intensity from 0 (none of that primary color) to 255 (as much of that primary color as possible). Also, as with text, there is a fourth byte that is reserved for future use, meaning that each color takes up four bytes in the CLUT. In short, the byte order of a graphics CLUT entry is exactly the same as for a text CLUT.
+The graphics modes use a color lookup system similar to text mode to determine colors. The pixel data for a tile, bitmap, or sprite is composed of bytes, where each byte specifies the color of that pixel. The byte serves as an index into a color lookup table where the red, green, and blue components of the desired color are stored (see figure: {numref}`%s <fig:bitmap_colors>`). As with text, the color components are bytes and specify an intensity from `0` (none of that primary color) to `255` (as much of that primary color as possible). Also, as with text, there is a fourth byte that is reserved for future use, meaning that each color takes up four bytes in the CLUT. In short, the byte order of a graphics CLUT entry is exactly the same as for a text CLUT.
 
 ```{figure} images/bitmaps.*
 :name: fig:bitmap_colors
@@ -95,7 +95,7 @@ Pixel data for all graphics modes can be stored anywhere in the initial system R
 
 ## Graphics Layers
 
-Now, what happens if two sprites take up the same position or if a program displays a tile map and a bitmap together? How does TinyVicky determine what color to display at a given position? TinyVicky provides a flexible layering system with several layers. Elements in "near" layers (lower numbers) get displayed on top of elements in "far" layers (higher numbers). If a sprite in layer 0 says a pixel should be blue while a tile in layer 1 says it should be red, the pixel will be blue. Color 0, however, is special. It is always the transparent "color". A pixel that is 0 in an element will be the color of whatever is behind it (or the global background color, if there is nothing behind it) see table {numref}`%s <tab:back_reg>`.
+Now, what happens if two sprites take up the same position or if a program displays a tile map and a bitmap together? How does TinyVicky determine what color to display at a given position? TinyVicky provides a flexible layering system with several layers. Elements in "near" layers (lower numbers) get displayed on top of elements in "far" layers (higher numbers). If a sprite in layer 0 says a pixel should be blue while a tile in layer 1 says it should be red, the pixel will be blue. Color `0`, however, is special. It is always the transparent "color". A pixel that is `0` in an element will be the color of whatever is behind it (or the global background color, if there is nothing behind it) see table {numref}`%s <tab:back_reg>`.
 
 TinyVicky provides for seven layers, but they are split up a bit. Three of the layers are for bitmaps and tile maps. Only one bitmap or tile map can be placed in any of those three layers. The other four layers are for sprites only. Any sprite can be assigned to any of the sprite layers, and there can be multiple sprites in a layer. The sprite layers are interleaved with the bitmap and tile map layers (see figure: {numref}`%s <fig:layers>`).
 
@@ -122,12 +122,12 @@ Bitmaps and tile maps are assigned to their layers using the layer control regis
 
 | Code | Layer |
 | :---: | --- |
-| 0 | Bitmap Layer 0 |
-| 1 | Bitmap Layer 1 |
-| 2 | Bitmap Layer 2 |
-| 4 | Tile Map Layer 0 |
-| 5 | Tile Map Layer 1 |
-| 6 | Tile Map Layer 2 |
+| `0` | Bitmap Layer 0 |
+| `1` | Bitmap Layer 1 |
+| `2` | Bitmap Layer 2 |
+| `4` | Tile Map Layer 0 |
+| `5` | Tile Map Layer 1 |
+| `6` | Tile Map Layer 2 |
 ```
 
 (ex:bitmap-layer)=

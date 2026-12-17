@@ -1,4 +1,4 @@
-```{table} I/O Page 0 Addresses (0xC000--0xD67F)
+:::{table} I/O Page 0 Addresses (`0xC000`--`0xD67F`)
 :name: tab:io_page_0
 :class: cell-spans
 
@@ -24,9 +24,9 @@
 | `0xD650` | `0xD65F` | Timers | {ref}`tab:timer_reg` |
 | `0xD660` | `0xD66F` | Interrupt Controller | {ref}`chap:interrupts` |
 | `0xD670` | `0xD67F` | DIP Switch | {ref}`tab:dip_reg` |
-```
+:::
 
-```{table} I/O Page 0 Addresses (0xD680--0xDF13)
+:::{table} I/O Page 0 Addresses (`0xD680`--`0xDF13`)
 :name: tab:io_page_0_1
 :class: cell-spans
 
@@ -50,4 +50,4 @@
 | `0xDE00` | `0xDE1F` | Integer Math Coprocessor | {ref}`sec:int_math_copro` |
 | `0xDE20` | `0xDEFF` | Reserved |  |
 | `0xDF00` | `0xDF13` | DMA Controller | {ref}`tab:dma_reg` |
-```
+:::

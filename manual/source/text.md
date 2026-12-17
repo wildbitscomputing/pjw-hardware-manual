@@ -11,7 +11,7 @@ The bitmap, sprite, and tile engines are considered graphics modes. TinyVicky wi
 
 ## Text Matrix
 
-The memory for the characters to display on the screen is the text matrix, which is stored in I/O page 2. When this I/O page is swapped into the CPU address space, it appears at 0xC000. Each byte of memory corresponds to a single character on the screen in left to right, top to bottom order. The byte at 0xC000 is the upper left corner of the screen, the byte at 0xC001 is the next character to the right, and so on. The number of bytes per line is set by the base resolution of the screen, but is generally 80. When a border is displayed, while that limits the number of characters displayed, the layout in memory remains the same.
+The memory for the characters to display on the screen is the text matrix, which is stored in I/O page 2. When this I/O page is swapped into the CPU address space, it appears at `0xC000`. Each byte of memory corresponds to a single character on the screen in left to right, top to bottom order. The byte at `0xC000` is the upper left corner of the screen, the byte at `0xC001` is the next character to the right, and so on. The number of bytes per line is set by the base resolution of the screen, but is generally 80. When a border is displayed, while that limits the number of characters displayed, the layout in memory remains the same.
 
 The text screen has two core resolutions, tied to the refresh rate of the screen: 80 by 60 at 60 Hz, and 80 by 50 at 70 Hz. Beyond that, the character display may be made double width or double height, or both. This gives the following possible character displays: 80 × 60, 40 × 60, 80 × 30, 40 × 30, 80 × 50, 40 × 50, 80 × 25, and 40 × 25.
 
@@ -38,9 +38,9 @@ Note: this example does not set the font or the color, so depending on how your 
 
 Characters in TinyVicky text mode have two colors: the foreground and the background. The foreground and background colors are picked for each character out of two different palettes of 16 colors each. The colors in the palettes are picked from the full range of colors F256 can produce, which is more than 16 million colors. This is all managed through two color lookup tables (LUTs) provided by TinyVicky: a text foreground color LUT, and a text background color LUT.
 
-The text LUTs are stored in I/O page 0. The foreground LUT starts at 0xD800, and the background LUT starts at 0xD840.
+The text LUTs are stored in I/O page 0. The foreground LUT starts at `0xD800`, and the background LUT starts at `0xD840`.
 
-Each LUT is a list of 16 entries. Each entry is a set of four bytes: blue, green, red, and alpha (in that order). Each byte indicates how much of that primary color is present as a component of the actual color. The values range from 0 (none) to 255 (as much as possible). Currently, the alpha channel is not used and is there for future expansion.
+Each LUT is a list of 16 entries. Each entry is a set of four bytes: blue, green, red, and alpha (in that order). Each byte indicates how much of that primary color is present as a component of the actual color. The values range from `0` (none) to `255` (as much as possible). Currently, the alpha channel is not used and is there for future expansion.
 
 ```{table} Text Color Lookup Tables
 :name: tab:text_luts
@@ -67,11 +67,11 @@ Each LUT is a list of 16 entries. Each entry is a set of four bytes: blue, green
 
 ## Color Matrix
 
-The way that text color is selected for each character is through the color matrix. This section of memory is in I/O page 3 and starts at 0xC000 when page 3 is swapped into the CPU's address space. The layout is precisely the same as the text matrix (*e.g.* the character at 0xC123 in the text matrix has its color information at 0xC123 in the color matrix).
+The way that text color is selected for each character is through the color matrix. This section of memory is in I/O page 3 and starts at `0xC000` when page 3 is swapped into the CPU's address space. The layout is precisely the same as the text matrix (*e.g.* the character at `0xC123` in the text matrix has its color information at `0xC123` in the color matrix).
 
 Each byte in the color matrix specifies two colors by providing an index into each of the two text LUTs. The most significant four bits is the number of the foreground color to use. The number of the least significant four bits is the number of the background color to use.
 
-Let's say the color value at 0xC123 is 0x45. This means that the foreground color of the character is color 4 from the text foreground LUT, which starts at 0xD810 (0xD800 + 4 * 4), and the background color of the character is 5 from the text background LUT, which starts at 0xD854 (0xD840 + 4 * 5). If the bytes at 0xD810 are 0x00, 0x80, 0x80, that means the foreground will be a medium yellow. If the bytes at 0xD854 are 0xFF, 0x00, 0x00, that means the background will be blue.
+Let's say the color value at `0xC123` is `0x45`. This means that the foreground color of the character is color `4` from the text foreground LUT, which starts at `0xD810` (`0xD800 + 4 * 4`), and the background color of the character is `5` from the text background LUT, which starts at `0xD854` (`0xD840 + 4 * 5`). If the bytes at `0xD810` are `0x00`, `0x80`, `0x80`, that means the foreground will be a medium yellow. If the bytes at `0xD854` are `0xFF`, `0x00`, `0x00`, that means the background will be blue.
 
 (ex:color-a)=
 ### Make That "A" Yellow on Blue
@@ -104,7 +104,7 @@ Let's say the color value at 0xC123 is 0x45. This means that the foreground colo
 
 ## Entering Text Mode
 
-Whether text mode is being displayed (and in what resolution) is controlled by the VICKY Master Control Registers (see table {numref}`%s <tab:vky_master_ctrl_reg>`). For now, we're going to ignore most of the bits, which are used by other display modes. For text mode, we really only care about the TEXT bit, which needs to be set to turn on the text display. The resolution is controlled by DBL_Y, DBL_X, and CLK_70. If we set 0xD000 to 0x01 and 0xD001 to 0x00, that will put us into text mode at 80 × 60.
+Whether text mode is being displayed (and in what resolution) is controlled by the VICKY Master Control Registers (see table {numref}`%s <tab:vky_master_ctrl_reg>`). For now, we're going to ignore most of the bits, which are used by other display modes. For text mode, we really only care about the TEXT bit, which needs to be set to turn on the text display. The resolution is controlled by DBL_Y, DBL_X, and CLK_70. If we set `0xD000` to `0x01` and `0xD001` to `0x00`, that will put us into text mode at 80 × 60.
 
 ```{table} VICKY Master Control Registers
 :name: tab:vky_master_ctrl_reg
@@ -117,7 +117,7 @@ Whether text mode is being displayed (and in what resolution) is controlled by t
 ```
 
 TEXT
-: if set (1), text mode display is enabled
+: if set (`1`), text mode display is enabled
 
 OVRLY
 : if set, text will be overlaid on graphics
@@ -151,15 +151,15 @@ MON_SLP
 : if set, the monitor SYNC signal will be turned off, putting the monitor to sleep
 
 FON_OVLY
-: if clear (0), only the text foreground color will be displayed when text overlays graphics (all background colors will be completely transparent). If set (1), both foreground and background colors will be displayed, except that background color 0 will be transparent.
+: if clear (`0`), only the text foreground color will be displayed when text overlays graphics (all background colors will be completely transparent). If set (`1`), both foreground and background colors will be displayed, except that background color `0` will be transparent.
 
 FON_SET
-: if set (1), the text font displayed will be font set 1. If clear (0), the text font displayed will be font set 0.
+: if set (`1`), the text font displayed will be font set 1. If clear (`0`), the text font displayed will be font set 0.
 
 (sec:text_font)=
 ## Text Fonts
 
-Character shapes (or "glyphs," if you prefer) are defined in font memory, which is in I/O page 1 and starts at 0xC000. TinyVicky provides for two font sets, and which one is used for text mode is controlled by the FON_SET bit in the Vicky Master Control Register. Only one will be in use at any given time in normal operation. Font set 0 is from 0xC000 through 0xC7FF. Font set 1 is from 0xC800 through 0xCFFF.
+Character shapes (or "glyphs," if you prefer) are defined in font memory, which is in I/O page 1 and starts at `0xC000`. TinyVicky provides for two font sets, and which one is used for text mode is controlled by the FON_SET bit in the Vicky Master Control Register. Only one will be in use at any given time in normal operation. Font set 0 is from `0xC000` through `0xC7FF`. Font set 1 is from `0xC800` through `0xCFFF`.
 
 The F256 treats each character as a square of pixels, 8 pixels on a side. A pixel may be either in the foreground color for the character or in the background color for the character. The way this is managed is that each character has a sequence of eight bytes in the font memory. Each byte represents a row in the character, and each bit represents a pixel in the row (■ for foreground, □ for background).
 
@@ -177,7 +177,7 @@ As an example, let's say we wanted to have a fancy "F" for character 0:
   - ■
   - ■
   - ■
-  - 0x1F
+  - `0x1F`
 * - □
   - □
   - ■
@@ -186,7 +186,7 @@ As an example, let's say we wanted to have a fancy "F" for character 0:
   - □
   - □
   - □
-  - 0x30
+  - `0x30`
 * - □
   - □
   - ■
@@ -195,7 +195,7 @@ As an example, let's say we wanted to have a fancy "F" for character 0:
   - □
   - □
   - □
-  - 0x30
+  - `0x30`
 * - □
   - ■
   - ■
@@ -204,7 +204,7 @@ As an example, let's say we wanted to have a fancy "F" for character 0:
   - ■
   - □
   - □
-  - 0x7C
+  - `0x7C`
 * - □
   - ■
   - ■
@@ -213,7 +213,7 @@ As an example, let's say we wanted to have a fancy "F" for character 0:
   - □
   - □
   - □
-  - 0x60
+  - `0x60`
 * - ■
   - ■
   - □
@@ -222,7 +222,7 @@ As an example, let's say we wanted to have a fancy "F" for character 0:
   - □
   - □
   - □
-  - 0xC0
+  - `0xC0`
 * - ■
   - ■
   - □
@@ -231,10 +231,10 @@ As an example, let's say we wanted to have a fancy "F" for character 0:
   - □
   - □
   - □
-  - 0xC0
+  - `0xC0`
 ```
 
-The glyph to display would be defined by the eight byte sequence 0x1F, 0x30, 0x30, 0x7C, 0x60, 0xC0, 0xC0. We would store that sequence in I/O page 0, starting at 0xC000 (0x1F), through 0xC007 (0xC0). After that was set, any time the byte 0x00 is written to screen memory, the glyph "F" would be displayed in that position.
+The glyph to display would be defined by the eight byte sequence `0x1F`, `0x30`, `0x30`, `0x7C`, `0x60`, `0xC0`, `0xC0`. We would store that sequence in I/O page 0, starting at `0xC000` (`0x1F`), through `0xC007` (`0xC0`). After that was set, any time the byte `0x00` is written to screen memory, the glyph "F" would be displayed in that position.
 
 ## Text Cursor
 
@@ -246,30 +246,30 @@ F256 has a text mode cursor. The text mode cursor is implemented as a character 
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD010` | R/W | CCR | --- | > | > | > | FLASH_DIS | RATE | > | ENABLE |
-| `0xD012` | R/W | CCH | Cursor character | > | > | > | > | > | > | > |
-| `0xD014` | R/W | CURX | X7 | X6 | X5 | X4 | X3 | X2 | X1 | X0 |
+| `0xD010` | R/W | `CCR` | --- | > | > | > | FLASH_DIS | RATE | > | ENABLE |
+| `0xD012` | R/W | `CCH` | Cursor character | > | > | > | > | > | > | > |
+| `0xD014` | R/W | `CURX` | X7 | X6 | X5 | X4 | X3 | X2 | X1 | X0 |
 | `0xD015` | R/W | ^^ | X15 | X14 | X13 | X12 | X11 | X10 | X9 | X8 |
-| `0xD016` | R/W | CURY | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
+| `0xD016` | R/W | `CURY` | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
 | `0xD017` | R/W | ^^ | Y15 | Y14 | Y13 | Y12 | Y11 | Y10 | Y9 | Y8 |
 ```
 
 ENABLE
-: if this flag is set (1), the cursor is enabled
+: if this flag is set (`1`), the cursor is enabled
 
 FLASH_DIS
-: if this flag is set (1), the cursor will not flash. If clear (0), it will flash.
+: if this flag is set (`1`), the cursor will not flash. If clear (`0`), it will flash.
 
 RATE
 : these two bits set the rate at which the cursor flashes (see table {numref}`%s <tab:txt_crsr_rates>`)
 
-CCH
+`CCH`
 : the character code for the cursor character to display
 
-CURX
+`CURX`
 : the column number (16-bit) for the cursor
 
-CURY
+`CURY`
 : the row number (16-bit) for the cursor
 
 ```{table} Text Cursor Flash Rates
@@ -277,8 +277,8 @@ CURY
 
 | RATE1 | RATE0 | Rate |
 | :---: | :---: | :---: |
-| 0 | 0 | 1s |
-| 0 | 1 | 1/2s |
-| 1 | 0 | 1/4s |
-| 1 | 1 | 1/5s |
+| `0` | `0` | 1s |
+| `0` | `1` | 1/2s |
+| `1` | `0` | 1/4s |
+| `1` | `1` | 1/5s |
 ```
