@@ -1,4 +1,3 @@
-(chap_via)=
 # Versatile Interface Adapter
 
 The F256 includes a Western Design Center WDC65C22 versatile interface adapter or VIA. The VIA provides several useful features for I/O and timing:
@@ -11,13 +10,13 @@ The F256 includes a Western Design Center WDC65C22 versatile interface adapter o
 
 - Two independent timer counters
 
-On the F256jr, the VIA is connected to header which is compatible with the keyboard header on the Commodore VIC-20 and C-64. This means that a Commodore compatible keyboard could be connected to the F256 and used for keyboard input with appropriate programming. The VIA also provides access to the two Atari-style joystick ports. The pins could also be used for general purpose I/O, although the voltage levels are for 3.3 volt logic instead of the 5 volt logic used in older 8-bit machines. The internal circuitry of the VIA's port A and port B I/O pins is shown in figure {numref}`%s <fig:via_pin>`.
+On the F256jr, the VIA is connected to header which is compatible with the keyboard header on the Commodore VIC-20 and C-64. This means that a Commodore compatible keyboard could be connected to the F256 and used for keyboard input with appropriate programming. The VIA also provides access to the two Atari-style joystick ports. The pins could also be used for general purpose I/O, although the voltage levels are for 3.3 volt logic instead of the 5 volt logic used in older 8-bit machines. The internal circuitry of the VIA's port A and port B I/O pins is shown in {figref}`via_pin`.
 
 ```{note}
-While the F256jr has a single VIA, the F256k has two VIA chips. The second VIA chip is located at `0xDB00`. The purpose of this second VIA is to manage the built-in keyboard of the F256k, while the first VIA is used solely for the joystick. On the F256jr, the single VIA handles either the joystick or the keyboard. See {ref}`sec_f256k_kbd` for a more complete description of the keyboard.
+While the F256jr has a single VIA, the F256k has two VIA chips. The second VIA chip is located at `0xDB00`. The purpose of this second VIA is to manage the built-in keyboard of the F256k, while the first VIA is used solely for the joystick. On the F256jr, the single VIA handles either the joystick or the keyboard. See {secref}`f256k_kbd` in {chapref}`kbd-mouse` for a more complete description of the keyboard.
 ```
 
-A complete description of the VIA would be rather long, so this guide will merely list out the register addresses and provide a quick break-down on the register functions. For a complete description, please see the data sheet from Western Design Center. See table {numref}`%s <tab:via_reg>` for a listing of all the VIA registers.
+A complete description of the VIA would be rather long, so this guide will merely list out the register addresses and provide a quick break-down on the register functions. For a complete description, please see the data sheet from Western Design Center. See {tableref}`via_reg` for a listing of all the VIA registers.
 
 ```{table} VIA Registers
 :name: tab:via_reg
@@ -79,16 +78,16 @@ A complete description of the VIA would be rather long, so this guide will merel
 : is the shift register. Serial input may be read here, or data may be written here to be shifted out.
 
 `ACR`
-: Auxiliary Control Register. Contains fields to control the function of timer 1, timer 2, the shift register, and how Port A and Port B latch data. See table {numref}`%s <tab:via_ctrl_reg>` for details.
+: Auxiliary Control Register. Contains fields to control the function of timer 1, timer 2, the shift register, and how Port A and Port B latch data. See {tableref}`via_ctrl_reg` for details.
 
 `PCR`
-: Peripheral Control Register. Contains fields to control how the CA1, CA2, CB1, and CB2 handshake pins are used. See table {numref}`%s <tab:via_ctrl_reg>` for details.
+: Peripheral Control Register. Contains fields to control how the CA1, CA2, CB1, and CB2 handshake pins are used. See {tableref}`via_ctrl_reg` for details.
 
 `IFR`
-: Interrupt Flag Register. Contains flags indicating which condition triggered an interrupt request. Possible conditions are timer 1, timer 2, CB1, CB2, CA1, CA2, and shift register complete. See table {numref}`%s <tab:via_ctrl_reg>` for details.
+: Interrupt Flag Register. Contains flags indicating which condition triggered an interrupt request. Possible conditions are timer 1, timer 2, CB1, CB2, CA1, CA2, and shift register complete. See {tableref}`via_ctrl_reg` for details.
 
 `IER`
-: Interrupt Enable Register. Contains flags to enable or disable interrupts based on the different possible conditions. See table {numref}`%s <tab:via_ctrl_reg>` for details.
+: Interrupt Enable Register. Contains flags to enable or disable interrupts based on the different possible conditions. See {tableref}`via_ctrl_reg` for details.
 
 `IORA2`
 : Same as `IOPA` except that the built-in handshaking capability is not used.

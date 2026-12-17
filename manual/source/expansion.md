@@ -1,6 +1,6 @@
 # Expansion Connector
 
-The F256 includes a PCIe x1 style expansion connector. This expansion connector is designed to support both RAM expansion and game style ROM cartridges. The pin assignments for the expansion connector can be seen in figure {numref}`%s <fig:port_expansion>`, while the size information for the card itself can be seen in figure {numref}`%s <fig:port_expan_size>`.
+The F256 includes a PCIe x1 style expansion connector. This expansion connector is designed to support both RAM expansion and game style ROM cartridges. The pin assignments for the expansion connector can be seen in {figref}`port_expansion`, while the size information for the card itself can be seen in {figref}`port_expan_size`.
 
 ```{figure} images/f256_port_expansion.*
 :name: fig:port_expansion

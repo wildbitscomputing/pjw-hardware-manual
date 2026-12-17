@@ -1,0 +1,42 @@
+% Link styling
+
+\makeatletter
+
+% Render links as plain text
+\hypersetup{hidelinks}
+
+% Make `\sphinxcrossref` a no-op so it doesn't interfere with our styling
+\protected\def\sphinxcrossref#1{#1}
+
+% Italicize section references
+\expandafter\newcommand\csname DUrolestd-ref\endcsname[1]{\emph{#1}}
+
+% Italicize chapter references' titles
+\expandafter\newcommand\csname DUrolechapter-ref-title\endcsname[1]{\emph{#1}}
+
+% If the text is wrapped in a `page-refs` container, follow the expanded reference
+% with a page number, e.g. "Table 3.2 (page 25)". The exception is a reference
+% followed by a colon and another reference, in which case only the second
+% reference gets the page number: "Chapter 3, The Text Screen: Text Fonts (page 22)"
+\NewCommandCopy\manual@hyperref\hyperref
+
+\newenvironment{sphinxclasspage-refs}{%
+  \RenewDocumentCommand\hyperref{o}{%
+    \IfValueTF{##1}{\manual@pageref{##1}}{\manual@hyperref}%
+  }%
+}{}
+
+\newcommand{\manual@pageref}[2]{%
+  \manual@hyperref[#1]{#2}%
+  \gdef\manual@pagelabel{#1}%
+  % Sphinx wraps links to sections and documents in an extra group, so the
+  % colon comes after the group's closing brace; so if the group is about to
+  % close, we check for a colon after it; otherwise we check right away
+  \@ifnextchar\egroup{\aftergroup\manual@addpage}{\manual@addpage}%
+}
+
+\newcommand{\manual@addpage}{%
+  \@ifnextchar:{}{ (page~\pageref*{\manual@pagelabel})}%
+}
+
+\makeatother

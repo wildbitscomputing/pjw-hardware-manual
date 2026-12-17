@@ -160,3 +160,8 @@ div.body code.literal {
     padding: 0.1em 0.1em;
     margin: 0 0.1em;
 }
+
+/* Section references / Chapter titles in chapter references */
+div.body :is(span.std-ref, span.chapter-ref-title) {
+    font-style: italic;
+}

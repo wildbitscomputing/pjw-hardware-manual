@@ -67,16 +67,18 @@
 ```{include} io-page-0-tab.md
 ```
 
+::::{container} page-refs
 ```{table} Memory Map for I/O Page 1
 :name: tab:map_io_1
 :class: cell-spans
 
-| Start | End | Purpose | Page |
+| Start | End | Purpose | Reference |
 | :---: | :---: | --- | --- |
-| `0xC000` | `0xC7FF` | Text Mode Font Set 0 Memory | {ref}`sec:text_font` |
-| `0xC800` | `0xCFFF` | Text Mode Font Set 1 Memory | {ref}`sec:text_font` |
-| `0xD000` | `0xD3FF` | Graphics Color LUT 0 | {ref}`tab:graph_cluts` |
+| `0xC000` | `0xC7FF` | Text Mode Font Set 0 Memory | {chapref}`text`: {secref}`text_font` |
+| `0xC800` | `0xCFFF` | Text Mode Font Set 1 Memory | ^^ |
+| `0xD000` | `0xD3FF` | Graphics Color LUT 0 | {tableref}`graph_cluts` |
 | `0xD400` | `0xD7FF` | Graphics Color LUT 1 | ^^ |
 | `0xD800` | `0xDBFF` | Graphics Color LUT 2 | ^^ |
 | `0xDC00` | `0xDFFF` | Graphics Color LUT 3 | ^^ |
 ```
+::::

@@ -1,20 +1,19 @@
-(chap:interrupts)=
 # Interrupt Controller
 
 The 65C02 has two interrupts: non-maskable interrupts (NMI) for high priority events, and the regular interrupt request line (IRQ) for normal priority events. Currently, the F256 series of computers do not use NMI for any purpose, so the only interrupt is the IRQ line. There are many devices on the F256 which can trigger interrupts, so to save the interrupt handler the chore of querying each device in turn, the F256 provides an interrupt controller module.
 
 The individual devices route their interrupt request signals to the interrupt controller. When an interrupt comes in, the controller knows which device it is and decides whether to forward the interrupt to the CPU. The interrupt handler can then query the interrupt handler to see which device or devices have interrupts pending and can then acknowledge them once they have been properly handled.
 
-Each interrupt that the interrupt controller manages belongs to one of three separate groups. Each group manages at most eight interrupts, and each interrupt within that group has its own bit within the group. That bit is used in the four registers that control the interrupts for that group (see table {numref}`%s <tab:int_reg>`). The four different registers for each group are:
+Each interrupt that the interrupt controller manages belongs to one of three separate groups. Each group manages at most eight interrupts, and each interrupt within that group has its own bit within the group. That bit is used in the four registers that control the interrupts for that group (see {tableref}`int_reg`). The four different registers for each group are:
 
 `PENDING`
 : In this register, there are eight flags, one for each interrupt in the group. When reading the register, if the flag is set, the interrupt controller has received that interrupt. When writing to the register, setting a flag will clear the pending status of the interrupt.
 
 `POLARITY`
-: This register, together with `EDGE`, controls how the interrupt controller interprets the inputs to recognize an interrupt condition (see table {numref}`%s <tab:int_pol_edge>`).
+: This register, together with `EDGE`, controls how the interrupt controller interprets the inputs to recognize an interrupt condition (see {tableref}`int_pol_edge`).
 
 `EDGE`
-: This register, together with `POLARITY`, controls how the interrupt controller interprets the inputs to recognize an interrupt condition (see table {numref}`%s <tab:int_pol_edge>`).
+: This register, together with `POLARITY`, controls how the interrupt controller interprets the inputs to recognize an interrupt condition (see {tableref}`int_pol_edge`).
 
 `MASK`
 : This register controls whether interrupts asserted by the devices will trigger an IRQ. If an interrupt's flag is set in the `MASK` register, then the interrupt will be ignored. If the flag is clear, the interrupt being asserted by the device will trigger an IRQ on the processor.
@@ -39,7 +38,7 @@ Each interrupt that the interrupt controller manages belongs to one of three sep
 | ^^ | `0xD66E` | `INT_MASK_2` |
 ```
 
-The interrupt controller registers are divided on the F256 into three groups: 0, 1, and 2. Group 0 represents seven of the interrupts: two video interrupts, two PS/2 controller interrupts, two timer interrupts, and the DMA interrupt. Group 1 represents the other interrupts: UART, real time clock, VIA, and the SD card controller. Group 2 represents interrupts used by the IEC serial port. See tables {numref}`%s <tab:int_group_0>`, {numref}`%s <tab:int_group_1>`, and {numref}`%s <tab:int_group_2>` to see how device interrupts are assigned to their groups.
+The interrupt controller registers are divided on the F256 into three groups: 0, 1, and 2. Group 0 represents seven of the interrupts: two video interrupts, two PS/2 controller interrupts, two timer interrupts, and the DMA interrupt. Group 1 represents the other interrupts: UART, real time clock, VIA, and the SD card controller. Group 2 represents interrupts used by the IEC serial port. See {tableref}`int_group_0`, {tableref}`int_group_1`, and {tableref}`int_group_2` to see how device interrupts are assigned to their groups.
 
 NOTE: Some devices on the F256 have their own interrupt enable flags (separate from the mask flags). For example, the 65C22 VIA has an interrupt enable bit in one of its registers and will not send an interrupt to the F256's interrupt controller if that bit is not enabled. For such devices, the interrupt enable flag on the device must be set and the corresponding mask bit in the interrupt controller must be clear in order for interrupts to be sent to the CPU. Other devices, like VICKY, do not have a separate enable flag. In their case, only their corresponding mask bits must be cleared to enable their interrupts.
 
@@ -88,7 +87,7 @@ NOTE: Some devices on the F256 have their own interrupt enable flags (separate f
 | `0x80` | RESERVED |  |
 ```
 
-The Start Of Frame (SOF) and Start of Line (SOL) interrupts could use some further explanation. The SOF interrupt is raised at the beginning of the vertical blanking period, when the raster has reached the bottom of the screen and starts to return to the top. This interrupt is raised either 60 times a second or 70 times a second, depending on the value of CLK_70 (see table {numref}`%s <tab:vky_master_ctrl_reg>`), which sets the base resolution of the screen. The SOF interrupt is good for timing updates to graphics (like placement of sprites) to avoid screen tearing. It can also be used for rough timing of events, provided the code takes into account the fact that the timing changes with screen resolution. The Start of Line interrupt is raised when the raster line has reached a target line (see table {numref}`%s <tab:lint_reg>`). When the interrupt is raised, the raster is in the process of drawing the screen and has reached the desired target line.
+The Start Of Frame (SOF) and Start of Line (SOL) interrupts could use some further explanation. The SOF interrupt is raised at the beginning of the vertical blanking period, when the raster has reached the bottom of the screen and starts to return to the top. This interrupt is raised either 60 times a second or 70 times a second, depending on the value of CLK_70 (see {tableref}`vky_master_ctrl_reg`), which sets the base resolution of the screen. The SOF interrupt is good for timing updates to graphics (like placement of sprites) to avoid screen tearing. It can also be used for rough timing of events, provided the code takes into account the fact that the timing changes with screen resolution. The Start of Line interrupt is raised when the raster line has reached a target line (see {tableref}`lint_reg`). When the interrupt is raised, the raster is in the process of drawing the screen and has reached the desired target line.
 
 As an example of working with the interrupt controller, let's try using the SOF interrupt to alter the character in the upper left corner.
 
@@ -199,7 +198,7 @@ return:     pla
 
 ### Polarity and Edge Controls
 
-The `POLARITY` and `EDGE` registers work together to control how the interrupt controller recognizes an interrupt condition from the input signal. The `EDGE` register controls if the interrupt is triggered by the transition of the signal between high and low, and `POLARITY` controls which direction or logic level is the triggering condition. Table {numref}`%s <tab:int_pol_edge>` lists how the two work together to choose the specific condition.
+The `POLARITY` and `EDGE` registers work together to control how the interrupt controller recognizes an interrupt condition from the input signal. The `EDGE` register controls if the interrupt is triggered by the transition of the signal between high and low, and `POLARITY` controls which direction or logic level is the triggering condition. {tableref}`int_pol_edge` lists how the two work together to choose the specific condition.
 
 For groups 0 and 1, these registers are really not needed, and they should be left in their default settings. For group 2, these registers will be more useful for recognizing changes to the IEC input lines.
 

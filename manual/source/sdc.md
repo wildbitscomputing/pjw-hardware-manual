@@ -23,4 +23,4 @@ SPI_BUSY
 `SPI_DATA`
 : this register is for the data to exchange with the SD card. A byte written to this register will be send to the SD card. The data read from this register are the bits received from the SD card. If SPI_BUSY is set, the program must way until SPI_BUSY is clear before reading or writing data to this register
 
-NOTE: The system control registers have two bits relevant to the SD card interface: SD_WP, which indicates the write-protect status of the card, and SD_CD which indicates if a card is detected in the slot. See table {numref}`%s <tab:sys_ctrl_reg>` for details.
+NOTE: The system control registers have two bits relevant to the SD card interface: SD_WP, which indicates the write-protect status of the card, and SD_CD which indicates if a card is detected in the slot. See {tableref}`sys_ctrl_reg` for details.

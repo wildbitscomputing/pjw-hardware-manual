@@ -41,7 +41,7 @@ The F256 has a simple UART for serial communications. This UART can be used to p
 : FIFO control register. This register controls the FIFOs for transmission and receiving:
 
    RXT
-   : sets the number of characters in the receive FIFO to trigger an interrupt. See table: {numref}`%s <tab:uart_rx_trig>`.
+   : sets the number of characters in the receive FIFO to trigger an interrupt. See {tableref}`uart_rx_trig`.
 
    FIFO64
    : enables the 64 byte FIFO

@@ -2,7 +2,7 @@
 
 In addition to bitmaps and tiles, the F256 provides support for sprites, which are mobile graphical objects that can appear anywhere on the screen. F256 sprites are similar to the sprites on the Commodore 64 or player-missile graphics on the 8-bit Atari computers, but they are more flexible than either of those. A sprite is essentially a little bitmap that can be positioned anywhere on the screen. Each one can come in one of four sizes: 8 × 8, 16 × 16, 24 × 24, or 32 × 32. Each one can display up to 256 colors, picked from one of the four graphics color lookup tables.
 
-A program for the F256 can use up to 64 sprites, each one of which is controlled by a block of sprite control registers. The sprite control registers are in I/O page 0, and start at `0xD900`. Each sprite takes up 8 bytes, so sprite 0 starts at `0xD900`, sprite 1 starts at `0xD908`, sprite 2 at `0xD910`, and so on. The registers for each sprite are arranged within that block of 8 bytes as shown in table {numref}`%s <tab:sp_reg>`.
+A program for the F256 can use up to 64 sprites, each one of which is controlled by a block of sprite control registers. The sprite control registers are in I/O page 0, and start at `0xD900`. Each sprite takes up 8 bytes, so sprite 0 starts at `0xD900`, sprite 1 starts at `0xD908`, sprite 2 at `0xD910`, and so on. The registers for each sprite are arranged within that block of 8 bytes as shown in {tableref}`sp_reg`.
 
 ```{table} Sprite Registers for a Single Sprite
 :name: tab:sp_reg
@@ -32,7 +32,7 @@ LAYER
 : selects which sprite layer the sprite will be displayed on
 
 SIZE
-: selects the size of the sprite (see table {numref}`%s <tab:sp_sizes>`)
+: selects the size of the sprite (see {tableref}`sp_sizes`)
 
 AD
 : the address of the bitmap (must be within the first 512KB of RAM). The address is based on the 21-bit system bus, not the CPU's address space.
@@ -63,7 +63,7 @@ The best practice for assigning sprites is to place the images that need to be o
 
 ## Sprite Positioning
 
-The coordinate system for sprites is similar to that for bitmap graphics, but it is offset by 32 pixels in both the horizontal and vertical directions. There is a sort of margin area around the entire displayed screen that a sprite can be in and be either partially or completely hidden from view. The horizontal coordinate for a sprite ranges from 0 to 352. The vertical coordinate can range from 0 to 232 or 272, depending on the vertical resolution. For a sprite to have its top-left corner in the top-left of the screen, its position would need to be (32, 32). This coordinate system is the same for all sprites, regardless of their size. Figure: {numref}`%s <fig:sprite_positions>` shows how the coordinate system is arranged.
+The coordinate system for sprites is similar to that for bitmap graphics, but it is offset by 32 pixels in both the horizontal and vertical directions. There is a sort of margin area around the entire displayed screen that a sprite can be in and be either partially or completely hidden from view. The horizontal coordinate for a sprite ranges from 0 to 352. The vertical coordinate can range from 0 to 232 or 272, depending on the vertical resolution. For a sprite to have its top-left corner in the top-left of the screen, its position would need to be (32, 32). This coordinate system is the same for all sprites, regardless of their size. {figref}`sprite_positions` shows how the coordinate system is arranged.
 
 ```{figure} images/SpritePositions.*
 :name: fig:sprite_positions

@@ -104,7 +104,7 @@ Let's say the color value at `0xC123` is `0x45`. This means that the foreground 
 
 ## Entering Text Mode
 
-Whether text mode is being displayed (and in what resolution) is controlled by the VICKY Master Control Registers (see table {numref}`%s <tab:vky_master_ctrl_reg>`). For now, we're going to ignore most of the bits, which are used by other display modes. For text mode, we really only care about the TEXT bit, which needs to be set to turn on the text display. The resolution is controlled by DBL_Y, DBL_X, and CLK_70. If we set `0xD000` to `0x01` and `0xD001` to `0x00`, that will put us into text mode at 80 × 60.
+Whether text mode is being displayed (and in what resolution) is controlled by the VICKY Master Control Registers (see {tableref}`vky_master_ctrl_reg`). For now, we're going to ignore most of the bits, which are used by other display modes. For text mode, we really only care about the TEXT bit, which needs to be set to turn on the text display. The resolution is controlled by DBL_Y, DBL_X, and CLK_70. If we set `0xD000` to `0x01` and `0xD001` to `0x00`, that will put us into text mode at 80 × 60.
 
 ```{table} VICKY Master Control Registers
 :name: tab:vky_master_ctrl_reg
@@ -261,7 +261,7 @@ FLASH_DIS
 : if this flag is set (`1`), the cursor will not flash. If clear (`0`), it will flash.
 
 RATE
-: these two bits set the rate at which the cursor flashes (see table {numref}`%s <tab:txt_crsr_rates>`)
+: these two bits set the rate at which the cursor flashes (see {tableref}`txt_crsr_rates`)
 
 `CCH`
 : the character code for the cursor character to display

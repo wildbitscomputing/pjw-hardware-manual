@@ -1,6 +1,6 @@
 # Keyboard and Mouse
 
-The F256 provides a single PS/2 port for use with either a keyboard or a mouse. This port is accessed through five registers, which provide very simple access to a PS/2 device. The F256 does not have a full PS/2 controller, but instead provides mostly raw access to the data stream. It does make some attempt to translate set 2 scan codes to ASCII character code, although raw scan codes may be read instead. See table {numref}`%s <tab:ps2_reg>` for details.
+The F256 provides a single PS/2 port for use with either a keyboard or a mouse. This port is accessed through five registers, which provide very simple access to a PS/2 device. The F256 does not have a full PS/2 controller, but instead provides mostly raw access to the data stream. It does make some attempt to translate set 2 scan codes to ASCII character code, although raw scan codes may be read instead. See {tableref}`ps2_reg` for details.
 
 ```{table} PS/2 Port Registers
 :name: tab:ps2_reg
@@ -92,14 +92,14 @@ Y
 `PS2_BYTE_2`
 : the third byte of the PS/2 mouse message packet. Only used if MODE is set (`1`).
 
-(sec_f256k_kbd)=
+(sec:f256k_kbd)=
 ## F256k Keyboard
 
 ```{note}
 this section pertains to the F256k only.
 ```
 
-The F256k includes a second WDC65C22 VIA chip at `0xDB00` on I/O page 0 (see {ref}`chap_via` for details on the VIAs) which manages the keyboard input from the F256k's built-in keyboard. The F256K's keyboard is a matrix keyboard. Except for the RESTORE key, all keys on the keyboard are arranged in a matrix with the columns assigned to VIA1's PB pins and the rows assigned to VIA1's PA pins. VIA0's PB7 pin is also used for a column. See figure {numref}`%s <fig:f256k_matrix>`.
+The F256k includes a second WDC65C22 VIA chip at `0xDB00` on I/O page 0 (see {chapref}`via` for details on the VIAs) which manages the keyboard input from the F256k's built-in keyboard. The F256K's keyboard is a matrix keyboard. Except for the RESTORE key, all keys on the keyboard are arranged in a matrix with the columns assigned to VIA1's PB pins and the rows assigned to VIA1's PA pins. VIA0's PB7 pin is also used for a column. See {figref}`f256k_matrix`.
 
 ```{figure} images/f256k_matrix.*
 :name: fig:f256k_matrix
@@ -108,7 +108,7 @@ The F256k includes a second WDC65C22 VIA chip at `0xDB00` on I/O page 0 (see {re
 F256k Keyboard Matrix
 ```
 
-The F256k keyboard includes three indicator RGB LEDs that can be set under program control. The three LEDs are for power, media access (SD and IEC), and the shift lock indicator. Each LED has three single byte registers to set the red, green, and blue component intensities for the desired colors. See table {numref}`%s <tab:f256k_kbd_leds>`.
+The F256k keyboard includes three indicator RGB LEDs that can be set under program control. The three LEDs are for power, media access (SD and IEC), and the shift lock indicator. Each LED has three single byte registers to set the red, green, and blue component intensities for the desired colors. See {tableref}`f256k_kbd_leds`.
 
 ```{table} F256k Keyboard LEDs
 :name: tab:f256k_kbd_leds

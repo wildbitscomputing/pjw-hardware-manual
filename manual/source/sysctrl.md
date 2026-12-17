@@ -1,9 +1,8 @@
-(sec:sysctrl)=
 # System Control Registers
 
 ## The Buzzer and Status LEDs
 
-The F256 has several software-controllable LEDs. There are the SD card access LED and the power LED, but there are also two status LEDs on the board which may be controlled either manually or set to flash automatically. All the LEDs under "manual" control can be controlled by setting or clearing their relevant flags in the `SYS0` register (`0xD6A0`) (see table: {numref}`%s <tab:sys_ctrl_reg>`). The power LED is controlled by PWR_LED. The SD card LED is controlled by SD_LED.
+The F256 has several software-controllable LEDs. There are the SD card access LED and the power LED, but there are also two status LEDs on the board which may be controlled either manually or set to flash automatically. All the LEDs under "manual" control can be controlled by setting or clearing their relevant flags in the `SYS0` register (`0xD6A0`) (see {tableref}`sys_ctrl_reg`). The power LED is controlled by PWR_LED. The SD card LED is controlled by SD_LED.
 
 ```{table} System Control Registers
 :name: tab:sys_ctrl_reg
@@ -16,7 +15,7 @@ The F256 has several software-controllable LEDs. There are the SD card access LE
 | `0xD6A1` | R/W | `SYS1` | L1_RATE | > | L0_RATE | > | SID_ST | PSG_ST | L1_MN | L0_MN |
 ```
 
-The two status LEDs on the board are a little more complex. They may be in manual or automatic mode. The two flags L0_MN and L1_MN in `SYS1` control which mode they are in. If an LED's flag is set (`1`), then the LED is under manual control and its equivalent flag in `SYS0` controls whether the LED is on or off. If the flag is clear, then the LED is set to flash automatically, and the LED's flashing rate will be set by pair of bits L0_RATE or L1_RATE according to table {numref}`%s <tab:led_rates>`.
+The two status LEDs on the board are a little more complex. They may be in manual or automatic mode. The two flags L0_MN and L1_MN in `SYS1` control which mode they are in. If an LED's flag is set (`1`), then the LED is under manual control and its equivalent flag in `SYS0` controls whether the LED is on or off. If the flag is clear, then the LED is set to flash automatically, and the LED's flashing rate will be set by pair of bits L0_RATE or L1_RATE according to {tableref}`led_rates`.
 
 The flag PSG_ST controls how the output of the PSG sound chips are mixed. If clear (`0`), the PSGs will be mixed for monaural output (both will go to both left and right channels). If set (`1`), the left PSG will go to the left channel, and the right PSG will go to the right channel. This allows a program to use the PSGs as either independent 4 voice channels in stereo or as a monaural 8 voice channels.
 
@@ -42,7 +41,7 @@ Likewise, the F256k does not have a built-in buzzer, so BUZZ is ignored on the F
 
 ## Software Reset
 
-A program can trigger a system reset. This can be done by writing the value `0xDE` to `0xD6A2` and the value `AD` to `0xD6A3` to validate that a reset is really intended (see table: {numref}`%s <tab:sys_reset>`), setting the most significant bit (RESET) of `0xD6A0`, and then clearing the RESET bit to actually trigger the reset.
+A program can trigger a system reset. This can be done by writing the value `0xDE` to `0xD6A2` and the value `AD` to `0xD6A3` to validate that a reset is really intended (see {tableref}`sys_reset`), setting the most significant bit (RESET) of `0xD6A0`, and then clearing the RESET bit to actually trigger the reset.
 
 ```{table} System Reset
 :name: tab:sys_reset
@@ -56,7 +55,7 @@ A program can trigger a system reset. This can be done by writing the value `0xD
 
 ## Random Numbers
 
-The F256 has a built-in pseudo-random number generator that produces 16-bit random numbers (see table: {numref}`%s <tab:rng_reg>`). To use the random number generator, a program just sets the enable flag and then reads the random numbers from `RNDL` and `RNDH` (`0xD6A4` and `0xD6A5`). The program can set the seed value to better randomize the numbers by storing a seed value in those same locations and then toggling SEED_LD (set to load the seed value then reclear).
+The F256 has a built-in pseudo-random number generator that produces 16-bit random numbers (see {tableref}`rng_reg`). To use the random number generator, a program just sets the enable flag and then reads the random numbers from `RNDL` and `RNDH` (`0xD6A4` and `0xD6A5`). The program can set the seed value to better randomize the numbers by storing a seed value in those same locations and then toggling SEED_LD (set to load the seed value then reclear).
 
 ```{table} Random Number Generator
 :name: tab:rng_reg
@@ -83,7 +82,7 @@ SEED_LD
 
 ## Machine ID and Version Information
 
-Nine registers are set aside to identify the machine, the version of the printed circuit board, and the version of the FPGA. See table {numref}`%s <tab:machine_id_ver>` for the various registers. All the registers are read-only, and only the chip information will change over the course of the machine's life span. The machine ID contains a four-bit code that is common between all the Foenix machines (see table {numref}`%s <tab:machine_ids>`).
+Nine registers are set aside to identify the machine, the version of the printed circuit board, and the version of the FPGA. See {tableref}`machine_id_ver` for the various registers. All the registers are read-only, and only the chip information will change over the course of the machine's life span. The machine ID contains a four-bit code that is common between all the Foenix machines (see {tableref}`machine_ids`).
 
 For the F256, the machine ID will be `0x02`. For the F256k, the machine ID will be `0x12`.
 

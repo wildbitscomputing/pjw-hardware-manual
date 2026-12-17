@@ -12,7 +12,7 @@ Raw access to the CODEC chip is fairly complex. Fortunately, the FPGA on the F25
 
 The CODEC commands are based around a number of registers. Each command is really just writing values to those registers. The command words are 16-bits wide, with the 7 most significant bits being the number of the register to write, and the 9 least significant bits being the data to write. For instance, there is a register to enable and disable the headphone output. Bit 0 of the register controls whether or not the headphone output is enabled (`0` = enabled, `1` = disabled). The register number is 13. So, to disable the output on the headphones, we would need to write `000000001` to register 13. The register number in binary is `0001101`, So the command word we would need to send is `0001101000000001` or `0x1A01`.
 
-The registers for the CODEC on the F256 are shown in table {numref}`%s <tab:codec_registers>`.
+The registers for the CODEC on the F256 are shown in {tableref}`codec_registers`.
 
 ```{table} CODEC Control Registers
 :name: tab:codec_registers
@@ -66,7 +66,7 @@ Access to each PSG is through a single memory address, but that single address a
 | `1` | `1` | `1` | Noise | Attenuation |
 ```
 
-There are four basic formats of bytes that can be written to the port, as shown in table {numref}`%s <tab:psg_commands>`.
+There are four basic formats of bytes that can be written to the port, as shown in {tableref}`psg_commands`.
 
 ```{table} SN76489 Command Formats
 :name: tab:psg_commands
@@ -81,7 +81,7 @@ There are four basic formats of bytes that can be written to the port, as shown 
 
 Note: there is a PSG sound device for the left stereo channel and one for the right. The left channel PSG can be accessed at `0xD600`, and the right channel at `0xD610`. Both are in I/O page 0. There is also a sound "device" for managing the left and right PSGs together, which starts at `0xD608`. The combined registers work in the same way as the left and right PSGs. Writing to the combined registers is equivalent to writing to the left and right channel registers simultaneously.
 
-The PSGs can be used with their outputs mixed in one of two modes. They can either be used as independent 4 voice stereo sound (one PSG on the left and one on the right), or they can be used as 8 voice monaural sound (both PSGs are routed to both left and right sound channels). This is controlled by the PSG_ST flag in the system control registers (see {ref}`tab:sys_ctrl_reg`).
+The PSGs can be used with their outputs mixed in one of two modes. They can either be used as independent 4 voice stereo sound (one PSG on the left and one on the right), or they can be used as 8 voice monaural sound (both PSGs are routed to both left and right sound channels). This is controlled by the PSG_ST flag in the system control registers (see {tableref}`sys_ctrl_reg`).
 
 ### Attenuation
 
@@ -162,7 +162,7 @@ To turn it off later, we just need to write:
 
 ## Using the SIDs
 
-The SID is a full-featured analog sound synthesizer, and a full explanation of how to use it is really beyond the scope of this document. In this document, I will provide just an introduction to the chip and list the register addresses for the SID chips (see table {numref}`%s <tab:sid_registers>`), which are expressed as offsets from a base address. Since there are two SID chips, there are two base addresses: the left channel starts at `0xD400`, and the right channel starts at `0xD500`. For the F256jr, the SID chips are optional. The board comes with two unpopulated sockets into which either genuine SID chips or the various FPGA replacements may be installed. For the F256k, there is no socket for SIDs, but the two SID chips are provided by the built-in FPGAs.
+The SID is a full-featured analog sound synthesizer, and a full explanation of how to use it is really beyond the scope of this document. In this document, I will provide just an introduction to the chip and list the register addresses for the SID chips (see {tableref}`sid_registers`), which are expressed as offsets from a base address. Since there are two SID chips, there are two base addresses: the left channel starts at `0xD400`, and the right channel starts at `0xD500`. For the F256jr, the SID chips are optional. The board comes with two unpopulated sockets into which either genuine SID chips or the various FPGA replacements may be installed. For the F256k, there is no socket for SIDs, but the two SID chips are provided by the built-in FPGAs.
 
 The SID chip provides three independent voices (so it can play three notes at once). The three voices are almost identical in their features, with voice 3 being the only one different. Each voice can produce one of four basic sound wave forms: randomized noise, square waves, saw tooth waves, and triangle waves. These waves can be generated over a range of frequencies, and for the square waves, the width of the pulse (*i.e.* duty cycle) may be adjusted.
 
@@ -258,7 +258,7 @@ This section is relevant to the F256k only. It does not apply to any of the F256
 
 The F256k includes a physical OPL3 sound chip, specifically the Yamaha YMF262 sound chip. The OPL3 provides for complex, FM synthesized sound, which allows numerous oscillators to be combined in various ways to generate musical tones. An explanation of the various registers and functions provided by the OPL3 device is well outside the scope of this manual as it deserves its own book. Only how to access those ports will be covered here.
 
-The OPL3 provides many registers or ports for setting the various parameters. These ports are arranged in an address space of 9 bits (`0x000`--`0x1FF`). To access these ports, the CPU must first write the address of the port desired into one of two address registers. It then must write the data to be written to that port into the data register. To maintain compatibility with older versions of the Yamaha FM synthesizer chips, these ports are accessed through two different sets of address registers. For ports `0x000` through `0x0FF`, the first address register is used. For ports `0x100` through `0x1FF`, the second address register is used. See table {numref}`%s <tab:opl3_registers>`.
+The OPL3 provides many registers or ports for setting the various parameters. These ports are arranged in an address space of 9 bits (`0x000`--`0x1FF`). To access these ports, the CPU must first write the address of the port desired into one of two address registers. It then must write the data to be written to that port into the data register. To maintain compatibility with older versions of the Yamaha FM synthesizer chips, these ports are accessed through two different sets of address registers. For ports `0x000` through `0x0FF`, the first address register is used. For ports `0x100` through `0x1FF`, the second address register is used. See {tableref}`opl3_registers`.
 
 ```{table} OPL3 Registers
 :name: tab:opl3_registers

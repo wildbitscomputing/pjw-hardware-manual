@@ -4,7 +4,7 @@ The F256 allows you to connect either Atari style joysticks or NES/SNES style ga
 
 ## Atari Style Joysticks
 
-The F256jr has two IDC headers that can be connected to a DE-9 socket to allow Atari style joysticks to be used (see figure: {numref}`%s <fig:joystick_ports>` for the pinouts). Joystick header 0 is wired to the pins of Port B of the VIA (see {ref}`chap_via`), and joystick header 1 is connected to Port A. The various joystick switches are connected to the ports in same manner as on the C-64, with the exception that more buttons are supported (see table: {numref}`%s <tab:via_joystick>`). On the F256k, the DE-9 connectors are supplied on the board and are on the right-hand side of the case; there is no need for an adapter cable.
+The F256jr has two IDC headers that can be connected to a DE-9 socket to allow Atari style joysticks to be used (see {figref}`joystick_ports` for the pinouts). Joystick header 0 is wired to the pins of Port B of the VIA (see {chapref}`via`), and joystick header 1 is connected to Port A. The various joystick switches are connected to the ports in same manner as on the C-64, with the exception that more buttons are supported (see {tableref}`via_joystick`). On the F256k, the DE-9 connectors are supplied on the board and are on the right-hand side of the case; there is no need for an adapter cable.
 
 ```{figure} images/f256_port_joystick.*
 :name: fig:joystick_ports
@@ -101,10 +101,10 @@ Before any transfer is done, the program must specify (by setting or clearing th
 
 The process the program follows to read the state of the gamepad is:
 
-1. Set NES_EN of `NES_CTRL` to enable the NES/SNES support (see table {numref}`%s <tab:nes_registers>`) and set or clear MODE, to choose between NES mode or SNES mode.
+1. Set NES_EN of `NES_CTRL` to enable the NES/SNES support (see {tableref}`nes_registers`) and set or clear MODE, to choose between NES mode or SNES mode.
 1. Set NES_TRIG of `NES_CTRL` to sample the buttons and transfer the data to the registers.
 1. Read `NES_STAT` and wait until the DONE bit is set
-1. Check the appropriate NES or SNES control registers (see table {numref}`%s <tab:nes_data_reg>`)
+1. Check the appropriate NES or SNES control registers (see {tableref}`nes_data_reg`)
 1. Clear NES_TRIG
 
 ```{table} NES/SNES Gamepad Registers

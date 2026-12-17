@@ -24,7 +24,7 @@ TinyVicky allows for three full screen bitmaps to be displayed at once. These bi
 ```
 
 ENABLE
-: if set and both graphics and bitmaps are enabled in the Vicky Master Control Register (see table {numref}`%s <tab:vky_master_ctrl_reg>`), then this bitmap will be displayed.
+: if set and both graphics and bitmaps are enabled in the Vicky Master Control Register (see {tableref}`vky_master_ctrl_reg`), then this bitmap will be displayed.
 
 CLUT
 : sets the graphics color lookup table to be used for this bitmap
@@ -34,13 +34,13 @@ AD
 
 To set up and display a bitmap, the following things need to be done. The order is not terribly important, although updates to the bitmap's pixel data after the bitmap is displaying will be visible. That could be desirable, depending on what the program is doing.
 
-1. Enable bitmap graphics in the TinyVicky Master Control Register (see table: {numref}`%s <tab:vky_master_ctrl_reg>`). This means you need to set both the GRAPH and BITMAP bits and either clear TEXT or set the OVRLY to display text and bitmap together.
+1. Enable bitmap graphics in the TinyVicky Master Control Register (see {tableref}`vky_master_ctrl_reg`). This means you need to set both the GRAPH and BITMAP bits and either clear TEXT or set the OVRLY to display text and bitmap together.
 
 1. Set up the pixel data for the bitmap somewhere in the first 512KB of RAM.
 
 1. Set the address of the bitmap's pixel data in the AD field.
 
-1. Assign the bitmap to a layer using the layer control registers (see table: {numref}`%s <tab:bm_tm_layers>`).
+1. Assign the bitmap to a layer using the layer control registers (see {tableref}`bm_tm_layers`).
 
 1. Set the bitmap's CLUT and ENABLE bit in its control register.
 
