@@ -22,7 +22,7 @@ There are several differences with tile maps, however:
 
 ## Tile Maps
 
-There are three tile maps supported by TinyVicky, each of which has 12 bytes worth of registers (see {tableref}`tilemap_reg`). Tile map 0 starts at `0xD200`. Tile map 1 starts at `0xD20C`. Tile map 2 starts at `0xD218`.
+There are three tile maps supported by TinyVicky, each of which has 12 bytes worth of registers (see {tableref}`tilemap_reg`). Tile map 0 starts at `$D200`. Tile map 1 starts at `$D20C`. Tile map 2 starts at `$D218`.
 
 ```{table} Tile Map Registers
 :name: tab:tilemap_reg
@@ -136,22 +136,22 @@ TinyVicky supports eight separate tile sets. Each one has a single three byte ad
 
 | Address | R/W | Tile Set | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD280` | W | 0 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
-| `0xD281` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
-| `0xD282` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
-| `0xD283` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
-| `0xD284` | W | 1 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
-| `0xD285` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
-| `0xD286` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
-| `0xD287` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
-| `0xD288` | W | 2 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
-| `0xD289` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
-| `0xD28A` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
-| `0xD28B` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
-| `0xD28C` | W | 3 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
-| `0xD28D` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
-| `0xD28E` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
-| `0xD28F` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+| `$D280` | W | 0 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `$D281` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `$D282` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `$D283` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+| `$D284` | W | 1 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `$D285` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `$D286` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `$D287` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+| `$D288` | W | 2 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `$D289` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `$D28A` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `$D28B` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+| `$D28C` | W | 3 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `$D28D` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `$D28E` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `$D28F` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
 ```
 
 ```{table} Tile Set Registers 4--7
@@ -160,22 +160,22 @@ TinyVicky supports eight separate tile sets. Each one has a single three byte ad
 
 | Address | R/W | Tile Set | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD290` | W | 4 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
-| `0xD291` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
-| `0xD292` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
-| `0xD293` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
-| `0xD294` | W | 5 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
-| `0xD295` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
-| `0xD296` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
-| `0xD297` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
-| `0xD298` | W | 6 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
-| `0xD299` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
-| `0xD29A` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
-| `0xD29B` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
-| `0xD29C` | W | 7 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
-| `0xD29D` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
-| `0xD29E` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
-| `0xD29F` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+| `$D290` | W | 4 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `$D291` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `$D292` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `$D293` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+| `$D294` | W | 5 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `$D295` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `$D296` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `$D297` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+| `$D298` | W | 6 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `$D299` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `$D29A` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `$D29B` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
+| `$D29C` | W | 7 | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `$D29D` | W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `$D29E` | W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `$D29F` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
 ```
 
 (ex:simple-tile-map)=

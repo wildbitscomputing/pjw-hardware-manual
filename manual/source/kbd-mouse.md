@@ -8,11 +8,11 @@ The F256 provides a single PS/2 port for use with either a keyboard or a mouse. 
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD640` | R/W | `PS2_CTRL` | --- | > | MCLR | KCLR | M_WR | --- | K_WR | --- |
-| `0xD641` | R/W | `PS2_OUT` | Data to send to keyboard | > | > | > | > | > | > | > |
-| `0xD642` | R | `KBD_IN` | Data from the keyboard input FIFO | > | > | > | > | > | > | > |
-| `0xD643` | R | `MS_IN` | Data from the mouse input FIFO | > | > | > | > | > | > | > |
-| `0xD644` | R | `PS2_STAT` | K_AK | K_NK | M_AK | M_NK | --- | > | MEMP | KEMP |
+| `$D640` | R/W | `PS2_CTRL` | --- | > | MCLR | KCLR | M_WR | --- | K_WR | --- |
+| `$D641` | R/W | `PS2_OUT` | Data to send to keyboard | > | > | > | > | > | > | > |
+| `$D642` | R | `KBD_IN` | Data from the keyboard input FIFO | > | > | > | > | > | > | > |
+| `$D643` | R | `MS_IN` | Data from the mouse input FIFO | > | > | > | > | > | > | > |
+| `$D644` | R | `PS2_STAT` | K_AK | K_NK | M_AK | M_NK | --- | > | MEMP | KEMP |
 ```
 
 K_WR
@@ -51,7 +51,7 @@ The F256 provides special support for a PS/2 mouse, including support for a hard
 
 ### Mouse Pointer
 
-The F256 provides for a grayscale hardware mouse pointer. The pointer is a 16 × 16 grayscale image of 256 levels. Each pixel of the image is a single byte. The bitmap data is stored in the address range `0xCC00`--`0xCFFF`.
+The F256 provides for a grayscale hardware mouse pointer. The pointer is a 16 × 16 grayscale image of 256 levels. Each pixel of the image is a single byte. The bitmap data is stored in the address range `$CC00`--`$CFFF`.
 
 The position of the mouse pointer is controlled in one of two ways. In the default approach (MODE = `0`), the system software will monitor mouse movements, determine the mouse position programmatically, and set the TinyVicky mouse position registers directly. In the legacy approach (MODE = `1`), the system software will receive the three byte PS/2 mouse data packet and set the TinyVicky mouse `PS2_BYTE` registers. In this legacy mode, TinyVicky will interpret the mouse packets and track the mouse position for the system. This approach is less work for the system software, but is less flexible.
 
@@ -61,14 +61,14 @@ The position of the mouse pointer is controlled in one of two ways. In the defau
 
 | Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD6E0` | W | --- | > | > | > | > | > | MODE | EN |
-| `0xD6E2` | RW | X7 | X6 | X5 | X4 | X3 | X2 | X1 | X0 |
-| `0xD6E3` | RW | X15 | X14 | X13 | X12 | X11 | X10 | X9 | X8 |
-| `0xD6E4` | RW | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
-| `0xD6E5` | RW | Y15 | Y14 | Y13 | Y12 | Y11 | Y10 | Y9 | Y8 |
-| `0xD6E6` | W | `PS2_BYTE_0` | > | > | > | > | > | > | > |
-| `0xD6E7` | W | `PS2_BYTE_1` | > | > | > | > | > | > | > |
-| `0xD6E8` | W | `PS2_BYTE_2` | > | > | > | > | > | > | > |
+| `$D6E0` | W | --- | > | > | > | > | > | MODE | EN |
+| `$D6E2` | RW | X7 | X6 | X5 | X4 | X3 | X2 | X1 | X0 |
+| `$D6E3` | RW | X15 | X14 | X13 | X12 | X11 | X10 | X9 | X8 |
+| `$D6E4` | RW | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
+| `$D6E5` | RW | Y15 | Y14 | Y13 | Y12 | Y11 | Y10 | Y9 | Y8 |
+| `$D6E6` | W | `PS2_BYTE_0` | > | > | > | > | > | > | > |
+| `$D6E7` | W | `PS2_BYTE_1` | > | > | > | > | > | > | > |
+| `$D6E8` | W | `PS2_BYTE_2` | > | > | > | > | > | > | > |
 ```
 
 EN
@@ -99,7 +99,7 @@ Y
 this section pertains to the F256k only.
 ```
 
-The F256k includes a second WDC65C22 VIA chip at `0xDB00` on I/O page 0 (see {chapref}`via` for details on the VIAs) which manages the keyboard input from the F256k's built-in keyboard. The F256K's keyboard is a matrix keyboard. Except for the RESTORE key, all keys on the keyboard are arranged in a matrix with the columns assigned to VIA1's PB pins and the rows assigned to VIA1's PA pins. VIA0's PB7 pin is also used for a column. See {figref}`f256k_matrix`.
+The F256k includes a second WDC65C22 VIA chip at `$DB00` on I/O page 0 (see {chapref}`via` for details on the VIAs) which manages the keyboard input from the F256k's built-in keyboard. The F256K's keyboard is a matrix keyboard. Except for the RESTORE key, all keys on the keyboard are arranged in a matrix with the columns assigned to VIA1's PB pins and the rows assigned to VIA1's PA pins. VIA0's PB7 pin is also used for a column. See {figref}`f256k_matrix`.
 
 ```{figure} images/f256k_matrix.*
 :name: fig:f256k_matrix
@@ -116,13 +116,13 @@ The F256k keyboard includes three indicator RGB LEDs that can be set under progr
 
 | Indicator | Address | R/W | Color |
 | :---: | :---: | :---: | :---: |
-| Power | `0xD6A7` | W | Blue |
-| ^^ | `0xD6A8` | W | Green |
-| ^^ | `0xD6A9` | W | Red |
-| Media | `0xD6AA` | W | Blue |
-| ^^ | `0xD6AB` | W | Green |
-| ^^ | `0xD6AC` | W | Red |
-| Shift | `0xD6AD` | W | Blue |
-| ^^ | `0xD6AE` | W | Green |
-| ^^ | `0xD6AF` | W | Red |
+| Power | `$D6A7` | W | Blue |
+| ^^ | `$D6A8` | W | Green |
+| ^^ | `$D6A9` | W | Red |
+| Media | `$D6AA` | W | Blue |
+| ^^ | `$D6AB` | W | Green |
+| ^^ | `$D6AC` | W | Red |
+| Shift | `$D6AD` | W | Blue |
+| ^^ | `$D6AE` | W | Green |
+| ^^ | `$D6AF` | W | Red |
 ```

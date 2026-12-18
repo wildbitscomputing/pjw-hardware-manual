@@ -9,18 +9,18 @@ TinyVicky allows for three full screen bitmaps to be displayed at once. These bi
 
 | Address | R/W | Bitmap | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD100` | R/W | 0 | --- | > | > | > | > | CLUT | > | ENABLE |
-| `0xD101` | R/W | ^^ | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
-| `0xD102` | R/W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
-| `0xD103` | R/W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
-| `0xD108` | R/W | 1 | --- | > | > | > | > | CLUT | > | ENABLE |
-| `0xD109` | R/W | ^^ | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
-| `0xD10A` | R/W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
-| `0xD10B` | R/W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
-| `0xD110` | R/W | 2 | --- | > | > | > | > | CLUT | > | ENABLE |
-| `0xD111` | R/W | ^^ | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
-| `0xD112` | R/W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
-| `0xD113` | R/W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `$D100` | R/W | 0 | --- | > | > | > | > | CLUT | > | ENABLE |
+| `$D101` | R/W | ^^ | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `$D102` | R/W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `$D103` | R/W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `$D108` | R/W | 1 | --- | > | > | > | > | CLUT | > | ENABLE |
+| `$D109` | R/W | ^^ | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `$D10A` | R/W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `$D10B` | R/W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| `$D110` | R/W | 2 | --- | > | > | > | > | CLUT | > | ENABLE |
+| `$D111` | R/W | ^^ | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
+| `$D112` | R/W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
+| `$D113` | R/W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
 ```
 
 ENABLE
@@ -89,7 +89,7 @@ Next, it needs to set up the bitmap: setting the address, CLUT, and enabling the
             sta VKY_BM0_ADDR_H
 ```
 
-Now, the code needs to create the pixel data for the gradient in memory. This is a bit tricky on the F256, because the program is using the larger 320 × 240 screen, which requires more than 64 KB of memory. In order to write to the entire bitmap, the program will have to work with the MMU to switch memory banks to access the whole bitmap. The program will use bank 1 (`0x2000` -- `0x3FFF`) as its window into the bitmap, which will start at `0x10000`. It will walk through the memory byte-by-byte, setting each pixel's color based on what line it is on (tracked in a `line` variable). Once it has written a bank's worth of pixels (8 KB), it will increment the bank number and update the MMU register. Once it has written 240 lines, it will finish.
+Now, the code needs to create the pixel data for the gradient in memory. This is a bit tricky on the F256, because the program is using the larger 320 × 240 screen, which requires more than 64 KB of memory. In order to write to the entire bitmap, the program will have to work with the MMU to switch memory banks to access the whole bitmap. The program will use bank 1 (`$2000` -- `$3FFF`) as its window into the bitmap, which will start at `$10000`. It will walk through the memory byte-by-byte, setting each pixel's color based on what line it is on (tracked in a `line` variable). Once it has written a bank's worth of pixels (8 KB), it will increment the bank number and update the MMU register. Once it has written 240 lines, it will finish.
 
 In the following code, `bm_bank` and `line` are byte variables, and `pointer` and `column` are two-byte variables in zero page (although really only `pointer` has to be there).
 

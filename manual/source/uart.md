@@ -9,20 +9,20 @@ The F256 has a simple UART for serial communications. This UART can be used to p
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | DLAB = `0` | > | > | > | > | > | > | > | > | > | > |
-| `0xD630` | R | `RXD` | RX_DATA | > | > | > | > | > | > | > |
-| `0xD630` | W | `TXR` | TX_DATA | > | > | > | > | > | > | > |
-| `0xD631` | R/W | `IER` | --- | > | > | > | STAT | ERR | TXE | RXA |
-| `0xD632` | R | `ISR` | --- | > | > | > | STAT | ERR | TXE | RXA |
-| `0xD632` | W | `FCR` | RXT | > | FIFO64 | --- | --- | TXR | RXR | FIFOE |
-| `0xD633` | R/W | `LCR` | DLAB | --- | PARITY | > | > | STOP | DATA | > |
-| `0xD634` | R/W | `MCR` | --- | > | > | LOOP | OUT2 | OUT1 | RTS | DTR |
-| `0xD635` | R | `LSR` | ERR | TEMT | THRE | BI | FE | PE | OE | DR |
-| `0xD636` | R/W | `MSR` | DCD | RI | DSR | CTS | DDCD | TERI | DDSR | DCTS |
-| `0xD637` | R | `SPR` | scratch data | > | > | > | > | > | > | > |
+| `$D630` | R | `RXD` | RX_DATA | > | > | > | > | > | > | > |
+| `$D630` | W | `TXR` | TX_DATA | > | > | > | > | > | > | > |
+| `$D631` | R/W | `IER` | --- | > | > | > | STAT | ERR | TXE | RXA |
+| `$D632` | R | `ISR` | --- | > | > | > | STAT | ERR | TXE | RXA |
+| `$D632` | W | `FCR` | RXT | > | FIFO64 | --- | --- | TXR | RXR | FIFOE |
+| `$D633` | R/W | `LCR` | DLAB | --- | PARITY | > | > | STOP | DATA | > |
+| `$D634` | R/W | `MCR` | --- | > | > | LOOP | OUT2 | OUT1 | RTS | DTR |
+| `$D635` | R | `LSR` | ERR | TEMT | THRE | BI | FE | PE | OE | DR |
+| `$D636` | R/W | `MSR` | DCD | RI | DSR | CTS | DDCD | TERI | DDSR | DCTS |
+| `$D637` | R | `SPR` | scratch data | > | > | > | > | > | > | > |
 | DLAB = `1` | > | > | > | > | > | > | > | > | > | > |
-| `0xD630` | R/W | `DLL` | DIV7 | DIV6 | DIV5 | DIV4 | DIV3 | DIV2 | DIV1 | DIV0 |
-| `0xD631` | R/W | `DLH` | DIV15 | DIV14 | DIV13 | DIV12 | DIV11 | DIV10 | DIV9 | DIV8 |
-| `0xD632` | W | `PSD` | prescaler division | > | > | > | > | > | > | > |
+| `$D630` | R/W | `DLL` | DIV7 | DIV6 | DIV5 | DIV4 | DIV3 | DIV2 | DIV1 | DIV0 |
+| `$D631` | R/W | `DLH` | DIV15 | DIV14 | DIV13 | DIV12 | DIV11 | DIV10 | DIV9 | DIV8 |
+| `$D632` | W | `PSD` | prescaler division | > | > | > | > | > | > | > |
 ```
 
 `RXD`

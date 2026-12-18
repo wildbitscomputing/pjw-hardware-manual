@@ -77,22 +77,22 @@ The RTC is relatively straightforward to use, but one potentially tricky thing t
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD690` | R/W | Seconds | `0` | second 10s digit | > | > | second 1s digit | > | > | > |
-| `0xD691` | R/W | Seconds Alarm | `0` | second 10s digit | > | > | second 1s digit | > | > | > |
-| `0xD692` | R/W | Minutes | `0` | minute 10s digit | > | > | minute 1s digit | > | > | > |
-| `0xD693` | R/W | Minutes Alarm | `0` | minute 10s digit | > | > | minute 1s digit | > | > | > |
-| `0xD694` | R/W | Hours | AM/PM | `0` | hour 10s digit | > | hour 1s digit | > | > | > |
-| `0xD695` | R/W | Hours Alarm | AM/PM | `0` | hour 10s digit | > | hour 1s digit | > | > | > |
-| `0xD696` | R/W | Days | `0` | `0` | day 10s digit | > | day 1s digit | > | > | > |
-| `0xD697` | R/W | Days Alarm | `0` | `0` | day 10s digit | > | day 1s digit | > | > | > |
-| `0xD698` | R/W | Day of Week | `0` | `0` | `0` | `0` | `0` | day of week digit | > | > |
-| `0xD699` | R/W | Month | `0` | `0` | `0` | month 10s digit | month 1s digit | > | > | > |
-| `0xD69A` | R/W | Year | year 10s digit | > | > | > | year 1s digit | > | > | > |
-| `0xD69B` | R/W | Rates | `0` | WD | > | > | RS | > | > | > |
-| `0xD69C` | R/W | Enables | `0` | `0` | `0` | `0` | AIE | PIE | PWRIE | ABE |
-| `0xD69D` | R/W | Flags | `0` | `0` | `0` | `0` | AF | PF | PWRF | BVF |
-| `0xD69E` | R/W | Control | `0` | `0` | `0` | `0` | UTI | STOP | 12/24 | DSE |
-| `0xD69F` | R/W | Century | century 10s digit | > | > | > | century 1s digit | > | > | > |
+| `$D690` | R/W | Seconds | `0` | second 10s digit | > | > | second 1s digit | > | > | > |
+| `$D691` | R/W | Seconds Alarm | `0` | second 10s digit | > | > | second 1s digit | > | > | > |
+| `$D692` | R/W | Minutes | `0` | minute 10s digit | > | > | minute 1s digit | > | > | > |
+| `$D693` | R/W | Minutes Alarm | `0` | minute 10s digit | > | > | minute 1s digit | > | > | > |
+| `$D694` | R/W | Hours | AM/PM | `0` | hour 10s digit | > | hour 1s digit | > | > | > |
+| `$D695` | R/W | Hours Alarm | AM/PM | `0` | hour 10s digit | > | hour 1s digit | > | > | > |
+| `$D696` | R/W | Days | `0` | `0` | day 10s digit | > | day 1s digit | > | > | > |
+| `$D697` | R/W | Days Alarm | `0` | `0` | day 10s digit | > | day 1s digit | > | > | > |
+| `$D698` | R/W | Day of Week | `0` | `0` | `0` | `0` | `0` | day of week digit | > | > |
+| `$D699` | R/W | Month | `0` | `0` | `0` | month 10s digit | month 1s digit | > | > | > |
+| `$D69A` | R/W | Year | year 10s digit | > | > | > | year 1s digit | > | > | > |
+| `$D69B` | R/W | Rates | `0` | WD | > | > | RS | > | > | > |
+| `$D69C` | R/W | Enables | `0` | `0` | `0` | `0` | AIE | PIE | PWRIE | ABE |
+| `$D69D` | R/W | Flags | `0` | `0` | `0` | `0` | AF | PF | PWRF | BVF |
+| `$D69E` | R/W | Control | `0` | `0` | `0` | `0` | UTI | STOP | 12/24 | DSE |
+| `$D69F` | R/W | Century | century 10s digit | > | > | > | century 1s digit | > | > | > |
 ```
 
 There are 16 registers for the RTC (see {tableref}`rtc_registers`). There is a register each for century, year, month, day of the week (*i.e.* Sunday-Saturday), day, hour, minute, and second. Each one is expressed in binary-coded-decimal, meaning the lower four bits are the ones digit (`0-9`), and the upper bits are the 10s digit. In most cases, the upper digit is limited (*e.g.* seconds and minutes can only have `0-5` as the tens digit). For seconds, minutes, hours, and day there is a separate alarm register, which will be described later. Finally, there are the four registers for rates, enabled, flags, and control:

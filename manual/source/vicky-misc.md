@@ -10,7 +10,7 @@ F256 has eight DIP switches on the board, which can be used to configure various
 
 | Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD670` | R | GAMMA | USER2 | USER1 | USER0 | BOOT | > | > | > |
+| `$D670` | R | GAMMA | USER2 | USER1 | USER0 | BOOT | > | > | > |
 ```
 
 There are five fields of switches:
@@ -36,12 +36,12 @@ When using graphics modes, the border simply hides the graphics elements underne
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD004` | R/W | `BRDR_CTRL` | --- | SCROLL_X | > | > | --- | > | > | ENABLE |
-| `0xD005` | R/W | `BRDR_BLUE` | Blue component of border color | > | > | > | > | > | > | > |
-| `0xD006` | R/W | `BRDR_GREEN` | Green component of border color | > | > | > | > | > | > | > |
-| `0xD007` | R/W | `BRDR_RED` | Red component of border color | > | > | > | > | > | > | > |
-| `0xD008` | R/W | `BRDR_WIDTH` | --- | > | > | SIZE_X | > | > | > | > |
-| `0xD009` | R/W | `BRDR_HEIGHT` | --- | > | > | SIZE_Y | > | > | > | > |
+| `$D004` | R/W | `BRDR_CTRL` | --- | SCROLL_X | > | > | --- | > | > | ENABLE |
+| `$D005` | R/W | `BRDR_BLUE` | Blue component of border color | > | > | > | > | > | > | > |
+| `$D006` | R/W | `BRDR_GREEN` | Green component of border color | > | > | > | > | > | > | > |
+| `$D007` | R/W | `BRDR_RED` | Red component of border color | > | > | > | > | > | > | > |
+| `$D008` | R/W | `BRDR_WIDTH` | --- | > | > | SIZE_X | > | > | > | > |
+| `$D009` | R/W | `BRDR_HEIGHT` | --- | > | > | SIZE_Y | > | > | > | > |
 ```
 
 ENABLE
@@ -75,9 +75,9 @@ In text mode, the background color is determined by the color matrix and the tex
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD00D` | R/W | `BGND_BLUE` | Blue component of background color | > | > | > | > | > | > | > |
-| `0xD00E` | R/W | `BGND_GREEN` | Green component of background color | > | > | > | > | > | > | > |
-| `0xD00F` | R/W | `BGND_RED` | Red component of background color | > | > | > | > | > | > | > |
+| `$D00D` | R/W | `BGND_BLUE` | Blue component of background color | > | > | > | > | > | > | > |
+| `$D00E` | R/W | `BGND_GREEN` | Green component of background color | > | > | > | > | > | > | > |
+| `$D00F` | R/W | `BGND_RED` | Red component of background color | > | > | > | > | > | > | > |
 ```
 
 ## Line Interrupt and Beam Position
@@ -90,14 +90,14 @@ TinyVicky can trigger a SOL interrupt (see {tableref}`int_group_0`) when the dis
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD018` | W | `LINT_CTRL` | --- | > | > | > | > | > | > | ENABLE |
-| `0xD019` | W | `LINT_L` | L7 | L6 | L5 | L4 | L3 | L2 | L1 | L0 |
-| `0xD01A` | W | ^^ | --- | > | > | > | L11 | L10 | L9 | L8 |
-| `0xD01B` | W | --- | Reserved | > | > | > | > | > | > | > |
-| `0xD018` | R | `RAST_COL` | X7 | X6 | X5 | X4 | X3 | X2 | X1 | X0 |
-| `0xD019` | R | ^^ | --- | > | > | > | X11 | X10 | X9 | X8 |
-| `0xD01A` | R | `RAST_ROW` | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
-| `0xD01B` | R | ^^ | --- | > | > | > | Y11 | Y10 | Y9 | Y8 |
+| `$D018` | W | `LINT_CTRL` | --- | > | > | > | > | > | > | ENABLE |
+| `$D019` | W | `LINT_L` | L7 | L6 | L5 | L4 | L3 | L2 | L1 | L0 |
+| `$D01A` | W | ^^ | --- | > | > | > | L11 | L10 | L9 | L8 |
+| `$D01B` | W | --- | Reserved | > | > | > | > | > | > | > |
+| `$D018` | R | `RAST_COL` | X7 | X6 | X5 | X4 | X3 | X2 | X1 | X0 |
+| `$D019` | R | ^^ | --- | > | > | > | X11 | X10 | X9 | X8 |
+| `$D01A` | R | `RAST_ROW` | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
+| `$D01B` | R | ^^ | --- | > | > | > | Y11 | Y10 | Y9 | Y8 |
 ```
 
 ENABLE
@@ -279,7 +279,7 @@ return:     pla
 (sec:gamma)=
 ## Gamma Correction
 
-TinyVicky has the ability to apply gamma correction to the video signal. This allows users to adjust their images to match their monitors. Activating gamma correction is done by setting the GAMMA flag in the Vicky master control register (see {tableref}`vky_master_ctrl_reg`). When enabled, colors will be adjusted through the gamma look up tables. There are three tables: blue is at `0xC000`, green is at `0xC400`, and red is at `0xC800`.
+TinyVicky has the ability to apply gamma correction to the video signal. This allows users to adjust their images to match their monitors. Activating gamma correction is done by setting the GAMMA flag in the Vicky master control register (see {tableref}`vky_master_ctrl_reg`). When enabled, colors will be adjusted through the gamma look up tables. There are three tables: blue is at `$C000`, green is at `$C400`, and red is at `$C800`.
 
 The way that the gamma look up tables work is very straight forward. When drawing a pixel, the separate color components are used as indexes into their respective gamma LUTs, and the value in the LUT is used as the new component value. For instance, if a pixel's color is (*r*, *g*, *b*), then the new color is:
 

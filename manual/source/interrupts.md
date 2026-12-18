@@ -24,18 +24,18 @@ Each interrupt that the interrupt controller manages belongs to one of three sep
 
 | Group | Address | Name |
 | :---: | :---: | :---: |
-| 0 | `0xD660` | `INT_PENDING_0` |
-| ^^ | `0xD664` | `INT_POLARITY_0` |
-| ^^ | `0xD668` | `INT_EDGE_0` |
-| ^^ | `0xD66C` | `INT_MASK_0` |
-| 1 | `0xD661` | `INT_PENDING_1` |
-| ^^ | `0xD665` | `INT_POLARITY_1` |
-| ^^ | `0xD669` | `INT_EDGE_1` |
-| ^^ | `0xD66D` | `INT_MASK_1` |
-| 2 | `0xD662` | `INT_PENDING_2` |
-| ^^ | `0xD666` | `INT_POLARITY_2` |
-| ^^ | `0xD66A` | `INT_EDGE_2` |
-| ^^ | `0xD66E` | `INT_MASK_2` |
+| 0 | `$D660` | `INT_PENDING_0` |
+| ^^ | `$D664` | `INT_POLARITY_0` |
+| ^^ | `$D668` | `INT_EDGE_0` |
+| ^^ | `$D66C` | `INT_MASK_0` |
+| 1 | `$D661` | `INT_PENDING_1` |
+| ^^ | `$D665` | `INT_POLARITY_1` |
+| ^^ | `$D669` | `INT_EDGE_1` |
+| ^^ | `$D66D` | `INT_MASK_1` |
+| 2 | `$D662` | `INT_PENDING_2` |
+| ^^ | `$D666` | `INT_POLARITY_2` |
+| ^^ | `$D66A` | `INT_EDGE_2` |
+| ^^ | `$D66E` | `INT_MASK_2` |
 ```
 
 The interrupt controller registers are divided on the F256 into three groups: 0, 1, and 2. Group 0 represents seven of the interrupts: two video interrupts, two PS/2 controller interrupts, two timer interrupts, and the DMA interrupt. Group 1 represents the other interrupts: UART, real time clock, VIA, and the SD card controller. Group 2 represents interrupts used by the IEC serial port. See {tableref}`int_group_0`, {tableref}`int_group_1`, and {tableref}`int_group_2` to see how device interrupts are assigned to their groups.
@@ -47,14 +47,14 @@ NOTE: Some devices on the F256 have their own interrupt enable flags (separate f
 
 | Bit | Name | Purpose |
 | :---: | :---: | --- |
-| `0x01` | INT_VKY_SOF | TinyVicky Start Of Frame interrupt. |
-| `0x02` | INT_VKY_SOL | TinyVicky Start Of Line interrupt |
-| `0x04` | INT_PS2_KBD | PS/2 keyboard event |
-| `0x08` | INT_PS2_MOUSE | PS/2 mouse event |
-| `0x10` | INT_TIMER_0 | TIMER0 has reached its target value |
-| `0x20` | INT_TIMER_1 | TIMER1 has reached its target value |
-| `0x40` | RESERVED |  |
-| `0x80` | Cartridge | Interrupt asserted by the cartidge |
+| `$01` | INT_VKY_SOF | TinyVicky Start Of Frame interrupt. |
+| `$02` | INT_VKY_SOL | TinyVicky Start Of Line interrupt |
+| `$04` | INT_PS2_KBD | PS/2 keyboard event |
+| `$08` | INT_PS2_MOUSE | PS/2 mouse event |
+| `$10` | INT_TIMER_0 | TIMER0 has reached its target value |
+| `$20` | INT_TIMER_1 | TIMER1 has reached its target value |
+| `$40` | RESERVED |  |
+| `$80` | Cartridge | Interrupt asserted by the cartidge |
 ```
 
 ```{table} Interrupt Group 1 Bit Assignments
@@ -62,14 +62,14 @@ NOTE: Some devices on the F256 have their own interrupt enable flags (separate f
 
 | Bit | Name | Purpose |
 | :---: | :---: | --- |
-| `0x01` | INT_UART | The UART is ready to receive or send data |
-| `0x02` | RESERVED |  |
-| `0x04` | RESERVED |  |
-| `0x08` | RESERVED |  |
-| `0x10` | INT_RTC | Event from the real time clock chip |
-| `0x20` | INT_VIA0 | Event from the 65C22 VIA chip |
-| `0x40` | INT_VIA1 | F256k Only: Local keyboard |
-| `0x80` | INT_SDC_INS | User has inserted an SD card |
+| `$01` | INT_UART | The UART is ready to receive or send data |
+| `$02` | RESERVED |  |
+| `$04` | RESERVED |  |
+| `$08` | RESERVED |  |
+| `$10` | INT_RTC | Event from the real time clock chip |
+| `$20` | INT_VIA0 | Event from the 65C22 VIA chip |
+| `$40` | INT_VIA1 | F256k Only: Local keyboard |
+| `$80` | INT_SDC_INS | User has inserted an SD card |
 ```
 
 ```{table} Interrupt Group 2 Bit Assignment
@@ -77,14 +77,14 @@ NOTE: Some devices on the F256 have their own interrupt enable flags (separate f
 
 | Bit | Name | Purpose |
 | :---: | :---: | --- |
-| `0x01` | IEC_DATA_i | IEC Data In |
-| `0x02` | IEC_CLK_i | IEC Clock In |
-| `0x04` | IEC_ATN_i | IEC ATN In |
-| `0x08` | IEC_SREQ_i | IEC SREQ In |
-| `0x10` | RESERVED |  |
-| `0x20` | RESERVED |  |
-| `0x40` | RESERVED |  |
-| `0x80` | RESERVED |  |
+| `$01` | IEC_DATA_i | IEC Data In |
+| `$02` | IEC_CLK_i | IEC Clock In |
+| `$04` | IEC_ATN_i | IEC ATN In |
+| `$08` | IEC_SREQ_i | IEC SREQ In |
+| `$10` | RESERVED |  |
+| `$20` | RESERVED |  |
+| `$40` | RESERVED |  |
+| `$80` | RESERVED |  |
 ```
 
 The Start Of Frame (SOF) and Start of Line (SOL) interrupts could use some further explanation. The SOF interrupt is raised at the beginning of the vertical blanking period, when the raster has reached the bottom of the screen and starts to return to the top. This interrupt is raised either 60 times a second or 70 times a second, depending on the value of CLK_70 (see {tableref}`vky_master_ctrl_reg`), which sets the base resolution of the screen. The SOF interrupt is good for timing updates to graphics (like placement of sprites) to avoid screen tearing. It can also be used for rough timing of events, provided the code takes into account the fact that the timing changes with screen resolution. The Start of Line interrupt is raised when the raster line has reached a target line (see {tableref}`lint_reg`). When the interrupt is raised, the raster is in the process of drawing the screen and has reached the desired target line.
@@ -157,7 +157,7 @@ start:      ; Disable IRQ handling
             cli
 ```
 
-To actually process the interrupt, we need to read and then increment the character at the start of the screen, clear the pending flag for the SOF interrupt, and then return. However, the screen and the interrupt control registers are in different I/O banks, so we'll need to change the I/O bank a couple of times during interrupt processing. So, the first thing we will do is to save the value of the system control register at `0x0001`, so we can restore it before we return from the interrupt.
+To actually process the interrupt, we need to read and then increment the character at the start of the screen, clear the pending flag for the SOF interrupt, and then return. However, the screen and the interrupt control registers are in different I/O banks, so we'll need to change the I/O bank a couple of times during interrupt processing. So, the first thing we will do is to save the value of the system control register at `$0001`, so we can restore it before we return from the interrupt.
 
 ```64tass
 SYS_CTRL_1 = $0001

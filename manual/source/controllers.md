@@ -113,8 +113,8 @@ The process the program follows to read the state of the gamepad is:
 
 | Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD880` | W | `NES_CTRL` | NES_TRIG | --- | > | > | > | MODE | --- | NES_EN |
-| `0xD880` | R | `NES_STAT` | NES_TRIG | DONE | --- | > | > | MODE | --- | NES_EN |
+| `$D880` | W | `NES_CTRL` | NES_TRIG | --- | > | > | > | MODE | --- | NES_EN |
+| `$D880` | R | `NES_STAT` | NES_TRIG | DONE | --- | > | > | MODE | --- | NES_EN |
 ```
 
 `NES_CTRL`
@@ -135,18 +135,18 @@ NES_EN
 
 | MODE | Address | Pad | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0` | `0xD884` | 0 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | `0xD886` | 1 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | `0xD888` | 2 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | `0xD88A` | 3 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| `1` | `0xD884` | 0 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | `0xD885` | ^^ | --- | > | > | > | A | X | L | R |
-| ^^ | `0xD886` | 1 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | `0xD887` | ^^ | --- | > | > | > | A | X | L | R |
-| ^^ | `0xD888` | 2 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | `0xD889` | ^^ | --- | > | > | > | A | X | L | R |
-| ^^ | `0xD88A` | 3 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | `0xD88B` | ^^ | --- | > | > | > | A | X | L | R |
+| `0` | `$D884` | 0 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | `$D886` | 1 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | `$D888` | 2 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | `$D88A` | 3 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| `1` | `$D884` | 0 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | `$D885` | ^^ | --- | > | > | > | A | X | L | R |
+| ^^ | `$D886` | 1 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | `$D887` | ^^ | --- | > | > | > | A | X | L | R |
+| ^^ | `$D888` | 2 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | `$D889` | ^^ | --- | > | > | > | A | X | L | R |
+| ^^ | `$D88A` | 3 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
+| ^^ | `$D88B` | ^^ | --- | > | > | > | A | X | L | R |
 ```
 
 NOTE: If you want to use NES/SNES controllers with the F256, you will need to add an adapter to convert the common port to NES and SNES connectors. The Foenix shop has the adapter, which comes in one of two flavors: one for the F256 (which has an IDC pin header on the board for the NES/SNES controllers), and one for the F256k (which has a 9 pin mini-DIN connector on the back).

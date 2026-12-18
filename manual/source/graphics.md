@@ -25,10 +25,10 @@ However, there is a key difference from text mode. In text mode, there are two c
 
 | Address | R/W | Purpose |
 | :---: | :---: | --- |
-| `0xD000` | R/W | Graphics CLUT 0 |
-| `0xD400` | R/W | Graphics CLUT 1 |
-| `0xD800` | R/W | Graphics CLUT 2 |
-| `0xDC00` | R/W | Graphics CLUT 3 |
+| `$D000` | R/W | Graphics CLUT 0 |
+| `$D400` | R/W | Graphics CLUT 1 |
+| `$D800` | R/W | Graphics CLUT 2 |
+| `$DC00` | R/W | Graphics CLUT 3 |
 ```
 
 (ex:gradient)=
@@ -113,8 +113,8 @@ Bitmaps and tile maps are assigned to their layers using the layer control regis
 
 | Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xD002` | R/W | --- | LAYER1 | > | > | --- | LAYER0 | > | > |
-| `0xD003` | R/W | --- | > | > | > | > | LAYER2 | > | > |
+| `$D002` | R/W | --- | LAYER1 | > | > | --- | LAYER0 | > | > |
+| `$D003` | R/W | --- | > | > | > | > | LAYER2 | > | > |
 ```
 
 ```{table} Bitmap and Tile Map Layer Codes
