@@ -283,7 +283,7 @@ TinyVicky has the ability to apply gamma correction to the video signal. This al
 
 The way that the gamma look up tables work is very straight forward. When drawing a pixel, the separate color components are used as indexes into their respective gamma LUTs, and the value in the LUT is used as the new component value. For instance, if a pixel's color is (*r*, *g*, *b*), then the new color is:
 
-```
+```text
     r_corrected = gamma_red[r]
     g_corrected = gamma_green[g]
     b_corrected = gamma_blue[b]
