@@ -12,6 +12,10 @@ style = "asterisk"
 [ol-prefix]
 style = "ordered"
 
+[table-format]
+enabled = true
+style = "aligned"
+
 [per-file-ignores]
 # similarly to MD058, rumdl errorneously treats directive fences (e.g. `::::{container}`) as prose
 "manual/source/memory-map.md" = ["blanks-around-fences"]

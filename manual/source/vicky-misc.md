@@ -8,9 +8,9 @@ F256 has eight DIP switches on the board, which can be used to configure various
 :name: tab:dip_reg
 :class: cell-spans
 
-| Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$D670` | R | GAMMA | USER2 | USER1 | USER0 | BOOT | > | > | > |
+| Address |  R/W  |   7   |   6   |   5   |   4   |   3   |   2   |   1   |   0   |
+| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `$D670` |   R   | GAMMA | USER2 | USER1 | USER0 | BOOT  |   >   |   >   |   >   |
 ```
 
 There are five fields of switches:
@@ -34,14 +34,14 @@ When using graphics modes, the border simply hides the graphics elements underne
 :name: tab:brdr_reg
 :class: cell-spans
 
-| Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$D004` | R/W | `BRDR_CTRL` | --- | SCROLL_X | > | > | --- | > | > | ENABLE |
-| `$D005` | R/W | `BRDR_BLUE` | Blue component of border color | > | > | > | > | > | > | > |
-| `$D006` | R/W | `BRDR_GREEN` | Green component of border color | > | > | > | > | > | > | > |
-| `$D007` | R/W | `BRDR_RED` | Red component of border color | > | > | > | > | > | > | > |
-| `$D008` | R/W | `BRDR_WIDTH` | --- | > | > | SIZE_X | > | > | > | > |
-| `$D009` | R/W | `BRDR_HEIGHT` | --- | > | > | SIZE_Y | > | > | > | > |
+| Address |  R/W  |     Name      |                7                |    6     |   5   |   4    |   3   |   2   |   1   |   0    |
+| :-----: | :---: | :-----------: | :-----------------------------: | :------: | :---: | :----: | :---: | :---: | :---: | :----: |
+| `$D004` |  R/W  |  `BRDR_CTRL`  |               ---               | SCROLL_X |   >   |   >    |  ---  |   >   |   >   | ENABLE |
+| `$D005` |  R/W  |  `BRDR_BLUE`  | Blue component of border color  |    >     |   >   |   >    |   >   |   >   |   >   |   >    |
+| `$D006` |  R/W  | `BRDR_GREEN`  | Green component of border color |    >     |   >   |   >    |   >   |   >   |   >   |   >    |
+| `$D007` |  R/W  |  `BRDR_RED`   |  Red component of border color  |    >     |   >   |   >    |   >   |   >   |   >   |   >    |
+| `$D008` |  R/W  | `BRDR_WIDTH`  |               ---               |    >     |   >   | SIZE_X |   >   |   >   |   >   |   >    |
+| `$D009` |  R/W  | `BRDR_HEIGHT` |               ---               |    >     |   >   | SIZE_Y |   >   |   >   |   >   |   >    |
 ```
 
 ENABLE
@@ -73,11 +73,11 @@ In text mode, the background color is determined by the color matrix and the tex
 :name: tab:back_reg
 :class: cell-spans
 
-| Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$D00D` | R/W | `BGND_BLUE` | Blue component of background color | > | > | > | > | > | > | > |
-| `$D00E` | R/W | `BGND_GREEN` | Green component of background color | > | > | > | > | > | > | > |
-| `$D00F` | R/W | `BGND_RED` | Red component of background color | > | > | > | > | > | > | > |
+| Address |  R/W  |     Name     |                  7                  |   6   |   5   |   4   |   3   |   2   |   1   |   0   |
+| :-----: | :---: | :----------: | :---------------------------------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `$D00D` |  R/W  | `BGND_BLUE`  | Blue component of background color  |   >   |   >   |   >   |   >   |   >   |   >   |   >   |
+| `$D00E` |  R/W  | `BGND_GREEN` | Green component of background color |   >   |   >   |   >   |   >   |   >   |   >   |   >   |
+| `$D00F` |  R/W  |  `BGND_RED`  |  Red component of background color  |   >   |   >   |   >   |   >   |   >   |   >   |   >   |
 ```
 
 ## Line interrupt and beam position
@@ -88,16 +88,16 @@ TinyVicky can trigger a SOL interrupt (see {tableref}`int_group_0`) when the dis
 :name: tab:lint_reg
 :class: cell-spans
 
-| Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$D018` | W | `LINT_CTRL` | --- | > | > | > | > | > | > | ENABLE |
-| `$D019` | W | `LINT_L` | L7 | L6 | L5 | L4 | L3 | L2 | L1 | L0 |
-| `$D01A` | W | ^^ | --- | > | > | > | L11 | L10 | L9 | L8 |
-| `$D01B` | W | --- | Reserved | > | > | > | > | > | > | > |
-| `$D018` | R | `RAST_COL` | X7 | X6 | X5 | X4 | X3 | X2 | X1 | X0 |
-| `$D019` | R | ^^ | --- | > | > | > | X11 | X10 | X9 | X8 |
-| `$D01A` | R | `RAST_ROW` | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
-| `$D01B` | R | ^^ | --- | > | > | > | Y11 | Y10 | Y9 | Y8 |
+| Address |  R/W  |    Name     |    7     |   6   |   5   |   4   |   3   |   2   |   1   |   0    |
+| :-----: | :---: | :---------: | :------: | :---: | :---: | :---: | :---: | :---: | :---: | :----: |
+| `$D018` |   W   | `LINT_CTRL` |   ---    |   >   |   >   |   >   |   >   |   >   |   >   | ENABLE |
+| `$D019` |   W   |  `LINT_L`   |    L7    |  L6   |  L5   |  L4   |  L3   |  L2   |  L1   |   L0   |
+| `$D01A` |   W   |     ^^      |   ---    |   >   |   >   |   >   |  L11  |  L10  |  L9   |   L8   |
+| `$D01B` |   W   |     ---     | Reserved |   >   |   >   |   >   |   >   |   >   |   >   |   >    |
+| `$D018` |   R   | `RAST_COL`  |    X7    |  X6   |  X5   |  X4   |  X3   |  X2   |  X1   |   X0   |
+| `$D019` |   R   |     ^^      |   ---    |   >   |   >   |   >   |  X11  |  X10  |  X9   |   X8   |
+| `$D01A` |   R   | `RAST_ROW`  |    Y7    |  Y6   |  Y5   |  Y4   |  Y3   |  Y2   |  Y1   |   Y0   |
+| `$D01B` |   R   |     ^^      |   ---    |   >   |   >   |   >   |  Y11  |  Y10  |  Y9   |   Y8   |
 ```
 
 ENABLE

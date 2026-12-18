@@ -3,7 +3,7 @@
     "Markdown": {
       "language_servers": ["rumdl"],
       "format_on_save": "on",
-      "soft_wrap": "bounded",
+      "soft_wrap": "editor_width",
       "formatter": "language_server",
     },
   },

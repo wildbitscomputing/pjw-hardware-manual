@@ -20,9 +20,9 @@ As a reminder: be aware that the WDC65C22 on the F256 is being used with a 3.3 v
 ```{table} Joystick flags
 :name: tab:via_joystick
 
-| 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| --- | BUTTON2 | BUTTON1 | BUTTON0 | RIGHT | LEFT | DOWN | UP |
+|   7   |    6    |    5    |    4    |   3   |   2   |   1   |   0   |
+| :---: | :-----: | :-----: | :-----: | :---: | :---: | :---: | :---: |
+|  ---  | BUTTON2 | BUTTON1 | BUTTON0 | RIGHT | LEFT  | DOWN  |  UP   |
 ```
 
 (ex:read-joystick)=
@@ -111,10 +111,10 @@ The process the program follows to read the state of the gamepad is:
 :name: tab:nes_registers
 :class: cell-spans
 
-| Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$D880` | W | `NES_CTRL` | NES_TRIG | --- | > | > | > | MODE | --- | NES_EN |
-| `$D880` | R | `NES_STAT` | NES_TRIG | DONE | --- | > | > | MODE | --- | NES_EN |
+| Address |  R/W  |    Name    |    7     |   6   |   5   |   4   |   3   |   2   |   1   |   0    |
+| :-----: | :---: | :--------: | :------: | :---: | :---: | :---: | :---: | :---: | :---: | :----: |
+| `$D880` |   W   | `NES_CTRL` | NES_TRIG |  ---  |   >   |   >   |   >   | MODE  |  ---  | NES_EN |
+| `$D880` |   R   | `NES_STAT` | NES_TRIG | DONE  |  ---  |   >   |   >   | MODE  |  ---  | NES_EN |
 ```
 
 `NES_CTRL`
@@ -133,20 +133,20 @@ NES_EN
 :name: tab:nes_data_reg
 :class: cell-spans
 
-| MODE | Address | Pad | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0` | `$D884` | 0 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | `$D886` | 1 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | `$D888` | 2 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | `$D88A` | 3 | A | B | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| `1` | `$D884` | 0 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | `$D885` | ^^ | --- | > | > | > | A | X | L | R |
-| ^^ | `$D886` | 1 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | `$D887` | ^^ | --- | > | > | > | A | X | L | R |
-| ^^ | `$D888` | 2 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | `$D889` | ^^ | --- | > | > | > | A | X | L | R |
-| ^^ | `$D88A` | 3 | B | Y | SELECT | START | UP | DOWN | LEFT | RIGHT |
-| ^^ | `$D88B` | ^^ | --- | > | > | > | A | X | L | R |
+| MODE  | Address |  Pad  |   7   |   6   |   5    |   4   |   3   |   2   |   1   |   0   |
+| :---: | :-----: | :---: | :---: | :---: | :----: | :---: | :---: | :---: | :---: | :---: |
+|  `0`  | `$D884` |   0   |   A   |   B   | SELECT | START |  UP   | DOWN  | LEFT  | RIGHT |
+|  ^^   | `$D886` |   1   |   A   |   B   | SELECT | START |  UP   | DOWN  | LEFT  | RIGHT |
+|  ^^   | `$D888` |   2   |   A   |   B   | SELECT | START |  UP   | DOWN  | LEFT  | RIGHT |
+|  ^^   | `$D88A` |   3   |   A   |   B   | SELECT | START |  UP   | DOWN  | LEFT  | RIGHT |
+|  `1`  | `$D884` |   0   |   B   |   Y   | SELECT | START |  UP   | DOWN  | LEFT  | RIGHT |
+|  ^^   | `$D885` |  ^^   |  ---  |   >   |   >    |   >   |   A   |   X   |   L   |   R   |
+|  ^^   | `$D886` |   1   |   B   |   Y   | SELECT | START |  UP   | DOWN  | LEFT  | RIGHT |
+|  ^^   | `$D887` |  ^^   |  ---  |   >   |   >    |   >   |   A   |   X   |   L   |   R   |
+|  ^^   | `$D888` |   2   |   B   |   Y   | SELECT | START |  UP   | DOWN  | LEFT  | RIGHT |
+|  ^^   | `$D889` |  ^^   |  ---  |   >   |   >    |   >   |   A   |   X   |   L   |   R   |
+|  ^^   | `$D88A` |   3   |   B   |   Y   | SELECT | START |  UP   | DOWN  | LEFT  | RIGHT |
+|  ^^   | `$D88B` |  ^^   |  ---  |   >   |   >    |   >   |   A   |   X   |   L   |   R   |
 ```
 
 NOTE: If you want to use NES/SNES controllers with the F256, you will need to add an adapter to convert the common port to NES and SNES connectors. The Foenix shop has the adapter, which comes in one of two flavors: one for the F256 (which has an IDC pin header on the board for the NES/SNES controllers), and one for the F256k (which has a 9 pin mini-DIN connector on the back).

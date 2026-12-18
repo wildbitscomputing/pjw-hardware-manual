@@ -14,36 +14,36 @@ Rectangular data (or "2D") is a bit more complicated and is meant to be working 
 :name: tab:dma_reg
 :class: cell-spans
 
-| Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$DF00` | R/W | START | --- | > | > | INT_EN | FILL | 2D | ENABLE |
-| `$DF01` | W | FD7 | FD6 | FD5 | FD4 | FD3 | FD2 | FD1 | FD0 |
-| `$DF01` | R | BUSY | --- | > | > | > | > | > | > |
-| `$DF04` | R/W | SA7 | SA6 | SA5 | SA4 | SA3 | SA2 | SA1 | SA0 |
-| `$DF05` | R/W | SA15 | SA14 | SA13 | SA12 | SA11 | SA10 | SA9 | SA8 |
-| `$DF06` | R/W | --- | > | > | > | > | SA18 | SA17 | SA16 |
-| `$DF08` | R/W | DA7 | DA6 | DA5 | DA4 | DA3 | DA2 | DA1 | DA0 |
-| `$DF09` | R/W | DA15 | DA14 | DA13 | DA12 | DA11 | DA10 | DA9 | DA8 |
-| `$DF0A` | R/W | --- | > | > | > | > | DA18 | DA17 | DA16 |
+| Address |  R/W  |   7   |   6   |   5   |   4   |   3    |   2   |   1   |   0    |
+| :-----: | :---: | :---: | :---: | :---: | :---: | :----: | :---: | :---: | :----: |
+| `$DF00` |  R/W  | START |  ---  |   >   |   >   | INT_EN | FILL  |  2D   | ENABLE |
+| `$DF01` |   W   |  FD7  |  FD6  |  FD5  |  FD4  |  FD3   |  FD2  |  FD1  |  FD0   |
+| `$DF01` |   R   | BUSY  |  ---  |   >   |   >   |   >    |   >   |   >   |   >    |
+| `$DF04` |  R/W  |  SA7  |  SA6  |  SA5  |  SA4  |  SA3   |  SA2  |  SA1  |  SA0   |
+| `$DF05` |  R/W  | SA15  | SA14  | SA13  | SA12  |  SA11  | SA10  |  SA9  |  SA8   |
+| `$DF06` |  R/W  |  ---  |   >   |   >   |   >   |   >    | SA18  | SA17  |  SA16  |
+| `$DF08` |  R/W  |  DA7  |  DA6  |  DA5  |  DA4  |  DA3   |  DA2  |  DA1  |  DA0   |
+| `$DF09` |  R/W  | DA15  | DA14  | DA13  | DA12  |  DA11  | DA10  |  DA9  |  DA8   |
+| `$DF0A` |  R/W  |  ---  |   >   |   >   |   >   |   >    | DA18  | DA17  |  DA16  |
 ```
 
 ```{table} DMA registers (part 2)
 :name: tab:dma_reg_2
 :class: cell-spans
 
-| Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$DF0C` | R/W | CNT7 | CNT6 | CNT5 | CNT4 | CNT3 | CNT2 | CNT1 | CNT0 |
-| `$DF0D` | R/W | CNT15 | CNT14 | CNT13 | CNT12 | CNT11 | CNT10 | CNT9 | CNT8 |
-| `$DF0E` | R/W | --- | > | > | > | > | CNT18 | CNT17 | CNT16 |
-| `$DF0C` | R/W | W7 | W6 | W5 | W4 | W3 | W2 | W1 | W0 |
-| `$DF0D` | R/W | W15 | W14 | W13 | W12 | W11 | W10 | W9 | W8 |
-| `$DF0E` | R/W | H7 | H6 | H5 | H4 | H3 | H2 | H1 | H0 |
-| `$DF0F` | R/W | H15 | H14 | H13 | H12 | H11 | H10 | H9 | H8 |
-| `$DF10` | R/W | SS7 | SS6 | SS5 | SS4 | SS3 | SS2 | SS1 | SS0 |
-| `$DF11` | R/W | SS15 | SS14 | SS13 | SS12 | SS11 | SS10 | SS9 | SS8 |
-| `$DF12` | R/W | SD7 | SD6 | SD5 | SD4 | SD3 | SD2 | SD1 | SD0 |
-| `$DF13` | R/W | SD15 | SD14 | SD13 | SD12 | SD11 | SD10 | SD9 | SD8 |
+| Address |  R/W  |   7   |   6   |   5   |   4   |   3   |   2   |   1   |   0   |
+| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `$DF0C` |  R/W  | CNT7  | CNT6  | CNT5  | CNT4  | CNT3  | CNT2  | CNT1  | CNT0  |
+| `$DF0D` |  R/W  | CNT15 | CNT14 | CNT13 | CNT12 | CNT11 | CNT10 | CNT9  | CNT8  |
+| `$DF0E` |  R/W  |  ---  |   >   |   >   |   >   |   >   | CNT18 | CNT17 | CNT16 |
+| `$DF0C` |  R/W  |  W7   |  W6   |  W5   |  W4   |  W3   |  W2   |  W1   |  W0   |
+| `$DF0D` |  R/W  |  W15  |  W14  |  W13  |  W12  |  W11  |  W10  |  W9   |  W8   |
+| `$DF0E` |  R/W  |  H7   |  H6   |  H5   |  H4   |  H3   |  H2   |  H1   |  H0   |
+| `$DF0F` |  R/W  |  H15  |  H14  |  H13  |  H12  |  H11  |  H10  |  H9   |  H8   |
+| `$DF10` |  R/W  |  SS7  |  SS6  |  SS5  |  SS4  |  SS3  |  SS2  |  SS1  |  SS0  |
+| `$DF11` |  R/W  | SS15  | SS14  | SS13  | SS12  | SS11  | SS10  |  SS9  |  SS8  |
+| `$DF12` |  R/W  |  SD7  |  SD6  |  SD5  |  SD4  |  SD3  |  SD2  |  SD1  |  SD0  |
+| `$DF13` |  R/W  | SD15  | SD14  | SD13  | SD12  | SD11  | SD10  |  SD9  |  SD8  |
 ```
 
 START

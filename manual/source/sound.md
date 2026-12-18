@@ -18,12 +18,12 @@ The registers for the CODEC on the F256 are shown in {tableref}`codec_registers`
 :name: tab:codec_registers
 :class: cell-spans
 
-| Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Purpose |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
-| `$D620` | W | D7 | D6 | D5 | D4 | D3 | D2 | D1 | D0 | Command Low |
-| `$D621` | W | R6 | R5 | R4 | R3 | R2 | R1 | R0 | D8 | Command High |
-| `$D622` | R | X | > | > | > | > | > | > | BUSY | Status |
-| `$D622` | W | X | > | > | > | > | > | > | START | Control |
+| Address |  R/W  |   7   |   6   |   5   |   4   |   3   |   2   |   1   |   0   | Purpose      |
+| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ------------ |
+| `$D620` |   W   |  D7   |  D6   |  D5   |  D4   |  D3   |  D2   |  D1   |  D0   | Command Low  |
+| `$D621` |   W   |  R6   |  R5   |  R4   |  R3   |  R2   |  R1   |  R0   |  D8   | Command High |
+| `$D622` |   R   |   X   |   >   |   >   |   >   |   >   |   >   |   >   | BUSY  | Status       |
+| `$D622` |   W   |   X   |   >   |   >   |   >   |   >   |   >   |   >   | START | Control      |
 ```
 
 Bit 0 of the status/control register both triggers sending the command (on a write) and indicates if the CODEC is busy receiving a command (writing a `1` triggers the sending of the command, reading a `1` indicates that the CODEC is busy).
@@ -54,16 +54,16 @@ Access to each PSG is through a single memory address, but that single address a
 ```{table} SN76489 channel registers
 :name: tab:psg_registers
 
-| R2 | R1 | R0 | Channel | Purpose |
-| :---: | :---: | :---: | :---: | --- |
-| `0` | `0` | `0` | Tone 1 | Frequency |
-| `0` | `0` | `1` | Tone 1 | Attenuation |
-| `0` | `1` | `0` | Tone 2 | Frequency |
-| `0` | `1` | `1` | Tone 2 | Attenuation |
-| `1` | `0` | `0` | Tone 3 | Frequency |
-| `1` | `0` | `1` | Tone 3 | Attenuation |
-| `1` | `1` | `0` | Noise | Control |
-| `1` | `1` | `1` | Noise | Attenuation |
+|  R2   |  R1   |  R0   | Channel | Purpose     |
+| :---: | :---: | :---: | :-----: | ----------- |
+|  `0`  |  `0`  |  `0`  | Tone 1  | Frequency   |
+|  `0`  |  `0`  |  `1`  | Tone 1  | Attenuation |
+|  `0`  |  `1`  |  `0`  | Tone 2  | Frequency   |
+|  `0`  |  `1`  |  `1`  | Tone 2  | Attenuation |
+|  `1`  |  `0`  |  `0`  | Tone 3  | Frequency   |
+|  `1`  |  `0`  |  `1`  | Tone 3  | Attenuation |
+|  `1`  |  `1`  |  `0`  |  Noise  | Control     |
+|  `1`  |  `1`  |  `1`  |  Noise  | Attenuation |
 ```
 
 There are four basic formats of bytes that can be written to the port, as shown in {tableref}`psg_commands`.
@@ -71,12 +71,12 @@ There are four basic formats of bytes that can be written to the port, as shown 
 ```{table} SN76489 command formats
 :name: tab:psg_commands
 
-| D7 | D6 | D5 | D4 | D3 | D2 | D1 | D0 | Purpose |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
-| `1` | R2 | R1 | R0 | F3 | F2 | F1 | F0 | Set the low four bits of the frequency |
-| `0` | X | F9 | F8 | F7 | F6 | F5 | F4 | Set the high six bits of the frequency |
-| `1` | `1` | `1` | `0` | X | FB | F1 | F0 | Set the type and frequency of the noise generator |
-| `1` | R2 | R1 | R0 | A3 | A2 | A1 | A0 | Set the attenuation (four bits) |
+|  D7   |  D6   |  D5   |  D4   |  D3   |  D2   |  D1   |  D0   | Purpose                                           |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ------------------------------------------------- |
+|  `1`  |  R2   |  R1   |  R0   |  F3   |  F2   |  F1   |  F0   | Set the low four bits of the frequency            |
+|  `0`  |   X   |  F9   |  F8   |  F7   |  F6   |  F5   |  F4   | Set the high six bits of the frequency            |
+|  `1`  |  `1`  |  `1`  |  `0`  |   X   |  FB   |  F1   |  F0   | Set the type and frequency of the noise generator |
+|  `1`  |  R2   |  R1   |  R0   |  A3   |  A2   |  A1   |  A0   | Set the attenuation (four bits)                   |
 ```
 
 Note: there is a PSG sound device for the left stereo channel and one for the right. The left channel PSG can be accessed at `$D600`, and the right channel at `$D610`. Both are in I/O page 0. There is also a sound "device" for managing the left and right PSGs together, which starts at `$D608`. The combined registers work in the same way as the left and right PSGs. Writing to the combined registers is equivalent to writing to the left and right channel registers simultaneously.
@@ -138,12 +138,12 @@ Noise works differently from tones, since it is random. The noise generator on t
 ```{table} SN76489 noise frequencies
 :name: tab:psg_noise_freq
 
-| F1 | F0 | Frequency |
-| :---: | :---: | :---: |
-| `0` | `0` | *C* / 512 |
-| `0` | `1` | *C* / 1024 |
-| `1` | `0` | *C* / 2048 |
-| `1` | `1` | Tone 3 output |
+|  F1   |  F0   |   Frequency   |
+| :---: | :---: | :-----------: |
+|  `0`  |  `0`  |   *C* / 512   |
+|  `0`  |  `1`  |  *C* / 1024   |
+|  `1`  |  `0`  |  *C* / 2048   |
+|  `1`  |  `1`  | Tone 3 output |
 ```
 
 As an example, to set white noise of the highest frequency (*C* / 512 or around 6 kHz), we could use the code:
@@ -179,41 +179,41 @@ PW / 40.95 (expressed as a percent).
 :name: tab:sid_registers
 :class: cell-spans
 
-| Voice | Offset | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| V1 | 0 | W | F7 | F6 | F5 | F4 | F3 | F2 | F1 | F0 |
-| ^^ | 1 | W | F15 | F14 | F13 | F12 | F11 | F10 | F9 | F8 |
-| ^^ | 2 | W | PW7 | PW6 | PW5 | PW4 | PW3 | PW2 | PW1 | PW0 |
-| ^^ | 3 | W | X | > | > | > | PW11 | PW10 | PW9 | PW8 |
-| ^^ | 4 | W | NOISE | PULSE | SAW | TRI | TEST | RING | SYNC | GATE |
-| ^^ | 5 | W | ATK3 | ATK2 | ATK1 | ATK0 | DLY3 | DLY2 | DLY1 | DLY0 |
-| ^^ | 6 | W | STN3 | STN2 | STN1 | STN0 | RLS3 | RLS2 | RLS1 | RLS0 |
-| V2 | 7 | W | F7 | F6 | F5 | F4 | F3 | F2 | F1 | F0 |
-| ^^ | 8 | W | F15 | F14 | F13 | F12 | F11 | F10 | F9 | F8 |
-| ^^ | 9 | W | PW7 | PW6 | PW5 | PW4 | PW3 | PW2 | PW1 | PW0 |
-| ^^ | 10 | W | X | > | > | > | PW11 | PW10 | PW9 | PW8 |
-| ^^ | 11 | W | NOISE | PULSE | SAW | TRI | TEST | RING | SYNC | GATE |
-| ^^ | 12 | W | ATK3 | ATK2 | ATK1 | ATK0 | DLY3 | DLY2 | DLY1 | DLY0 |
-| ^^ | 13 | W | STN3 | STN2 | STN1 | STN0 | RLS3 | RLS2 | RLS1 | RLS0 |
+| Voice | Offset |  R/W  |   7   |   6   |   5   |   4   |   3   |   2   |   1   |   0   |
+| :---: | :----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+|  V1   |   0    |   W   |  F7   |  F6   |  F5   |  F4   |  F3   |  F2   |  F1   |  F0   |
+|  ^^   |   1    |   W   |  F15  |  F14  |  F13  |  F12  |  F11  |  F10  |  F9   |  F8   |
+|  ^^   |   2    |   W   |  PW7  |  PW6  |  PW5  |  PW4  |  PW3  |  PW2  |  PW1  |  PW0  |
+|  ^^   |   3    |   W   |   X   |   >   |   >   |   >   | PW11  | PW10  |  PW9  |  PW8  |
+|  ^^   |   4    |   W   | NOISE | PULSE |  SAW  |  TRI  | TEST  | RING  | SYNC  | GATE  |
+|  ^^   |   5    |   W   | ATK3  | ATK2  | ATK1  | ATK0  | DLY3  | DLY2  | DLY1  | DLY0  |
+|  ^^   |   6    |   W   | STN3  | STN2  | STN1  | STN0  | RLS3  | RLS2  | RLS1  | RLS0  |
+|  V2   |   7    |   W   |  F7   |  F6   |  F5   |  F4   |  F3   |  F2   |  F1   |  F0   |
+|  ^^   |   8    |   W   |  F15  |  F14  |  F13  |  F12  |  F11  |  F10  |  F9   |  F8   |
+|  ^^   |   9    |   W   |  PW7  |  PW6  |  PW5  |  PW4  |  PW3  |  PW2  |  PW1  |  PW0  |
+|  ^^   |   10   |   W   |   X   |   >   |   >   |   >   | PW11  | PW10  |  PW9  |  PW8  |
+|  ^^   |   11   |   W   | NOISE | PULSE |  SAW  |  TRI  | TEST  | RING  | SYNC  | GATE  |
+|  ^^   |   12   |   W   | ATK3  | ATK2  | ATK1  | ATK0  | DLY3  | DLY2  | DLY1  | DLY0  |
+|  ^^   |   13   |   W   | STN3  | STN2  | STN1  | STN0  | RLS3  | RLS2  | RLS1  | RLS0  |
 ```
 
 ```{table} SID V3 and miscellaneous registers
 :name: tab:sid_registers_v3_global
 :class: cell-spans
 
-| Voice | Offset | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| V3 | 14 | W | F7 | F6 | F5 | F4 | F3 | F2 | F1 | F0 |
-| ^^ | 15 | W | F15 | F14 | F13 | F12 | F11 | F10 | F9 | F8 |
-| ^^ | 16 | W | PW7 | PW6 | PW5 | PW4 | PW3 | PW2 | PW1 | PW0 |
-| ^^ | 17 | W | X | > | > | > | PW11 | PW10 | PW9 | PW8 |
-| ^^ | 18 | W | NOISE | PULSE | SAW | TRI | TEST | RING | SYNC | GATE |
-| ^^ | 19 | W | ATK3 | ATK2 | ATK1 | ATK0 | DLY3 | DLY2 | DLY1 | DLY0 |
-| ^^ | 20 | W | STN3 | STN2 | STN1 | STN0 | RLS3 | RLS2 | RLS1 | RLS0 |
-|  | 21 | W | X | > | > | > | > | FC2 | FC1 | FC0 |
-| ^^ | 22 | W | FC10 | FC9 | FC8 | FC7 | FC6 | FC5 | FC4 | FC3 |
-| ^^ | 23 | W | RES3 | RES2 | RES1 | RES0 | EXT | FILTV3 | FILTV2 | FILTV1 |
-| ^^ | 24 | W | MUTEV3 | HIGH | BAND | LOW | VOL3 | VOL2 | VOL1 | VOL0 |
+| Voice | Offset |  R/W  |   7    |   6   |   5   |   4   |   3   |   2    |   1    |   0    |
+| :---: | :----: | :---: | :----: | :---: | :---: | :---: | :---: | :----: | :----: | :----: |
+|  V3   |   14   |   W   |   F7   |  F6   |  F5   |  F4   |  F3   |   F2   |   F1   |   F0   |
+|  ^^   |   15   |   W   |  F15   |  F14  |  F13  |  F12  |  F11  |  F10   |   F9   |   F8   |
+|  ^^   |   16   |   W   |  PW7   |  PW6  |  PW5  |  PW4  |  PW3  |  PW2   |  PW1   |  PW0   |
+|  ^^   |   17   |   W   |   X    |   >   |   >   |   >   | PW11  |  PW10  |  PW9   |  PW8   |
+|  ^^   |   18   |   W   | NOISE  | PULSE |  SAW  |  TRI  | TEST  |  RING  |  SYNC  |  GATE  |
+|  ^^   |   19   |   W   |  ATK3  | ATK2  | ATK1  | ATK0  | DLY3  |  DLY2  |  DLY1  |  DLY0  |
+|  ^^   |   20   |   W   |  STN3  | STN2  | STN1  | STN0  | RLS3  |  RLS2  |  RLS1  |  RLS0  |
+|       |   21   |   W   |   X    |   >   |   >   |   >   |   >   |  FC2   |  FC1   |  FC0   |
+|  ^^   |   22   |   W   |  FC10  |  FC9  |  FC8  |  FC7  |  FC6  |  FC5   |  FC4   |  FC3   |
+|  ^^   |   23   |   W   |  RES3  | RES2  | RES1  | RES0  |  EXT  | FILTV3 | FILTV2 | FILTV1 |
+|  ^^   |   24   |   W   | MUTEV3 | HIGH  | BAND  |  LOW  | VOL3  |  VOL2  |  VOL1  |  VOL0  |
 ```
 
 The frequency of the waveform is set by the bits {bits}`F[15:0]`. This number sets the actual frequency according the the formula:
@@ -273,9 +273,9 @@ The OPL3 provides many registers or ports for setting the various parameters. Th
 ```{table} OPL3 registers
 :name: tab:opl3_registers
 
-| Address | R/W | Purpose |
-| :---: | :---: | --- |
-| `$D580` | W | Address pointer register for ports `$000`--`$0FF` |
-| `$D581` | W | Data register for all ports |
-| `$D582` | W | Address pointer register for ports `$100`--`$1FF` |
+| Address |  R/W  | Purpose                                           |
+| :-----: | :---: | ------------------------------------------------- |
+| `$D580` |   W   | Address pointer register for ports `$000`--`$0FF` |
+| `$D581` |   W   | Data register for all ports                       |
+| `$D582` |   W   | Address pointer register for ports `$100`--`$1FF` |
 ```

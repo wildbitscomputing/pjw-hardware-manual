@@ -45,24 +45,24 @@ Each LUT is a list of 16 entries. Each entry is a set of four bytes: blue, green
 ```{table} Text color lookup tables
 :name: tab:text_luts
 
-| Index | R/W | Foreground | Background | 0 | 1 | 2 | 3 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 0 | W | `$D800` | `$D840` | BLUE_0 | GREEN_0 | RED_0 | X |
-| 1 | W | `$D804` | `$D844` | BLUE_1 | GREEN_1 | RED_1 | X |
-| 2 | W | `$D808` | `$D848` | BLUE_2 | GREEN_2 | RED_2 | X |
-| 3 | W | `$D80C` | `$D84C` | BLUE_3 | GREEN_3 | RED_3 | X |
-| 4 | W | `$D810` | `$D850` | BLUE_4 | GREEN_4 | RED_4 | X |
-| 5 | W | `$D814` | `$D854` | BLUE_5 | GREEN_5 | RED_5 | X |
-| 6 | W | `$D818` | `$D858` | BLUE_6 | GREEN_6 | RED_6 | X |
-| 7 | W | `$D81C` | `$D85C` | BLUE_7 | GREEN_7 | RED_7 | X |
-| 8 | W | `$D820` | `$D860` | BLUE_8 | GREEN_8 | RED_8 | X |
-| 9 | W | `$D824` | `$D864` | BLUE_9 | GREEN_9 | RED_9 | X |
-| 10 | W | `$D828` | `$D868` | BLUE_10 | GREEN_10 | RED_10 | X |
-| 11 | W | `$D82C` | `$D86C` | BLUE_11 | GREEN_11 | RED_11 | X |
-| 12 | W | `$D830` | `$D870` | BLUE_12 | GREEN_12 | RED_12 | X |
-| 13 | W | `$D834` | `$D874` | BLUE_13 | GREEN_13 | RED_13 | X |
-| 14 | W | `$D838` | `$D878` | BLUE_14 | GREEN_14 | RED_14 | X |
-| 15 | W | `$D83C` | `$D87C` | BLUE_15 | GREEN_15 | RED_15 | X |
+| Index |  R/W  | Foreground | Background |    0    |    1     |   2    |   3   |
+| :---: | :---: | :--------: | :--------: | :-----: | :------: | :----: | :---: |
+|   0   |   W   |  `$D800`   |  `$D840`   | BLUE_0  | GREEN_0  | RED_0  |   X   |
+|   1   |   W   |  `$D804`   |  `$D844`   | BLUE_1  | GREEN_1  | RED_1  |   X   |
+|   2   |   W   |  `$D808`   |  `$D848`   | BLUE_2  | GREEN_2  | RED_2  |   X   |
+|   3   |   W   |  `$D80C`   |  `$D84C`   | BLUE_3  | GREEN_3  | RED_3  |   X   |
+|   4   |   W   |  `$D810`   |  `$D850`   | BLUE_4  | GREEN_4  | RED_4  |   X   |
+|   5   |   W   |  `$D814`   |  `$D854`   | BLUE_5  | GREEN_5  | RED_5  |   X   |
+|   6   |   W   |  `$D818`   |  `$D858`   | BLUE_6  | GREEN_6  | RED_6  |   X   |
+|   7   |   W   |  `$D81C`   |  `$D85C`   | BLUE_7  | GREEN_7  | RED_7  |   X   |
+|   8   |   W   |  `$D820`   |  `$D860`   | BLUE_8  | GREEN_8  | RED_8  |   X   |
+|   9   |   W   |  `$D824`   |  `$D864`   | BLUE_9  | GREEN_9  | RED_9  |   X   |
+|  10   |   W   |  `$D828`   |  `$D868`   | BLUE_10 | GREEN_10 | RED_10 |   X   |
+|  11   |   W   |  `$D82C`   |  `$D86C`   | BLUE_11 | GREEN_11 | RED_11 |   X   |
+|  12   |   W   |  `$D830`   |  `$D870`   | BLUE_12 | GREEN_12 | RED_12 |   X   |
+|  13   |   W   |  `$D834`   |  `$D874`   | BLUE_13 | GREEN_13 | RED_13 |   X   |
+|  14   |   W   |  `$D838`   |  `$D878`   | BLUE_14 | GREEN_14 | RED_14 |   X   |
+|  15   |   W   |  `$D83C`   |  `$D87C`   | BLUE_15 | GREEN_15 | RED_15 |   X   |
 ```
 
 ## Color matrix
@@ -110,10 +110,10 @@ Whether text mode is being displayed (and in what resolution) is controlled by t
 :name: tab:vky_master_ctrl_reg
 :class: cell-spans
 
-| Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$D000` | R/W | X | GAMMA | SPRITE | TILE | BITMAP | GRAPH | OVRLY | TEXT |
-| `$D001` | R/W | --- | > | FON_SET | FON_OVLY | MON_SLP | DBL_Y | DBL_X | CLK_70 |
+| Address |  R/W  |   7   |   6   |    5    |    4     |    3    |   2   |   1   |   0    |
+| :-----: | :---: | :---: | :---: | :-----: | :------: | :-----: | :---: | :---: | :----: |
+| `$D000` |  R/W  |   X   | GAMMA | SPRITE  |   TILE   | BITMAP  | GRAPH | OVRLY |  TEXT  |
+| `$D001` |  R/W  |  ---  |   >   | FON_SET | FON_OVLY | MON_SLP | DBL_Y | DBL_X | CLK_70 |
 ```
 
 TEXT
@@ -244,14 +244,14 @@ F256 has a text mode cursor. The text mode cursor is implemented as a character 
 :name: tab:txt_crsr_reg
 :class: cell-spans
 
-| Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$D010` | R/W | `CCR` | --- | > | > | > | FLASH_DIS | RATE | > | ENABLE |
-| `$D012` | R/W | `CCH` | Cursor character | > | > | > | > | > | > | > |
-| `$D014` | R/W | `CURX` | X7 | X6 | X5 | X4 | X3 | X2 | X1 | X0 |
-| `$D015` | R/W | ^^ | X15 | X14 | X13 | X12 | X11 | X10 | X9 | X8 |
-| `$D016` | R/W | `CURY` | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
-| `$D017` | R/W | ^^ | Y15 | Y14 | Y13 | Y12 | Y11 | Y10 | Y9 | Y8 |
+| Address |  R/W  |  Name  |        7         |   6   |   5   |   4   |     3     |   2   |   1   |   0    |
+| :-----: | :---: | :----: | :--------------: | :---: | :---: | :---: | :-------: | :---: | :---: | :----: |
+| `$D010` |  R/W  | `CCR`  |       ---        |   >   |   >   |   >   | FLASH_DIS | RATE  |   >   | ENABLE |
+| `$D012` |  R/W  | `CCH`  | Cursor character |   >   |   >   |   >   |     >     |   >   |   >   |   >    |
+| `$D014` |  R/W  | `CURX` |        X7        |  X6   |  X5   |  X4   |    X3     |  X2   |  X1   |   X0   |
+| `$D015` |  R/W  |   ^^   |       X15        |  X14  |  X13  |  X12  |    X11    |  X10  |  X9   |   X8   |
+| `$D016` |  R/W  | `CURY` |        Y7        |  Y6   |  Y5   |  Y4   |    Y3     |  Y2   |  Y1   |   Y0   |
+| `$D017` |  R/W  |   ^^   |       Y15        |  Y14  |  Y13  |  Y12  |    Y11    |  Y10  |  Y9   |   Y8   |
 ```
 
 ENABLE
@@ -275,10 +275,10 @@ RATE
 ```{table} Text cursor flash rates
 :name: tab:txt_crsr_rates
 
-| RATE1 | RATE0 | Rate |
+| RATE1 | RATE0 | Rate  |
 | :---: | :---: | :---: |
-| `0` | `0` | 1s |
-| `0` | `1` | 1/2s |
-| `1` | `0` | 1/4s |
-| `1` | `1` | 1/5s |
+|  `0`  |  `0`  |  1s   |
+|  `0`  |  `1`  | 1/2s  |
+|  `1`  |  `0`  | 1/4s  |
+|  `1`  |  `1`  | 1/5s  |
 ```
