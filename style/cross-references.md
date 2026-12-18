@@ -8,6 +8,7 @@ Name the elements you want to refer to using the following prefixes:
 | ------- | ----------- | ---------------------------------------- |
 | Table   | `tab:`      | `:name: tab:mmu_registers`               |
 | Figure  | `fig:`      | `:name: fig:mmu_address_xlate`           |
+| Example | `ex:`       | `(ex:bitmap)=` above the example heading |
 | Section | `sec:`      | `(sec:gamma)=` above the section heading |
 
 Chapters don't need to be explicitly named. Refer to a chapter by its document
@@ -23,6 +24,7 @@ renders the canonical reference form as one link:
 | Chapter | `{chapref}`  | `` {chapref}`via` ``              | Chapter 11, *Versatile Interface Adapter* |
 | Table   | `{tableref}` | `` {tableref}`mmu_registers` ``   | Table 2.4                                 |
 | Figure  | `{figref}`   | `` {figref}`mmu_address_xlate` `` | Figure 2.1                                |
+| Example | `{exref}`    | `` {exref}`bitmap` ``             | Example 4.3                               |
 | Section | `{secref}`   | `` {secref}`gamma` ``             | *Gamma Correction*                        |
 
 - Use the same syntax when listing several elements of the same kind:

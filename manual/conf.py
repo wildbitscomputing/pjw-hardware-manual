@@ -45,6 +45,7 @@ numfig = True
 numfig_format = {
     "table": "Table\u00a0%s",
     "figure": "Figure\u00a0%s",
+    "example": "Example\u00a0%s",
     "section": "Chapter\u00a0{number}, {name}",
 }
 

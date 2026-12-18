@@ -1,9 +1,10 @@
-"""Dedicated reference roles for chapter, tables, figures and sections"""
+"""Dedicated reference roles for chapters, tables, figures, sections and examples"""
 
 from dataclasses import dataclass
 from typing import Any
 
 from docutils import nodes
+from example_numbering import get_example_num
 from sphinx.application import Sphinx
 from sphinx.environment import BuildEnvironment
 from sphinx.roles import XRefRole
@@ -31,7 +32,16 @@ TABLE_REF = RoleDef(role="tableref", name_prefix="tab")
 FIGURE_REF = RoleDef(role="figref", name_prefix="fig")
 SECTION_REF = RoleDef(role="secref", name_prefix="sec", ref_type="ref")
 
-OBJECT_REFS = [CHAPTER_REF, TABLE_REF, FIGURE_REF, SECTION_REF]
+EXAMPLE_REF = RoleDef(
+    role="exref",
+    name_prefix="ex",
+    # examples are numbered by `example_numbering`, so `numref` can't resolve
+    # them; give them a custom reference type and resolve through
+    # `resolve_example_ref` below
+    ref_type="exref",
+)
+
+OBJECT_REFS = [CHAPTER_REF, TABLE_REF, FIGURE_REF, SECTION_REF, EXAMPLE_REF]
 
 REF_DOMAIN = "std"  # use the standard domain for general purpose references
 
@@ -97,6 +107,44 @@ def resolve_chapter_ref(
     )
 
 
+def resolve_example_ref(
+    app: Sphinx,
+    env: BuildEnvironment,
+    node: nodes.Element,
+    contnode: nodes.Element,
+) -> nodes.reference | None:
+    """Resolve `{exref}` to e.g. "Example 4.3" """
+
+    if (node["refdomain"], node["reftype"]) != (REF_DOMAIN, EXAMPLE_REF.ref_type):
+        return None
+
+    target = env.domains.standard_domain.labels.get(node["reftarget"])
+    if not target:
+        return None
+
+    docname, section_id, _ = target
+    if not (number := get_example_num(env, docname).get(section_id)):
+        return None  # not an example
+
+    if node.get("refexplicit"):
+        content = contnode
+    else:
+        number_text = ".".join(map(str, number))
+        content = nodes.inline(
+            "",
+            app.config.numfig_format["example"] % number_text,
+            classes=contnode["classes"],
+        )
+
+    return make_refnode(
+        app.builder,
+        fromdocname=node["refdoc"],
+        todocname=docname,
+        targetid=section_id,
+        child=content,
+    )
+
+
 def make_chapter_ref(
     app: Sphinx,
     chapter_num: tuple[int, ...],
@@ -131,6 +179,7 @@ def setup(app: Sphinx) -> dict[str, Any]:
         )
 
     app.connect("missing-reference", resolve_chapter_ref)
+    app.connect("missing-reference", resolve_example_ref)
 
     return {
         "env_version": 1,  # bump whenever we change the extension's doctree output
