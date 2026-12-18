@@ -36,13 +36,13 @@ To set up and display a bitmap, the following things need to be done. The order 
 
 1. Enable bitmap graphics in the TinyVicky Master Control Register (see {tableref}`vky_master_ctrl_reg`). This means you need to set both the GRAPH and BITMAP bits and either clear TEXT or set the OVRLY to display text and bitmap together.
 
-1. Set up the pixel data for the bitmap somewhere in the first 512KB of RAM.
+2. Set up the pixel data for the bitmap somewhere in the first 512KB of RAM.
 
-1. Set the address of the bitmap's pixel data in the AD field.
+3. Set the address of the bitmap's pixel data in the AD field.
 
-1. Assign the bitmap to a layer using the layer control registers (see {tableref}`bm_tm_layers`).
+4. Assign the bitmap to a layer using the layer control registers (see {tableref}`bm_tm_layers`).
 
-1. Set the bitmap's CLUT and ENABLE bit in its control register.
+5. Set the bitmap's CLUT and ENABLE bit in its control register.
 
 (ex:bitmap)=
 ### Display a bitmap

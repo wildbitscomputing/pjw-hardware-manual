@@ -94,10 +94,10 @@ As an example of working with the interrupt controller, let's try using the SOF 
 To start, we will need to install our interrupt handler to respond to IRQs. For this example, we're going to completely take over interrupt processing, so we'll do some things we wouldn't ordinarily do. Also, since an interrupt could come in while we're setting things, up, we need to be careful about how we do things.
 
 1. First, we want to disable IRQs at the CPU level.
-1. Then we set the interrupt vector.
-1. Next, we want to mask off all but the SOF interrupt, since that is the only one we will process (in real programs, we will either need to handle several interrupts or play nicely with the operating system).
-1. Now, there might be interrupts that came in earlier, so we will just clear all the pending interrupt flags to ensure the program starts cleanly.
-1. Finally, we enable CPU interrupt handling again and loop forever... processing the SOF interrupt when it comes in.
+2. Then we set the interrupt vector.
+3. Next, we want to mask off all but the SOF interrupt, since that is the only one we will process (in real programs, we will either need to handle several interrupts or play nicely with the operating system).
+4. Now, there might be interrupts that came in earlier, so we will just clear all the pending interrupt flags to ensure the program starts cleanly.
+5. Finally, we enable CPU interrupt handling again and loop forever... processing the SOF interrupt when it comes in.
 
 ```64tass
 VIRQ = $FFFE

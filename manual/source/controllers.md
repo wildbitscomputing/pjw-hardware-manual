@@ -102,10 +102,10 @@ Before any transfer is done, the program must specify (by setting or clearing th
 The process the program follows to read the state of the gamepad is:
 
 1. Set NES_EN of `NES_CTRL` to enable the NES/SNES support (see {tableref}`nes_registers`) and set or clear MODE, to choose between NES mode or SNES mode.
-1. Set NES_TRIG of `NES_CTRL` to sample the buttons and transfer the data to the registers.
-1. Read `NES_STAT` and wait until the DONE bit is set
-1. Check the appropriate NES or SNES control registers (see {tableref}`nes_data_reg`)
-1. Clear NES_TRIG
+2. Set NES_TRIG of `NES_CTRL` to sample the buttons and transfer the data to the registers.
+3. Read `NES_STAT` and wait until the DONE bit is set
+4. Check the appropriate NES or SNES control registers (see {tableref}`nes_data_reg`)
+5. Clear NES_TRIG
 
 ```{table} NES/SNES gamepad registers
 :name: tab:nes_registers
