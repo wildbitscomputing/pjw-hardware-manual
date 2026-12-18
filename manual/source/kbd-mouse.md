@@ -6,13 +6,13 @@ The F256 provides a single PS/2 port for use with either a keyboard or a mouse. 
 :name: tab:ps2_reg
 :class: cell-spans
 
-| Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$D640` | R/W | `PS2_CTRL` | --- | > | MCLR | KCLR | M_WR | --- | K_WR | --- |
-| `$D641` | R/W | `PS2_OUT` | Data to send to keyboard | > | > | > | > | > | > | > |
-| `$D642` | R | `KBD_IN` | Data from the keyboard input FIFO | > | > | > | > | > | > | > |
-| `$D643` | R | `MS_IN` | Data from the mouse input FIFO | > | > | > | > | > | > | > |
-| `$D644` | R | `PS2_STAT` | K_AK | K_NK | M_AK | M_NK | --- | > | MEMP | KEMP |
+| Address |  R/W  |    Name    |                 7                 |   6   |   5   |   4   |   3   |   2   |   1   |   0   |
+| :-----: | :---: | :--------: | :-------------------------------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `$D640` |  R/W  | `PS2_CTRL` |                ---                |   >   | MCLR  | KCLR  | M_WR  |  ---  | K_WR  |  ---  |
+| `$D641` |  R/W  | `PS2_OUT`  |     Data to send to keyboard      |   >   |   >   |   >   |   >   |   >   |   >   |   >   |
+| `$D642` |   R   |  `KBD_IN`  | Data from the keyboard input FIFO |   >   |   >   |   >   |   >   |   >   |   >   |   >   |
+| `$D643` |   R   |  `MS_IN`   |  Data from the mouse input FIFO   |   >   |   >   |   >   |   >   |   >   |   >   |   >   |
+| `$D644` |   R   | `PS2_STAT` |               K_AK                | K_NK  | M_AK  | M_NK  |  ---  |   >   | MEMP  | KEMP  |
 ```
 
 K_WR
@@ -59,16 +59,16 @@ The position of the mouse pointer is controlled in one of two ways. In the defau
 :name: tab:mouse_reg
 :class: cell-spans
 
-| Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$D6E0` | W | --- | > | > | > | > | > | MODE | EN |
-| `$D6E2` | RW | X7 | X6 | X5 | X4 | X3 | X2 | X1 | X0 |
-| `$D6E3` | RW | X15 | X14 | X13 | X12 | X11 | X10 | X9 | X8 |
-| `$D6E4` | RW | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
-| `$D6E5` | RW | Y15 | Y14 | Y13 | Y12 | Y11 | Y10 | Y9 | Y8 |
-| `$D6E6` | W | `PS2_BYTE_0` | > | > | > | > | > | > | > |
-| `$D6E7` | W | `PS2_BYTE_1` | > | > | > | > | > | > | > |
-| `$D6E8` | W | `PS2_BYTE_2` | > | > | > | > | > | > | > |
+| Address |  R/W  |      7       |   6   |   5   |   4   |   3   |   2   |   1   |   0   |
+| :-----: | :---: | :----------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `$D6E0` |   W   |     ---      |   >   |   >   |   >   |   >   |   >   | MODE  |  EN   |
+| `$D6E2` |  RW   |      X7      |  X6   |  X5   |  X4   |  X3   |  X2   |  X1   |  X0   |
+| `$D6E3` |  RW   |     X15      |  X14  |  X13  |  X12  |  X11  |  X10  |  X9   |  X8   |
+| `$D6E4` |  RW   |      Y7      |  Y6   |  Y5   |  Y4   |  Y3   |  Y2   |  Y1   |  Y0   |
+| `$D6E5` |  RW   |     Y15      |  Y14  |  Y13  |  Y12  |  Y11  |  Y10  |  Y9   |  Y8   |
+| `$D6E6` |   W   | `PS2_BYTE_0` |   >   |   >   |   >   |   >   |   >   |   >   |   >   |
+| `$D6E7` |   W   | `PS2_BYTE_1` |   >   |   >   |   >   |   >   |   >   |   >   |   >   |
+| `$D6E8` |   W   | `PS2_BYTE_2` |   >   |   >   |   >   |   >   |   >   |   >   |   >   |
 ```
 
 EN
@@ -114,15 +114,15 @@ The F256k keyboard includes three indicator RGB LEDs that can be set under progr
 :name: tab:f256k_kbd_leds
 :class: cell-spans
 
-| Indicator | Address | R/W | Color |
-| :---: | :---: | :---: | :---: |
-| Power | `$D6A7` | W | Blue |
-| ^^ | `$D6A8` | W | Green |
-| ^^ | `$D6A9` | W | Red |
-| Media | `$D6AA` | W | Blue |
-| ^^ | `$D6AB` | W | Green |
-| ^^ | `$D6AC` | W | Red |
-| Shift | `$D6AD` | W | Blue |
-| ^^ | `$D6AE` | W | Green |
-| ^^ | `$D6AF` | W | Red |
+| Indicator | Address |  R/W  | Color |
+| :-------: | :-----: | :---: | :---: |
+|   Power   | `$D6A7` |   W   | Blue  |
+|    ^^     | `$D6A8` |   W   | Green |
+|    ^^     | `$D6A9` |   W   |  Red  |
+|   Media   | `$D6AA` |   W   | Blue  |
+|    ^^     | `$D6AB` |   W   | Green |
+|    ^^     | `$D6AC` |   W   |  Red  |
+|   Shift   | `$D6AD` |   W   | Blue  |
+|    ^^     | `$D6AE` |   W   | Green |
+|    ^^     | `$D6AF` |   W   |  Red  |
 ```

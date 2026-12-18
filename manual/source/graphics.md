@@ -23,12 +23,12 @@ However, there is a key difference from text mode. In text mode, there are two c
 ```{table} Graphics color lookup tables
 :name: tab:graph_cluts
 
-| Address | R/W | Purpose |
-| :---: | :---: | --- |
-| `$D000` | R/W | Graphics CLUT 0 |
-| `$D400` | R/W | Graphics CLUT 1 |
-| `$D800` | R/W | Graphics CLUT 2 |
-| `$DC00` | R/W | Graphics CLUT 3 |
+| Address |  R/W  | Purpose         |
+| :-----: | :---: | --------------- |
+| `$D000` |  R/W  | Graphics CLUT 0 |
+| `$D400` |  R/W  | Graphics CLUT 1 |
+| `$D800` |  R/W  | Graphics CLUT 2 |
+| `$DC00` |  R/W  | Graphics CLUT 3 |
 ```
 
 (ex:gradient)=
@@ -111,23 +111,23 @@ Bitmaps and tile maps are assigned to their layers using the layer control regis
 :name: tab:bm_tm_layers
 :class: cell-spans
 
-| Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$D002` | R/W | --- | LAYER1 | > | > | --- | LAYER0 | > | > |
-| `$D003` | R/W | --- | > | > | > | > | LAYER2 | > | > |
+| Address |  R/W  |   7   |   6    |   5   |   4   |   3   |   2    |   1   |   0   |
+| :-----: | :---: | :---: | :----: | :---: | :---: | :---: | :----: | :---: | :---: |
+| `$D002` |  R/W  |  ---  | LAYER1 |   >   |   >   |  ---  | LAYER0 |   >   |   >   |
+| `$D003` |  R/W  |  ---  |   >    |   >   |   >   |   >   | LAYER2 |   >   |   >   |
 ```
 
 ```{table} Bitmap and tile map layer codes
 :name: tab:bm_tm_layer_codes
 
-| Code | Layer |
-| :---: | --- |
-| `0` | Bitmap Layer 0 |
-| `1` | Bitmap Layer 1 |
-| `2` | Bitmap Layer 2 |
-| `4` | Tile Map Layer 0 |
-| `5` | Tile Map Layer 1 |
-| `6` | Tile Map Layer 2 |
+| Code  | Layer            |
+| :---: | ---------------- |
+|  `0`  | Bitmap Layer 0   |
+|  `1`  | Bitmap Layer 1   |
+|  `2`  | Bitmap Layer 2   |
+|  `4`  | Tile Map Layer 0 |
+|  `5`  | Tile Map Layer 1 |
+|  `6`  | Tile Map Layer 2 |
 ```
 
 (ex:bitmap-layer)=

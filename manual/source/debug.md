@@ -34,14 +34,14 @@ Each command and response packet includes an LRC check byte, which is simply the
 ```{table} USB debug port command packet
 :name: tab:debug_cmd_packet
 
-| Offset | Size | Name |
-| :---: | :---: | --- |
-| 0 | 1 | Command sync byte |
-| 1 | 1 | Command byte |
-| 2 | 3 | Address |
-| 5 | 2 | Length |
-| 7 | *n* | Payload |
-| 7 + *n* | 1 | LRC check byte |
+| Offset  | Size  | Name              |
+| :-----: | :---: | ----------------- |
+|    0    |   1   | Command sync byte |
+|    1    |   1   | Command byte      |
+|    2    |   3   | Address           |
+|    5    |   2   | Length            |
+|    7    |  *n*  | Payload           |
+| 7 + *n* |   1   | LRC check byte    |
 ```
 
 Command sync byte
@@ -69,12 +69,12 @@ Response packets follow the same general structure as a command packet (see {tab
 ```{table} USB debug port reponse packet
 :name: tab:debug_resp_packet
 
-| Offset | Size | Purpose |
-| :---: | :---: | --- |
-| 0 | 1 | Response sync byte (`$AA`) |
-| 1 | 2 | Status bytes |
-| 3 | *m* | Payload |
-| 3 + *m* | 1 | LRC check byte |
+| Offset  | Size  | Purpose                    |
+| :-----: | :---: | -------------------------- |
+|    0    |   1   | Response sync byte (`$AA`) |
+|    1    |   2   | Status bytes               |
+|    3    |  *m*  | Payload                    |
+| 3 + *m* |   1   | LRC check byte             |
 ```
 
 Response sync byte
@@ -92,19 +92,19 @@ LRC check byte
 ```{table} USB debug port commands
 :name: tab:debug_commands
 
-| Command | Purpose |
-| :---: | --- |
-| `$80` | Enter debug mode |
-| `$81` | Exit debug mode (resets CPU) |
-| `$00` | Read a block of data from the F256 to the host PC |
-| `$01` | Write a block of data to RAM on the F256 |
-| `$10` | Program flash memory from data in F256's RAM |
-| `$11` | Erase flash memory |
-| `$12` | Erase flash sector |
-| `$13` | Program flash sector |
-| `$90` | Set the MMU to boot in RAM (F256jr Rev A, or F256k only) |
-| `$91` | Set the MMU to boot in flash (F256jr Rev A, or F256k only) |
-| `$FE` | Fetch the revision number of the debug interface |
+| Command | Purpose                                                    |
+| :-----: | ---------------------------------------------------------- |
+|  `$80`  | Enter debug mode                                           |
+|  `$81`  | Exit debug mode (resets CPU)                               |
+|  `$00`  | Read a block of data from the F256 to the host PC          |
+|  `$01`  | Write a block of data to RAM on the F256                   |
+|  `$10`  | Program flash memory from data in F256's RAM               |
+|  `$11`  | Erase flash memory                                         |
+|  `$12`  | Erase flash sector                                         |
+|  `$13`  | Program flash sector                                       |
+|  `$90`  | Set the MMU to boot in RAM (F256jr Rev A, or F256k only)   |
+|  `$91`  | Set the MMU to boot in flash (F256jr Rev A, or F256k only) |
+|  `$FE`  | Fetch the revision number of the debug interface           |
 ```
 
 ## Flash sectors

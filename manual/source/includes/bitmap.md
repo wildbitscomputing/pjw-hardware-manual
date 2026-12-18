@@ -7,20 +7,20 @@ TinyVicky allows for three full screen bitmaps to be displayed at once. These bi
 :name: tab:bm_registers
 :class: cell-spans
 
-| Address | R/W | Bitmap | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$D100` | R/W | 0 | --- | > | > | > | > | CLUT | > | ENABLE |
-| `$D101` | R/W | ^^ | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
-| `$D102` | R/W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
-| `$D103` | R/W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
-| `$D108` | R/W | 1 | --- | > | > | > | > | CLUT | > | ENABLE |
-| `$D109` | R/W | ^^ | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
-| `$D10A` | R/W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
-| `$D10B` | R/W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
-| `$D110` | R/W | 2 | --- | > | > | > | > | CLUT | > | ENABLE |
-| `$D111` | R/W | ^^ | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
-| `$D112` | R/W | ^^ | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
-| `$D113` | R/W | ^^ | --- | > | > | > | > | AD18 | AD17 | AD16 |
+| Address |  R/W  | Bitmap |   7   |   6   |   5   |   4   |   3   |   2   |   1   |   0    |
+| :-----: | :---: | :----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :----: |
+| `$D100` |  R/W  |   0    |  ---  |   >   |   >   |   >   |   >   | CLUT  |   >   | ENABLE |
+| `$D101` |  R/W  |   ^^   |  AD7  |  AD6  |  AD5  |  AD4  |  AD3  |  AD2  |  AD1  |  AD0   |
+| `$D102` |  R/W  |   ^^   | AD15  | AD14  | AD13  | AD12  | AD11  | AD10  |  AD9  |  AD8   |
+| `$D103` |  R/W  |   ^^   |  ---  |   >   |   >   |   >   |   >   | AD18  | AD17  |  AD16  |
+| `$D108` |  R/W  |   1    |  ---  |   >   |   >   |   >   |   >   | CLUT  |   >   | ENABLE |
+| `$D109` |  R/W  |   ^^   |  AD7  |  AD6  |  AD5  |  AD4  |  AD3  |  AD2  |  AD1  |  AD0   |
+| `$D10A` |  R/W  |   ^^   | AD15  | AD14  | AD13  | AD12  | AD11  | AD10  |  AD9  |  AD8   |
+| `$D10B` |  R/W  |   ^^   |  ---  |   >   |   >   |   >   |   >   | AD18  | AD17  |  AD16  |
+| `$D110` |  R/W  |   2    |  ---  |   >   |   >   |   >   |   >   | CLUT  |   >   | ENABLE |
+| `$D111` |  R/W  |   ^^   |  AD7  |  AD6  |  AD5  |  AD4  |  AD3  |  AD2  |  AD1  |  AD0   |
+| `$D112` |  R/W  |   ^^   | AD15  | AD14  | AD13  | AD12  | AD11  | AD10  |  AD9  |  AD8   |
+| `$D113` |  R/W  |   ^^   |  ---  |   >   |   >   |   >   |   >   | AD18  | AD17  |  AD16  |
 ```
 
 ENABLE

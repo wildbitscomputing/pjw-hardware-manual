@@ -5,10 +5,10 @@ TinyVicky includes an interface to the SD card port on F256. This interface prov
 ```{table} SD card interface registers
 :class: cell-spans
 
-| Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$DD00` | RW | SPI_BUSY | --- | > | > | > | > | SPI_CLK | CS_EN |
-| `$DD01` | RW | `SPI_DATA` | > | > | > | > | > | > | > |
+| Address |  R/W  |     7      |   6   |   5   |   4   |   3   |   2   |    1    |   0   |
+| :-----: | :---: | :--------: | :---: | :---: | :---: | :---: | :---: | :-----: | :---: |
+| `$DD00` |  RW   |  SPI_BUSY  |  ---  |   >   |   >   |   >   |   >   | SPI_CLK | CS_EN |
+| `$DD01` |  RW   | `SPI_DATA` |   >   |   >   |   >   |   >   |   >   |    >    |   >   |
 ```
 
 CS_EN

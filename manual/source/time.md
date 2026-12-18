@@ -14,26 +14,26 @@ The F256 provides two 24-bit timers. The two timers work on different clocks: ti
 :name: tab:timer_reg
 :class: cell-spans
 
-| Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `D650` | W | `T0_CTR` | --- | --- | > | > | UP | LD | CLR | EN |
-| `D650` | R | `T0_STAT` | --- | > | > | > | > | > | > | EQ |
-| `D651` | R/W | `T0_VAL` | V7 | V6 | V5 | V4 | V3 | V2 | V1 | V0 |
-| `D652` | R/W | ^^ | V15 | V14 | V13 | V12 | V11 | V10 | V9 | V8 |
-| `D653` | R/W | ^^ | V23 | V22 | V21 | V20 | V19 | V18 | V7 | V6 |
-| `D654` | R/W | `T0_CMP_CTR` | --- | > | > | > | > | > | RELD | RECLR |
-| `D655` | R/W | `T0_CMP` | C7 | C6 | C5 | C4 | C3 | C2 | C1 | C0 |
-| `D656` | R/W | ^^ | C15 | C14 | C13 | C12 | C11 | C10 | C9 | C8 |
-| `D657` | R/W | ^^ | C23 | C22 | C21 | C20 | C19 | C18 | C17 | C16 |
-| `D658` | W | `T1_CTR` | INT_EN | --- | > | > | UP | LD | CLR | EN |
-| `D658` | R | `T1_STAT` | --- | > | > | > | > | > | > | EQ |
-| `D659` | R/W | `T1_VAL` | V7 | V6 | V5 | V4 | V3 | V2 | V1 | V0 |
-| `D65A` | R/W | ^^ | V15 | V14 | V13 | V12 | V11 | V10 | V9 | V8 |
-| `D65B` | R/W | ^^ | V23 | V22 | V21 | V20 | V19 | V18 | V7 | V6 |
-| `D65C` | R/W | `T1_CMP_CTR` | --- | > | > | > | > | > | RELD | RECLR |
-| `D65D` | R/W | `T1_CMP` | C7 | C6 | C5 | C4 | C3 | C2 | C1 | C0 |
-| `D65E` | R/W | ^^ | C15 | C14 | C13 | C12 | C11 | C10 | C9 | C8 |
-| `D65F` | R/W | ^^ | C23 | C22 | C21 | C20 | C19 | C18 | C17 | C16 |
+| Address |  R/W  |     Name     |   7    |   6   |   5   |   4   |   3   |   2   |   1   |   0   |
+| :-----: | :---: | :----------: | :----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `D650`  |   W   |   `T0_CTR`   |  ---   |  ---  |   >   |   >   |  UP   |  LD   |  CLR  |  EN   |
+| `D650`  |   R   |  `T0_STAT`   |  ---   |   >   |   >   |   >   |   >   |   >   |   >   |  EQ   |
+| `D651`  |  R/W  |   `T0_VAL`   |   V7   |  V6   |  V5   |  V4   |  V3   |  V2   |  V1   |  V0   |
+| `D652`  |  R/W  |      ^^      |  V15   |  V14  |  V13  |  V12  |  V11  |  V10  |  V9   |  V8   |
+| `D653`  |  R/W  |      ^^      |  V23   |  V22  |  V21  |  V20  |  V19  |  V18  |  V7   |  V6   |
+| `D654`  |  R/W  | `T0_CMP_CTR` |  ---   |   >   |   >   |   >   |   >   |   >   | RELD  | RECLR |
+| `D655`  |  R/W  |   `T0_CMP`   |   C7   |  C6   |  C5   |  C4   |  C3   |  C2   |  C1   |  C0   |
+| `D656`  |  R/W  |      ^^      |  C15   |  C14  |  C13  |  C12  |  C11  |  C10  |  C9   |  C8   |
+| `D657`  |  R/W  |      ^^      |  C23   |  C22  |  C21  |  C20  |  C19  |  C18  |  C17  |  C16  |
+| `D658`  |   W   |   `T1_CTR`   | INT_EN |  ---  |   >   |   >   |  UP   |  LD   |  CLR  |  EN   |
+| `D658`  |   R   |  `T1_STAT`   |  ---   |   >   |   >   |   >   |   >   |   >   |   >   |  EQ   |
+| `D659`  |  R/W  |   `T1_VAL`   |   V7   |  V6   |  V5   |  V4   |  V3   |  V2   |  V1   |  V0   |
+| `D65A`  |  R/W  |      ^^      |  V15   |  V14  |  V13  |  V12  |  V11  |  V10  |  V9   |  V8   |
+| `D65B`  |  R/W  |      ^^      |  V23   |  V22  |  V21  |  V20  |  V19  |  V18  |  V7   |  V6   |
+| `D65C`  |  R/W  | `T1_CMP_CTR` |  ---   |   >   |   >   |   >   |   >   |   >   | RELD  | RECLR |
+| `D65D`  |  R/W  |   `T1_CMP`   |   C7   |  C6   |  C5   |  C4   |  C3   |  C2   |  C1   |  C0   |
+| `D65E`  |  R/W  |      ^^      |  C15   |  C14  |  C13  |  C12  |  C11  |  C10  |  C9   |  C8   |
+| `D65F`  |  R/W  |      ^^      |  C23   |  C22  |  C21  |  C20  |  C19  |  C18  |  C17  |  C16  |
 ```
 
 There are five registers for each timer:
@@ -75,24 +75,24 @@ The RTC is relatively straightforward to use, but one potentially tricky thing t
 :name: tab:rtc_registers
 :class: cell-spans
 
-| Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$D690` | R/W | Seconds | `0` | second 10s digit | > | > | second 1s digit | > | > | > |
-| `$D691` | R/W | Seconds Alarm | `0` | second 10s digit | > | > | second 1s digit | > | > | > |
-| `$D692` | R/W | Minutes | `0` | minute 10s digit | > | > | minute 1s digit | > | > | > |
-| `$D693` | R/W | Minutes Alarm | `0` | minute 10s digit | > | > | minute 1s digit | > | > | > |
-| `$D694` | R/W | Hours | AM/PM | `0` | hour 10s digit | > | hour 1s digit | > | > | > |
-| `$D695` | R/W | Hours Alarm | AM/PM | `0` | hour 10s digit | > | hour 1s digit | > | > | > |
-| `$D696` | R/W | Days | `0` | `0` | day 10s digit | > | day 1s digit | > | > | > |
-| `$D697` | R/W | Days Alarm | `0` | `0` | day 10s digit | > | day 1s digit | > | > | > |
-| `$D698` | R/W | Day of Week | `0` | `0` | `0` | `0` | `0` | day of week digit | > | > |
-| `$D699` | R/W | Month | `0` | `0` | `0` | month 10s digit | month 1s digit | > | > | > |
-| `$D69A` | R/W | Year | year 10s digit | > | > | > | year 1s digit | > | > | > |
-| `$D69B` | R/W | Rates | `0` | WD | > | > | RS | > | > | > |
-| `$D69C` | R/W | Enables | `0` | `0` | `0` | `0` | AIE | PIE | PWRIE | ABE |
-| `$D69D` | R/W | Flags | `0` | `0` | `0` | `0` | AF | PF | PWRF | BVF |
-| `$D69E` | R/W | Control | `0` | `0` | `0` | `0` | UTI | STOP | 12/24 | DSE |
-| `$D69F` | R/W | Century | century 10s digit | > | > | > | century 1s digit | > | > | > |
+| Address |  R/W  |     Name      |         7         |        6         |       5        |        4        |        3         |         2         |   1   |   0   |
+| :-----: | :---: | :-----------: | :---------------: | :--------------: | :------------: | :-------------: | :--------------: | :---------------: | :---: | :---: |
+| `$D690` |  R/W  |    Seconds    |        `0`        | second 10s digit |       >        |        >        | second 1s digit  |         >         |   >   |   >   |
+| `$D691` |  R/W  | Seconds Alarm |        `0`        | second 10s digit |       >        |        >        | second 1s digit  |         >         |   >   |   >   |
+| `$D692` |  R/W  |    Minutes    |        `0`        | minute 10s digit |       >        |        >        | minute 1s digit  |         >         |   >   |   >   |
+| `$D693` |  R/W  | Minutes Alarm |        `0`        | minute 10s digit |       >        |        >        | minute 1s digit  |         >         |   >   |   >   |
+| `$D694` |  R/W  |     Hours     |       AM/PM       |       `0`        | hour 10s digit |        >        |  hour 1s digit   |         >         |   >   |   >   |
+| `$D695` |  R/W  |  Hours Alarm  |       AM/PM       |       `0`        | hour 10s digit |        >        |  hour 1s digit   |         >         |   >   |   >   |
+| `$D696` |  R/W  |     Days      |        `0`        |       `0`        | day 10s digit  |        >        |   day 1s digit   |         >         |   >   |   >   |
+| `$D697` |  R/W  |  Days Alarm   |        `0`        |       `0`        | day 10s digit  |        >        |   day 1s digit   |         >         |   >   |   >   |
+| `$D698` |  R/W  |  Day of Week  |        `0`        |       `0`        |      `0`       |       `0`       |       `0`        | day of week digit |   >   |   >   |
+| `$D699` |  R/W  |     Month     |        `0`        |       `0`        |      `0`       | month 10s digit |  month 1s digit  |         >         |   >   |   >   |
+| `$D69A` |  R/W  |     Year      |  year 10s digit   |        >         |       >        |        >        |  year 1s digit   |         >         |   >   |   >   |
+| `$D69B` |  R/W  |     Rates     |        `0`        |        WD        |       >        |        >        |        RS        |         >         |   >   |   >   |
+| `$D69C` |  R/W  |    Enables    |        `0`        |       `0`        |      `0`       |       `0`       |       AIE        |        PIE        | PWRIE |  ABE  |
+| `$D69D` |  R/W  |     Flags     |        `0`        |       `0`        |      `0`       |       `0`       |        AF        |        PF         | PWRF  |  BVF  |
+| `$D69E` |  R/W  |    Control    |        `0`        |       `0`        |      `0`       |       `0`       |       UTI        |       STOP        | 12/24 |  DSE  |
+| `$D69F` |  R/W  |    Century    | century 10s digit |        >         |       >        |        >        | century 1s digit |         >         |   >   |   >   |
 ```
 
 There are 16 registers for the RTC (see {tableref}`rtc_registers`). There is a register each for century, year, month, day of the week (*i.e.* Sunday-Saturday), day, hour, minute, and second. Each one is expressed in binary-coded-decimal, meaning the lower four bits are the ones digit (`0-9`), and the upper bits are the 10s digit. In most cases, the upper digit is limited (*e.g.* seconds and minutes can only have `0-5` as the tens digit). For seconds, minutes, hours, and day there is a separate alarm register, which will be described later. Finally, there are the four registers for rates, enabled, flags, and control:
@@ -144,24 +144,24 @@ The Rates register controls the watchdog timer and the periodic interrupt. The w
 ```{table} RTC periodic interrupt rates
 :name: tab:rtc_rs
 
-| RS3 | RS2 | RS1 | RS0 | Period |
-| :---: | :---: | :---: | :---: | :---: |
-| `0` | `0` | `0` | `0` | None |
-| `0` | `0` | `0` | `1` | 30.5175 μs |
-| `0` | `0` | `1` | `0` | 61.035 μs |
-| `0` | `0` | `1` | `1` | 122.070 μs |
-| `0` | `1` | `0` | `0` | 244.141 μs |
-| `0` | `1` | `0` | `1` | 488.281 μs |
-| `0` | `1` | `1` | `0` | 976.5625 μs |
-| `0` | `1` | `1` | `1` | 1.95315 ms |
-| `1` | `0` | `0` | `0` | 3.90625 ms |
-| `1` | `0` | `0` | `1` | 7.8125 ms |
-| `1` | `0` | `1` | `0` | 15.625 ms |
-| `1` | `0` | `1` | `1` | 31.25 ms |
-| `1` | `1` | `0` | `0` | 62.5 ms |
-| `1` | `1` | `0` | `1` | 125 ms |
-| `1` | `1` | `1` | `0` | 250 ms |
-| `1` | `1` | `1` | `1` | 500 ms |
+|  RS3  |  RS2  |  RS1  |  RS0  |   Period    |
+| :---: | :---: | :---: | :---: | :---------: |
+|  `0`  |  `0`  |  `0`  |  `0`  |    None     |
+|  `0`  |  `0`  |  `0`  |  `1`  | 30.5175 μs  |
+|  `0`  |  `0`  |  `1`  |  `0`  |  61.035 μs  |
+|  `0`  |  `0`  |  `1`  |  `1`  | 122.070 μs  |
+|  `0`  |  `1`  |  `0`  |  `0`  | 244.141 μs  |
+|  `0`  |  `1`  |  `0`  |  `1`  | 488.281 μs  |
+|  `0`  |  `1`  |  `1`  |  `0`  | 976.5625 μs |
+|  `0`  |  `1`  |  `1`  |  `1`  | 1.95315 ms  |
+|  `1`  |  `0`  |  `0`  |  `0`  | 3.90625 ms  |
+|  `1`  |  `0`  |  `0`  |  `1`  |  7.8125 ms  |
+|  `1`  |  `0`  |  `1`  |  `0`  |  15.625 ms  |
+|  `1`  |  `0`  |  `1`  |  `1`  |  31.25 ms   |
+|  `1`  |  `1`  |  `0`  |  `0`  |   62.5 ms   |
+|  `1`  |  `1`  |  `0`  |  `1`  |   125 ms    |
+|  `1`  |  `1`  |  `1`  |  `0`  |   250 ms    |
+|  `1`  |  `1`  |  `1`  |  `1`  |   500 ms    |
 ```
 
 (ex:display-time)=

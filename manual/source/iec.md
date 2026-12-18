@@ -6,10 +6,10 @@ The F256 has an IEC serial port included (this is the Commodore serial port vari
 :name: tab:iec_reg
 :class: cell-spans
 
-| Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$D680` | R | `IEC_I` | SRQ_i | --- | > | ATN_i | --- | > | CLK_i | DAT_i |
-| `$D681` | R/W | `IEC_O` | SRQ_o | RST_o | NMI_EN | ATN_o | --- | > | CLK_o | DAT_o |
+| Address |  R/W  |  Name   |   7   |   6   |   5    |   4   |   3   |   2   |   1   |   0   |
+| :-----: | :---: | :-----: | :---: | :---: | :----: | :---: | :---: | :---: | :---: | :---: |
+| `$D680` |   R   | `IEC_I` | SRQ_i |  ---  |   >    | ATN_i |  ---  |   >   | CLK_i | DAT_i |
+| `$D681` |  R/W  | `IEC_O` | SRQ_o | RST_o | NMI_EN | ATN_o |  ---  |   >   | CLK_o | DAT_o |
 ```
 
 DAT_i

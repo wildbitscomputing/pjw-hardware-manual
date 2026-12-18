@@ -7,10 +7,10 @@ To understand how it all works, we first need to look at how RAM and flash memor
 ```{table} F256 memory layout
 :name: tab:memory
 
-| Start | End | Memory Type |
-| --- | --- | --- |
-| `$000000` | `$07FFFF` | System RAM (512 KB) |
-| `$080000` | `$0FFFFF` | Flash Memory (512 KB) |
+| Start     | End       | Memory Type            |
+| --------- | --------- | ---------------------- |
+| `$000000` | `$07FFFF` | System RAM (512 KB)    |
+| `$080000` | `$0FFFFF` | Flash Memory (512 KB)  |
 | `$100000` | `$13FFFF` | Expansion RAM (256 KB) |
 ```
 
@@ -28,16 +28,16 @@ The F256's MMU supports up to four MLUTs, only one of which is active at any giv
 ```{table} CPU memory banks
 :name: tab:mem_banks
 
-| Bank | {bits}`A[15:13]` | Start | End |
-| :---: | :---: | :---: | :---: |
-| 0 | `000` | `$0000` | `$1FFF` |
-| 1 | `001` | `$2000` | `$3FFF` |
-| 2 | `010` | `$4000` | `$5FFF` |
-| 3 | `011` | `$6000` | `$7FFF` |
-| 4 | `100` | `$8000` | `$9FFF` |
-| 5 | `101` | `$A000` | `$BFFF` |
-| 6 | `110` | `$C000` | `$DFFF` |
-| 7 | `111` | `$E000` | `$FFFF` |
+| Bank  | {bits}`A[15:13]` |  Start  |   End   |
+| :---: | :--------------: | :-----: | :-----: |
+|   0   |      `000`       | `$0000` | `$1FFF` |
+|   1   |      `001`       | `$2000` | `$3FFF` |
+|   2   |      `010`       | `$4000` | `$5FFF` |
+|   3   |      `011`       | `$6000` | `$7FFF` |
+|   4   |      `100`       | `$8000` | `$9FFF` |
+|   5   |      `101`       | `$A000` | `$BFFF` |
+|   6   |      `110`       | `$C000` | `$DFFF` |
+|   7   |      `111`       | `$E000` | `$FFFF` |
 ```
 
 Of the eight CPU memory banks, one is special. Bank 6 can be mapped to memory as the rest can, or it can be mapped to I/O registers, which are not memory mapped in the same way as RAM and flash. All I/O devices on the F256 therefore live within `$C000` through `$DFFF` on the CPU, but only if the MMU is set to map I/O to bank 6. There is quite a lot of I/O to access on the F256, so there are four different banks of I/O registers and memory that can be mapped to bank 6 (see {tableref}`io_banks`). Generally speaking, individual control registers for I/O are located in I/O bank 0, while larger I/O tables are stored in the other I/O banks:
@@ -45,12 +45,12 @@ Of the eight CPU memory banks, one is special. Bank 6 can be mapped to memory as
 ```{table} I/O banks
 :name: tab:io_banks
 
-| I/O Bank | Purpose |
-| --- | --- |
-| 0 | Low level I/O registers |
-| 1 | Text display font memory and graphics color MLUTs |
-| 2 | Text display character matrix |
-| 3 | Text display color matrix |
+| I/O Bank | Purpose                                           |
+| -------- | ------------------------------------------------- |
+| 0        | Low level I/O registers                           |
+| 1        | Text display font memory and graphics color MLUTs |
+| 2        | Text display character matrix                     |
+| 3        | Text display color matrix                         |
 ```
 
 The MMU is controlled through two main registers, which are always at locations `$0000` and `$0001` in the CPU's address space (see {tableref}`mmu_registers`). These registers allow programs to select an active MLUT, edit a MLUT, and control bank 6:
@@ -59,10 +59,10 @@ The MMU is controlled through two main registers, which are always at locations 
 :name: tab:mmu_registers
 :class: cell-spans
 
-| Address | R/W | Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `$0000` | RW | `MMU_MEM_CTRL` | EDIT_EN | --- | EDIT_LUT | > | --- | --- | ACT_LUT | > |
-| `$0001` | RW | `MMU_IO_CTRL` | --- | > | > | > | > | IO_DISABLE | IO_PAGE | > |
+| Address |  R/W  |      Name      |    7    |   6   |    5     |   4   |   3   |     2      |    1    |   0   |
+| :-----: | :---: | :------------: | :-----: | :---: | :------: | :---: | :---: | :--------: | :-----: | :---: |
+| `$0000` |  RW   | `MMU_MEM_CTRL` | EDIT_EN |  ---  | EDIT_LUT |   >   |  ---  |    ---     | ACT_LUT |   >   |
+| `$0001` |  RW   | `MMU_IO_CTRL`  |   ---   |   >   |    >     |   >   |   >   | IO_DISABLE | IO_PAGE |   >   |
 ```
 
 ACT_LUT

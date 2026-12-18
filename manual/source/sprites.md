@@ -8,16 +8,16 @@ A program for the F256 can use up to 64 sprites, each one of which is controlled
 :name: tab:sp_reg
 :class: cell-spans
 
-| Offset | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 0 | W | --- | SIZE | > | LAYER | > | LUT | > | ENABLE |
-| 1 | W | AD7 | AD6 | AD5 | AD4 | AD3 | AD2 | AD1 | AD0 |
-| 2 | W | AD15 | AD14 | AD13 | AD12 | AD11 | AD10 | AD9 | AD8 |
-| 3 | W | --- | > | > | > | > | AD18 | AD17 | AD16 |
-| 4 | W | X7 | X6 | X5 | X4 | X3 | X2 | X1 | X0 |
-| 5 | W | X15 | X14 | X13 | X12 | X11 | X10 | X9 | X8 |
-| 6 | W | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
-| 7 | W | Y15 | Y14 | Y13 | Y12 | Y11 | Y10 | Y9 | Y8 |
+| Offset |  R/W  |   7   |   6   |   5   |   4   |   3   |   2   |   1   |   0    |
+| :----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :----: |
+|   0    |   W   |  ---  | SIZE  |   >   | LAYER |   >   |  LUT  |   >   | ENABLE |
+|   1    |   W   |  AD7  |  AD6  |  AD5  |  AD4  |  AD3  |  AD2  |  AD1  |  AD0   |
+|   2    |   W   | AD15  | AD14  | AD13  | AD12  | AD11  | AD10  |  AD9  |  AD8   |
+|   3    |   W   |  ---  |   >   |   >   |   >   |   >   | AD18  | AD17  |  AD16  |
+|   4    |   W   |  X7   |  X6   |  X5   |  X4   |  X3   |  X2   |  X1   |   X0   |
+|   5    |   W   |  X15  |  X14  |  X13  |  X12  |  X11  |  X10  |  X9   |   X8   |
+|   6    |   W   |  Y7   |  Y6   |  Y5   |  Y4   |  Y3   |  Y2   |  Y1   |   Y0   |
+|   7    |   W   |  Y15  |  Y14  |  Y13  |  Y12  |  Y11  |  Y10  |  Y9   |   Y8   |
 ```
 
 These registers manage seven fields:
@@ -47,12 +47,12 @@ Y
 :name: tab:sp_sizes
 :class: cell-spans
 
-| SIZE | > | Meaning |
-| :---: | :---: | :---: |
-| `0` | `0` | 32 × 32 |
-| `0` | `1` | 24 × 24 |
-| `1` | `0` | 16 × 16 |
-| `1` | `1` | 8 × 8 |
+| SIZE  |   >   | Meaning |
+| :---: | :---: | :-----: |
+|  `0`  |  `0`  | 32 × 32 |
+|  `0`  |  `1`  | 24 × 24 |
+|  `1`  |  `0`  | 16 × 16 |
+|  `1`  |  `1`  |  8 × 8  |
 ```
 
 ## Sprite layers and display priority

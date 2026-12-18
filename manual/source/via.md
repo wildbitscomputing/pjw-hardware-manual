@@ -21,36 +21,36 @@ A complete description of the VIA would be rather long, so this guide will merel
 ```{table} VIA registers
 :name: tab:via_reg
 
-| Address | R/W | Name | Purpose |
-| :---: | :---: | :---: | --- |
-| `$DC00` | R/W | `IORB` | Port B data |
-| `$DC01` | R/W | `IORA` | Port A data |
-| `$DC02` | R/W | `DDRB` | Port B Data Direction Register |
-| `$DC03` | R/W | `DDRA` | Port A Data Direction Register |
-| `$DC04` | R/W | `T1C_L` | Timer 1 Counter Low |
-| `$DC05` | R/W | `T1C_H` | Timer 1 Counter High |
-| `$DC06` | R/W | `T1L_L` | Timer 1 Latch Low |
-| `$DC07` | R/W | `T1L_H` | Timer 1 Latch High |
-| `$DC08` | R/W | `T2C_L` | Timer 2 Counter Low |
-| `$DC09` | R/W | `T2C_H` | Timer 2 Counter High |
-| `$DC0A` | R/W | `SDR` | Serial Data Register |
-| `$DC0B` | R/W | `ACR` | Auxiliary Control Register |
-| `$DC0C` | R/W | `PCR` | Peripheral Control Register |
-| `$DC0D` | R/W | `IFR` | Interrupt Flag Register |
-| `$DC0E` | R/W | `IER` | Interrupt Enable Register |
-| `$DC0F` | R/W | `IORA2` | Port A data (no handshake) |
+| Address |  R/W  |  Name   | Purpose                        |
+| :-----: | :---: | :-----: | ------------------------------ |
+| `$DC00` |  R/W  | `IORB`  | Port B data                    |
+| `$DC01` |  R/W  | `IORA`  | Port A data                    |
+| `$DC02` |  R/W  | `DDRB`  | Port B Data Direction Register |
+| `$DC03` |  R/W  | `DDRA`  | Port A Data Direction Register |
+| `$DC04` |  R/W  | `T1C_L` | Timer 1 Counter Low            |
+| `$DC05` |  R/W  | `T1C_H` | Timer 1 Counter High           |
+| `$DC06` |  R/W  | `T1L_L` | Timer 1 Latch Low              |
+| `$DC07` |  R/W  | `T1L_H` | Timer 1 Latch High             |
+| `$DC08` |  R/W  | `T2C_L` | Timer 2 Counter Low            |
+| `$DC09` |  R/W  | `T2C_H` | Timer 2 Counter High           |
+| `$DC0A` |  R/W  |  `SDR`  | Serial Data Register           |
+| `$DC0B` |  R/W  |  `ACR`  | Auxiliary Control Register     |
+| `$DC0C` |  R/W  |  `PCR`  | Peripheral Control Register    |
+| `$DC0D` |  R/W  |  `IFR`  | Interrupt Flag Register        |
+| `$DC0E` |  R/W  |  `IER`  | Interrupt Enable Register      |
+| `$DC0F` |  R/W  | `IORA2` | Port A data (no handshake)     |
 ```
 
 ```{table} VIA control registers
 :name: tab:via_ctrl_reg
 :class: cell-spans
 
-| Name | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `ACR` | T1_CTRL | > | T2_CTRL | SR_CTRL | > | > | PBL_EN | PAL_EN |
-| `PCR` | CB2_CTRL | > | > | CB1_CTRL | CA2_CTRL | > | > | CA1_CTRL |
-| `IFR` | IRQF | T1F | T2F | CB1F | CB2F | SRF | CA1F | CA2F |
-| `IER` | SET | T1E | T2E | CB1E | CB2E | SRE | CA1E | CA2E |
+| Name  |    7     |   6   |    5    |    4     |    3     |   2   |   1    |    0     |
+| :---: | :------: | :---: | :-----: | :------: | :------: | :---: | :----: | :------: |
+| `ACR` | T1_CTRL  |   >   | T2_CTRL | SR_CTRL  |    >     |   >   | PBL_EN |  PAL_EN  |
+| `PCR` | CB2_CTRL |   >   |    >    | CB1_CTRL | CA2_CTRL |   >   |   >    | CA1_CTRL |
+| `IFR` |   IRQF   |  T1F  |   T2F   |   CB1F   |   CB2F   |  SRF  |  CA1F  |   CA2F   |
+| `IER` |   SET    |  T1E  |   T2E   |   CB1E   |   CB2E   |  SRE  |  CA1E  |   CA2E   |
 ```
 
 `IORA`
