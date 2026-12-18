@@ -142,5 +142,5 @@ As an example of how to use layers, we can set things up for future examples by 
     sta VKY_LAYER_CTRL_1
 ```
 
-```{include} bitmap.md
+```{include} includes/bitmap.md
 ```
