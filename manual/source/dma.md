@@ -102,7 +102,7 @@ A 2D Copy DMA Operation
 (ex:dma)=
 ### Using DMA to Fill a Bitmap
 
-In this example, we will use the 1D fill operation to set the bitmap shown on the screen to a set color. Note that the full example code includes the various setup operations for the bitmap mode and the graphics CLUTs, which are exactly the same as were used in the bitmap example (see {ref}`ex:bitmap`).
+In this example, we will use the 1D fill operation to set the bitmap shown on the screen to a set color. Note that the full example code includes the various setup operations for the bitmap mode and the graphics CLUTs, which are exactly the same as were used in the bitmap example (see {exref}`bitmap`).
 
 ```64tass
 DMA_CTRL = $DF00                ; DMA Control Register
