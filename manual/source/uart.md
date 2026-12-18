@@ -1,8 +1,8 @@
-# Serial and Wi-Fi Port
+# Serial and Wi-Fi port
 
 The F256 has a simple UART for serial communications. This UART can be used to provide an RS-232 serial connection (via an IDC header on the board compatible with IDC to DE-9 cables) or a Wi-Fi serial connection using an ESP8266 Feather adapter board. The UART is compatible with the standard 16750.
 
-```{table} UART Registers
+```{table} UART registers
 :name: tab:uart_reg
 :class: cell-spans
 
@@ -55,7 +55,7 @@ The F256 has a simple UART for serial communications. This UART can be used to p
    FIFOE
    : if set, the FIFOs are enabled. Otherwise, only a single character can be waiting to send or pending a read
 
-```{table} UART Data Length
+```{table} UART data length
 :name: tab:uart_data
 
 | LCR1 | LCR0 | Length |
@@ -66,7 +66,7 @@ The F256 has a simple UART for serial communications. This UART can be used to p
 | `1` | `1` | 8 |
 ```
 
-```{table} UART Stop Bits
+```{table} UART stop bits
 :name: tab:uart_stop
 
 | LCR2 | Stop Bits |
@@ -75,7 +75,7 @@ The F256 has a simple UART for serial communications. This UART can be used to p
 | `1` | 1.5 or 2 |
 ```
 
-```{table} UART Parity
+```{table} UART parity
 :name: tab:uart_parity
 
 | LCR5 | LCR4 | LCR3 | Parity |
@@ -87,7 +87,7 @@ The F256 has a simple UART for serial communications. This UART can be used to p
 | `1` | `1` | `1` | SPACE |
 ```
 
-```{table} UART RX FIFO Trigger
+```{table} UART RX FIFO trigger
 :name: tab:uart_rx_trig
 
 | FCR7 | FCR6 | Trigger Level (bytes) |
@@ -98,7 +98,7 @@ The F256 has a simple UART for serial communications. This UART can be used to p
 | `1` | `1` | 14 |
 ```
 
-```{table} UART Divisors
+```{table} UART divisors
 :name: tab:uart_divisors
 
 | BPS | Divisor |

@@ -40,6 +40,12 @@
 \renewcommand{\cftsecleader}{{\color{riverblue}\cftdotfill{\cftdotsep}}}
 \renewcommand{\cftsubsecleader}{{\color{riverblue}\cftdotfill{\cftdotsep}}}
 
+% Sentence-case list names; override polyglossia's definitions
+\gappto\captionsenglish{%
+  \renewcommand{\listfigurename}{List of figures}%
+  \renewcommand{\listtablename}{List of tables}%
+}
+
 % List of figures
 \setlength{\cftbeforeloftitleskip}{\cftbeforetoctitleskip}
 \renewcommand{\cftloftitlefont}{\cfttoctitlefont}
@@ -55,7 +61,7 @@
 \renewcommand{\cfttableader}{{\color{riverblue}\cftdotfill{\cftdotsep}}}
 
 % List of examples
-\newcommand{\listexamplename}{List of Examples}
+\newcommand{\listexamplename}{List of examples}
 \newlistof[chapter]{example}{loe}{\listexamplename}
 
 \setlength{\cftbeforeloetitleskip}{\cftbeforelottitleskip}

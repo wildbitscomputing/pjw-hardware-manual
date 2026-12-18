@@ -1,4 +1,4 @@
-# Memory Management
+# Memory management
 
 The F256 has 512 KB of system RAM which can be used for programs, data, and graphics. It also has 512 KB of read-only flash memory that can be used by whatever operating system is installed. Finally, the F256 comes with an expansion port and allows for 256KB of expansion RAM to be added. Now, the 65C02 CPU at the heart of the F256 has an address space of only 64 KB, so how can it access all this memory, not to mention the I/O devices on the system? The answer is paging. The F256 has a special memory management unit (MMU) that can swap banks of memory or I/O registers into and out of the memory space of the CPU.
 
@@ -20,12 +20,12 @@ This memory is divided up into "banks" of 8 KB each. The 16-bit address space of
 :name: fig:mmu_address_xlate
 :scale: 65%
 
-MMU Address Translation
+MMU address translation
 ```
 
 The F256's MMU supports up to four MLUTs, only one of which is active at any given moment. This allows programs to define four different memory layouts and switch between them quickly, without having to alter a MLUT on the fly.
 
-```{table} CPU Memory Banks
+```{table} CPU memory banks
 :name: tab:mem_banks
 
 | Bank | A[15..13] | Start | End |
@@ -42,7 +42,7 @@ The F256's MMU supports up to four MLUTs, only one of which is active at any giv
 
 Of the eight CPU memory banks, one is special. Bank 6 can be mapped to memory as the rest can, or it can be mapped to I/O registers, which are not memory mapped in the same way as RAM and flash. All I/O devices on the F256 therefore live within `$C000` through `$DFFF` on the CPU, but only if the MMU is set to map I/O to bank 6. There is quite a lot of I/O to access on the F256, so there are four different banks of I/O registers and memory that can be mapped to bank 6 (see {tableref}`io_banks`). Generally speaking, individual control registers for I/O are located in I/O bank 0, while larger I/O tables are stored in the other I/O banks:
 
-```{table} I/O Banks
+```{table} I/O banks
 :name: tab:io_banks
 
 | I/O Bank | Purpose |
@@ -55,7 +55,7 @@ Of the eight CPU memory banks, one is special. Bank 6 can be mapped to memory as
 
 The MMU is controlled through two main registers, which are always at locations `$0000` and `$0001` in the CPU's address space (see {tableref}`mmu_registers`). These registers allow programs to select an active MLUT, edit a MLUT, and control bank 6:
 
-```{table} MMU Registers
+```{table} MMU registers
 :name: tab:mmu_registers
 :class: cell-spans
 
@@ -106,7 +106,7 @@ l1: txa           ; First 6 banks will just be the first banks of RAM
 ```
 
 (sec:mmu_boot_config)=
-## MMU Boot Configuration
+## MMU boot configuration
 
 While the MMU registers allow the MMU to select one of four memory MLUTs to be used for address translation or to be edited, in fact the F256's MMU actually has eight MLUTs in two sets of four. At any given time, only one of those sets of four MLUTs is active. One set of MLUTs is the "boot from RAM" set, and the other is the "boot from flash" set. As the names imply, one set is meant to allow you to boot the F256 to run code you have loaded into RAM (useful for development and debugging), while the other is meant to be used to boot up an operating system you have loaded into flash memory (useful for just running programs and playing games).
 
@@ -116,7 +116,7 @@ When the F256 powers on, it initializes the MLUTs in two different ways. The "bo
 :name: fig:lut_choice
 :scale: 65%
 
-MMU Boot Configuration
+MMU boot configuration
 ```
 
 How the F256 decides which set of MLUTs to use depends upon the model. For the F256jr RevB, there is a jumper that can be used to choose between boot from flash or boot from RAM. For the F256jr RevA (the early prototype board) and the F256k, the choice is made through a command sent over the USB debug port.

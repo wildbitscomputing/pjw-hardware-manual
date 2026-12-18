@@ -8,19 +8,19 @@ The F256 provides three separate graphics engines, giving programs a choice in h
 
 - Sprites are small, square graphic elements that may be moved to any position on the screen. Sprites are typically used to represent game characters or very mobile UI elements. TinyVicky sprites may be 8, 16, 24, or 32 pixels on a side. There may be as many as 64 sprites active on the screen at once (without using special techniques).
 
-## Graphics Colors
+## Graphics colors
 
 The graphics modes use a color lookup system similar to text mode to determine colors. The pixel data for a tile, bitmap, or sprite is composed of bytes, where each byte specifies the color of that pixel. The byte serves as an index into a color lookup table where the red, green, and blue components of the desired color are stored (see {figref}`bitmap_colors`). As with text, the color components are bytes and specify an intensity from `0` (none of that primary color) to `255` (as much of that primary color as possible). Also, as with text, there is a fourth byte that is reserved for future use, meaning that each color takes up four bytes in the CLUT. In short, the byte order of a graphics CLUT entry is exactly the same as for a text CLUT.
 
 ```{figure} images/bitmaps.*
 :name: fig:bitmap_colors
 
-Bitmap Data to Pixels
+Bitmap data to pixels
 ```
 
 However, there is a key difference from text mode. In text mode, there are two colors (foreground and background), and each color is one out of sixteen possibilities. With graphics modes, there are 256 possibilities. So a CLUT with only 16 entries will not work. There are therefore separate CLUTs for graphics. TinyVicky provides for four separate graphics CLUTs with 256 entries. Each graphic object on the screen specifies which graphics CLUT it will use for its colors. These CLUTs may be found in I/O page 1 (see {tableref}`graph_cluts`).
 
-```{table} Graphics Color Lookup Tables
+```{table} Graphics color lookup tables
 :name: tab:graph_cluts
 
 | Address | R/W | Purpose |
@@ -32,7 +32,7 @@ However, there is a key difference from text mode. In text mode, there are two c
 ```
 
 (ex:gradient)=
-### A Simple Gradient
+### A simple gradient
 
 Let's set up a CLUT so that we have the colors for a gradient fill between red and blue. In this example, `pointer` is a two byte variable down in zero page, which will be used to point to the first byte of the CLUT entry the code is updating. The `Y` register is being used to point to the individual components of the entry.
 
@@ -85,7 +85,7 @@ lut_loop:   ldy #0              ; And start at the offset for blue
 lut_done:
 ```
 
-## Pixel Data
+## Pixel data
 
 All three graphics engines arrange their pixel data in the same manner. They all use rectangular raster images as a base, although the width and height of the rectangle can vary. The pixels are placed in memory in sequential order in left-to-right and top-to-bottom order. That is, the first pixel in the sequence is the upper-left pixel in the image. The next pixel is the pixel to the immediate right and so on. If the image size is *w* × *h*, the position of a pixel at (*x*, *y*) in the list is *y* × *w* + *x*.
 
@@ -93,7 +93,7 @@ All three graphics engines arrange their pixel data in the same manner. They all
 Pixel data for all graphics modes can be stored anywhere in the initial system RAM. That is, graphics data can be stored anywhere in the first 512KB of memory. The graphics engine cannot access graphics data in flash or the expansion memory.
 ```
 
-## Graphics Layers
+## Graphics layers
 
 Now, what happens if two sprites take up the same position or if a program displays a tile map and a bitmap together? How does TinyVicky determine what color to display at a given position? TinyVicky provides a flexible layering system with several layers. Elements in "near" layers (lower numbers) get displayed on top of elements in "far" layers (higher numbers). If a sprite in layer 0 says a pixel should be blue while a tile in layer 1 says it should be red, the pixel will be blue. Color `0`, however, is special. It is always the transparent "color". A pixel that is `0` in an element will be the color of whatever is behind it (or the global background color, if there is nothing behind it) see {tableref}`back_reg`.
 
@@ -102,12 +102,12 @@ TinyVicky provides for seven layers, but they are split up a bit. Three of the l
 ```{figure} images/Layers.*
 :name: fig:layers
 
-TinyVicky Graphic Layers
+TinyVicky graphic layers
 ```
 
 Bitmaps and tile maps are assigned to their layers using the layer control registers (see {tableref}`bm_tm_layers`). The three fields LAYER0, LAYER1, and LAYER2 in the layer registers are three bit values, which indicate which graphical element to assign to that layer (see {tableref}`bm_tm_layer_codes`).
 
-```{table} Bitmap and Tile Map Layer Registers
+```{table} Bitmap and tile map layer registers
 :name: tab:bm_tm_layers
 :class: cell-spans
 
@@ -117,7 +117,7 @@ Bitmaps and tile maps are assigned to their layers using the layer control regis
 | `$D003` | R/W | --- | > | > | > | > | LAYER2 | > | > |
 ```
 
-```{table} Bitmap and Tile Map Layer Codes
+```{table} Bitmap and tile map layer codes
 :name: tab:bm_tm_layer_codes
 
 | Code | Layer |
@@ -131,7 +131,7 @@ Bitmaps and tile maps are assigned to their layers using the layer control regis
 ```
 
 (ex:bitmap-layer)=
-### Put Bitmap 0 on Layer 0
+### Put bitmap 0 on layer 0
 
 As an example of how to use layers, we can set things up for future examples by putting bitmap 0 in the front layer (0), tile map 0 in the next layer (1), and bitmap 1 in the back layer (2).
 

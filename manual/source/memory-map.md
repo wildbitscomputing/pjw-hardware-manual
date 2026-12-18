@@ -1,6 +1,6 @@
-# Memory Maps
+# Memory maps
 
-```{table} System Memory Map for the F256
+```{table} System memory map for the F256
 :name: tab:sys_mem_map
 :class: cell-spans
 
@@ -16,7 +16,7 @@
 | `$1FFFFF` | ^^ |
 ```
 
-```{table} CPU Memory Map for the F256 (Banks 0--3)
+```{table} CPU memory map for the F256 (banks 0--3)
 :name: tab:cpu_mem_map
 :class: cell-spans
 
@@ -42,7 +42,7 @@
 | ^^ | `$7FFF` | ^^ |
 ```
 
-```{table} CPU Memory Map for the F256 (Banks 4--7)
+```{table} CPU memory map for the F256 (banks 4--7)
 :name: tab:cpu_mem_map_4_7
 :class: cell-spans
 
@@ -68,7 +68,7 @@
 ```
 
 ::::{container} page-refs
-```{table} Memory Map for I/O Page 1
+```{table} Memory map for I/O page 1
 :name: tab:map_io_1
 :class: cell-spans
 

@@ -1,10 +1,10 @@
-# System Control Registers
+# System control registers
 
-## The Buzzer and Status LEDs
+## The buzzer and status LEDs
 
 The F256 has several software-controllable LEDs. There are the SD card access LED and the power LED, but there are also two status LEDs on the board which may be controlled either manually or set to flash automatically. All the LEDs under "manual" control can be controlled by setting or clearing their relevant flags in the `SYS0` register (`$D6A0`) (see {tableref}`sys_ctrl_reg`). The power LED is controlled by PWR_LED. The SD card LED is controlled by SD_LED.
 
-```{table} System Control Registers
+```{table} System control registers
 :name: tab:sys_ctrl_reg
 :class: cell-spans
 
@@ -28,7 +28,7 @@ CAP_EN is only on the F256k. If set, it enables the RGB LED for the shift lock k
 Likewise, the F256k does not have a built-in buzzer, so BUZZ is ignored on the F256k. The SID_ST flag is also available on the F256k only. The same functionality is provided by jumpers on the F256jr board.
 ```
 
-```{table} LED Flash Rates
+```{table} LED flash rates
 :name: tab:led_rates
 
 | RATE1 | RATE0 | Rate |
@@ -39,11 +39,11 @@ Likewise, the F256k does not have a built-in buzzer, so BUZZ is ignored on the F
 | `1` | `1` | 0.2s |
 ```
 
-## Software Reset
+## Software reset
 
 A program can trigger a system reset. This can be done by writing the value `$DE` to `$D6A2` and the value `AD` to `$D6A3` to validate that a reset is really intended (see {tableref}`sys_reset`), setting the most significant bit (RESET) of `$D6A0`, and then clearing the RESET bit to actually trigger the reset.
 
-```{table} System Reset
+```{table} System reset
 :name: tab:sys_reset
 :class: cell-spans
 
@@ -53,11 +53,11 @@ A program can trigger a system reset. This can be done by writing the value `$DE
 | `$D6A3` | R/W | `RST1` | Set to `$AD` to enable software reset | > | > | > | > | > | > | > |
 ```
 
-## Random Numbers
+## Random numbers
 
 The F256 has a built-in pseudo-random number generator that produces 16-bit random numbers (see {tableref}`rng_reg`). To use the random number generator, a program just sets the enable flag and then reads the random numbers from `RNDL` and `RNDH` (`$D6A4` and `$D6A5`). The program can set the seed value to better randomize the numbers by storing a seed value in those same locations and then toggling SEED_LD (set to load the seed value then reclear).
 
-```{table} Random Number Generator
+```{table} Random number generator
 :name: tab:rng_reg
 :class: cell-spans
 
@@ -80,13 +80,13 @@ SEED_LD
 `RNDL` and `RNDH`
 : read 16-bit random numbers from these registers when the random number generator is enabled
 
-## Machine ID and Version Information
+## Machine ID and version information
 
 Nine registers are set aside to identify the machine, the version of the printed circuit board, and the version of the FPGA. See {tableref}`machine_id_ver` for the various registers. All the registers are read-only, and only the chip information will change over the course of the machine's life span. The machine ID contains a four-bit code that is common between all the Foenix machines (see {tableref}`machine_ids`).
 
 For the F256, the machine ID will be `$02`. For the F256k, the machine ID will be `$12`.
 
-```{table} Machine ID and Versions
+```{table} Machine ID and versions
 :name: tab:machine_id_ver
 :class: cell-spans
 

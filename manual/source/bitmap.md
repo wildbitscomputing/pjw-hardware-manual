@@ -3,7 +3,7 @@
 
 TinyVicky allows for three full screen bitmaps to be displayed at once. These bitmaps are either 320 × 200 or 320 × 240, depending on the value of the CLK_70 bit of the master control register. A bitmap's pixel data contains either 64,000 bytes, or 76,800 bytes of data. In both cases, the pixel data is arranged from left to right and top to bottom. The first 320 bytes are the pixels of the first line (with the first pixel being the left-most). The second 320 bytes are the second line, and so on. Additionally, the bitmaps can independently use any of the four graphics CLUTs to specify the colors for those indexes. TinyVicky provides registers for each bitmap set the CLUT and the address of the bitmap:
 
-```{table} Bitmap Registers
+```{table} Bitmap registers
 :name: tab:bm_registers
 :class: cell-spans
 
@@ -45,7 +45,7 @@ To set up and display a bitmap, the following things need to be done. The order 
 1. Set the bitmap's CLUT and ENABLE bit in its control register.
 
 (ex:bitmap)=
-### Display a Bitmap
+### Display a bitmap
 
 This example will build on the previous examples of setting up the CLUT and display a gradient on the screen. First, it needs to turn on the bitmap graphics:
 

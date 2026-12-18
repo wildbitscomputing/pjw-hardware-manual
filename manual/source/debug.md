@@ -1,4 +1,4 @@
-# Using the Debug Port
+# Using the debug port
 
 One of the ways to get software and data onto the F256 is through the USB debug port. The debug port uses a USB serial protocol to allow a host computer to issue commands to the F256. These commands allow the host computer to stop and start the CPU, write to memory, read from memory, erase the flash memory, and reprogram the flash memory. With this port, it is possible to load a program and its data directly into the F256's memory and start it running. It is also possible to examine the F256's memory to see what state a program has left it in.
 
@@ -13,7 +13,7 @@ Foenix Uploader Tool
 FoenixMgr
 : A script written in Python 3 which provides command line access on the host computer to the debug port. It supports files in Intel HEX, Motorola SREC, raw binary, PGX, and PGZ files. It should run on any computer or operating system that can run Python 3 and provide sufficient access to USB serial interfaces. It runs under Windows and Linux definitely and may be able to run under Mac OS X eventually.
 
-## Debug Protocol
+## Debug protocol
 
 The USB debug port is accessed over the USB Serial protocol. Data is sent from the host computer to the F256 using data packets, each one of which is a command. The general process is:
 
@@ -25,13 +25,13 @@ The USB debug port is accessed over the USB Serial protocol. Data is sent from t
 1. Host PC send the command to exit debug mode
 1. The F256 replies and sends a reset signal to the CPU
 
-### Command Packets
+### Command packets
 
 The commands sent from the host PC are in the form of command packets show in {tableref}`debug_cmd_packet`. The command codes themselves are listed in {tableref}`debug_commands`. The F256 will respond to each command packet with a response packet as shown in {tableref}`debug_resp_packet`. The size of a packet can vary depending on the command. Some commands and responses include no actual data payload bytes. Others will transfer actual data and will include however many bytes of payload are needed.
 
 Each command and response packet includes an LRC check byte, which is simply the exclusive or of all the bytes in the packet, except for the LRC value itself. This provides only rudimentary error checking, but the connection itself is generally pretty reliable, so more sophisticated error checking is really not needed.
 
-```{table} USB Debug Port Command Packet
+```{table} USB debug port command packet
 :name: tab:debug_cmd_packet
 
 | Offset | Size | Name |
@@ -62,11 +62,11 @@ Payload
 LRC check byte
 : This byte provides for simple error checking on the packet transmission.
 
-### Response Packets
+### Response packets
 
 Response packets follow the same general structure as a command packet (see {tableref}`debug_resp_packet`):
 
-```{table} USB Debug Port Reponse Packet
+```{table} USB debug port reponse packet
 :name: tab:debug_resp_packet
 
 | Offset | Size | Purpose |
@@ -89,7 +89,7 @@ Payload
 LRC check byte
 : This byte provides for simple error checking on the packet transmission.
 
-```{table} USB Debug Port Commands
+```{table} USB debug port commands
 :name: tab:debug_commands
 
 | Command | Purpose |
@@ -107,7 +107,7 @@ LRC check byte
 | `$FE` | Fetch the revision number of the debug interface |
 ```
 
-## Flash Sectors
+## Flash sectors
 
 Individual blocks or sectors of flash may be erased or programmed without affecting the rest of flash memory. This can be done through the commands `$12` to erase flash sectors and `$13` to program them from RAM. The packets for sectors are a little different from the others. The main difference is that third byte of the packet (ordinarily the high byte of the address) is the number of the sector to program, and addresses are limited to 16-bits. Each sector is a 4KB block, with 0 being the first 4KB of flash, 1 being the second 4KB of flash, and so on.
 

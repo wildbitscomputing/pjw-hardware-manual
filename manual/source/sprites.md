@@ -4,7 +4,7 @@ In addition to bitmaps and tiles, the F256 provides support for sprites, which a
 
 A program for the F256 can use up to 64 sprites, each one of which is controlled by a block of sprite control registers. The sprite control registers are in I/O page 0, and start at `$D900`. Each sprite takes up 8 bytes, so sprite 0 starts at `$D900`, sprite 1 starts at `$D908`, sprite 2 at `$D910`, and so on. The registers for each sprite are arranged within that block of 8 bytes as shown in {tableref}`sp_reg`.
 
-```{table} Sprite Registers for a Single Sprite
+```{table} Sprite registers for a single sprite
 :name: tab:sp_reg
 :class: cell-spans
 
@@ -43,7 +43,7 @@ X
 Y
 : the Y coordinate where the sprite will be displayed (corresponds to the sprite's upper-left corner)
 
-```{table} Sprite Sizes
+```{table} Sprite sizes
 :name: tab:sp_sizes
 :class: cell-spans
 
@@ -55,13 +55,13 @@ Y
 | `1` | `1` | 8 × 8 |
 ```
 
-## Sprite Layers and Display Priority
+## Sprite layers and display priority
 
 While a sprite can be assigned to any of four layers, this layer is only used for determining how the sprite interacts with bitmap or tile map graphics and not how sprites layer with each other. When sprites "collide," a built-in sprite priority order is used to determine which sprite determines a pixel's color. When two sprites are both trying to set the color of a pixel on the screen, the sprite with the lowest number is the one that determines the color. For example, if sprite 0 and sprite 5 are in the same location, it is sprite 0 that will display in the foreground. The sprite layers *cannot* be used to change this.
 
 The best practice for assigning sprites is to place the images that need to be on top in the first sprites and those that need to be in the back in the higher numbered sprites. Use the LAYER field for the sprites to control how the sprites layer with the tile maps and bitmaps.
 
-## Sprite Positioning
+## Sprite positioning
 
 The coordinate system for sprites is similar to that for bitmap graphics, but it is offset by 32 pixels in both the horizontal and vertical directions. There is a sort of margin area around the entire displayed screen that a sprite can be in and be either partially or completely hidden from view. The horizontal coordinate for a sprite ranges from 0 to 352. The vertical coordinate can range from 0 to 232 or 272, depending on the vertical resolution. For a sprite to have its top-left corner in the top-left of the screen, its position would need to be (32, 32). This coordinate system is the same for all sprites, regardless of their size. {figref}`sprite_positions` shows how the coordinate system is arranged.
 
@@ -69,11 +69,11 @@ The coordinate system for sprites is similar to that for bitmap graphics, but it
 :name: fig:sprite_positions
 :scale: 65%
 
-Sprite Positions
+Sprite positions
 ```
 
 (ex:display-sprite)=
-### Displaying a Sprite
+### Displaying a sprite
 
 In this example, we'll just put a ball on the screen. First, the program needs to set up TinyVicky to be in sprite mode with no border and a light purple background:
 

@@ -1,8 +1,8 @@
-# Keyboard and Mouse
+# Keyboard and mouse
 
 The F256 provides a single PS/2 port for use with either a keyboard or a mouse. This port is accessed through five registers, which provide very simple access to a PS/2 device. The F256 does not have a full PS/2 controller, but instead provides mostly raw access to the data stream. It does make some attempt to translate set 2 scan codes to ASCII character code, although raw scan codes may be read instead. See {tableref}`ps2_reg` for details.
 
-```{table} PS/2 Port Registers
+```{table} PS/2 port registers
 :name: tab:ps2_reg
 :class: cell-spans
 
@@ -45,17 +45,17 @@ KEMP
 MEMP
 : when `1`, the mouse input FIFO is empty
 
-## Mouse Support
+## Mouse support
 
 The F256 provides special support for a PS/2 mouse, including support for a hardware mouse pointer.
 
-### Mouse Pointer
+### Mouse pointer
 
 The F256 provides for a grayscale hardware mouse pointer. The pointer is a 16 × 16 grayscale image of 256 levels. Each pixel of the image is a single byte. The bitmap data is stored in the address range `$CC00`--`$CFFF`.
 
 The position of the mouse pointer is controlled in one of two ways. In the default approach (MODE = `0`), the system software will monitor mouse movements, determine the mouse position programmatically, and set the TinyVicky mouse position registers directly. In the legacy approach (MODE = `1`), the system software will receive the three byte PS/2 mouse data packet and set the TinyVicky mouse `PS2_BYTE` registers. In this legacy mode, TinyVicky will interpret the mouse packets and track the mouse position for the system. This approach is less work for the system software, but is less flexible.
 
-```{table} Mouse Pointer Registers
+```{table} Mouse pointer registers
 :name: tab:mouse_reg
 :class: cell-spans
 
@@ -93,7 +93,7 @@ Y
 : the third byte of the PS/2 mouse message packet. Only used if MODE is set (`1`).
 
 (sec:f256k_kbd)=
-## F256k Keyboard
+## F256k keyboard
 
 ```{note}
 this section pertains to the F256k only.
@@ -105,12 +105,12 @@ The F256k includes a second WDC65C22 VIA chip at `$DB00` on I/O page 0 (see {cha
 :name: fig:f256k_matrix
 :scale: 90%
 
-F256k Keyboard Matrix
+F256k keyboard matrix
 ```
 
 The F256k keyboard includes three indicator RGB LEDs that can be set under program control. The three LEDs are for power, media access (SD and IEC), and the shift lock indicator. Each LED has three single byte registers to set the red, green, and blue component intensities for the desired colors. See {tableref}`f256k_kbd_leds`.
 
-```{table} F256k Keyboard LEDs
+```{table} F256k keyboard LEDs
 :name: tab:f256k_kbd_leds
 :class: cell-spans
 

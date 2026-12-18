@@ -20,11 +20,11 @@ There are several differences with tile maps, however:
 
 - A tile map can be placed on any one of three display layers, where text mode is always on top.
 
-## Tile Maps
+## Tile maps
 
 There are three tile maps supported by TinyVicky, each of which has 12 bytes worth of registers (see {tableref}`tilemap_reg`). Tile map 0 starts at `$D200`. Tile map 1 starts at `$D20C`. Tile map 2 starts at `$D218`.
 
-```{table} Tile Map Registers
+```{table} Tile map registers
 :name: tab:tilemap_reg
 :class: cell-spans
 
@@ -81,7 +81,7 @@ CLUT
 
 This attribute system makes tiles very powerful. Effectively, a single tile map can display 1,024 completely unique shapes at one time by using all eight tile sets. Also, since the CLUT is set for each tile in the attributes, the number of tiles needed can be reduced by clever use of recoloring.
 
-```{table} A Tile Map Entry
+```{table} A tile map entry
 :name: tab:tile_bits
 :class: cell-spans
 
@@ -98,13 +98,13 @@ If the tile map uses tiles 16 pixels on a side, SSX[3..0] is used to specify the
 
 To make sure that scrolling will work properly, the tile map needs to be at least as big as the full screen (even if it is largely "empty"), and there should be blank columns to the left and the right and blank rows above and below. That is, it is best to leave an empty margin all the way around your working tile map.
 
-## Tile Sets
+## Tile sets
 
 Essentially, a tile set is just a bitmap, but of a smaller size and arranged in a specific pattern. A tile set can be either a linear arrangement of tiles or a square arrangement of tiles. In the linear arrangement, the image is one tile wide by 256 tiles high. So for 8 × 8 tiles, the tile set is 8 pixels wide by 2,048 pixels high. For 16 × 16 tiles, the tile set is 16 pixels wide by 4,096 pixels high. The tiles are arranged vertically, so the first 8 or 16 (depending on tile size) rows are tile 0, the second set of rows are tile 1, and so on. For the square arrangement, the tile set is either 128 pixels wide by 128 pixels high (for 8 × 8 tiles), or it is 256 pixels wide by 256 pixels high (for 16 × 16 tiles). In both cases, the tiles are laid out left to right and top to bottom in a grid that is 16 tiles wide by 16 tiles high (see {tableref}`tile_set_layout`).
 
 As with bitmaps and sprites, the pixels of the tiles are each an individual byte. The contents of the byte (`0` -- `255`) serving as an index into a color lookup table. The pixels are also laid out in left-to-right and top-to-bottom order, just as with bitmaps and individual sprites.
 
-```{table} Arrangement of Tiles in a Tile Set Image
+```{table} Arrangement of tiles in a tile set image
 :name: tab:tile_set_layout
 :class: cell-spans
 
@@ -130,7 +130,7 @@ As with bitmaps and sprites, the pixels of the tiles are each an individual byte
 
 TinyVicky supports eight separate tile sets. Each one has a single three byte address register, which provides the address to the tile set pixel data, and a configuration register (see {tableref}`tile_set_addr`). To use them, a program simply stores the address of the pixel data to use into the appropriate address register. The configuration register contains a single SQUARE flag, which indicates the layout of the tile set image. If SQUARE is set (`1`), the tile set image is square (128 × 128 pixels for 8 × 8 tiles or 256 × 256 pixels for 16 × 16 tiles). If SQUARE is clear (`0`), the tile set image is vertical (8 × 2,048 pixels for 8 × 8 tiles, or 16 × 4,096 pixels for 16 × 16 tiles).
 
-```{table} Tile Set 0--3 Registers
+```{table} Tile set 0--3 registers
 :name: tab:tile_set_addr
 :class: cell-spans
 
@@ -154,7 +154,7 @@ TinyVicky supports eight separate tile sets. Each one has a single three byte ad
 | `$D28F` | W | ^^ | --- | > | > | > | SQUARE | --- | > | > |
 ```
 
-```{table} Tile Set Registers 4--7
+```{table} Tile set registers 4--7
 :name: tab:tile_set_addr_4_7
 :class: cell-spans
 
@@ -179,7 +179,7 @@ TinyVicky supports eight separate tile sets. Each one has a single three byte ad
 ```
 
 (ex:simple-tile-map)=
-### A Simple Tile Map
+### A simple tile map
 
 ```64tass
             ;
