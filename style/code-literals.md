@@ -2,14 +2,14 @@
 
 Mark as code the following:
 
-- Hex and binary literals, wherever they appear: `0xD000`, `0x45`, `0001101`
+- Hex and binary literals, wherever they appear: `$D000`, `$45`, `0001101`
 
 - Values read from or written to hardware or memory: set (`1`), clear (`0`),
   color `4`, an intensity from `0` to `255`
 
 - Register names: `MMU_MEM_CTRL`, `SPI_DATA`
 
-- Expressions that compute a value: `0xD800 + 4 * 4`
+- Expressions that compute a value: `$D800 + 4 * 4`
 
 - Code in prose, including instructions, labels, symbols, etc: `lda`, `.byte`,
   `send_byte`, `$`
@@ -26,4 +26,4 @@ Leave as plain text:
   line numbers
 
 Mark the two ends of a range separately, so that `--` still becomes a dash:
-`` `0xC000`--`0xDFFF` ``, not `` `0xC000--0xDFFF` ``.
+`` `$C000`--`$DFFF` ``, not `` `$C000--$DFFF` ``.

@@ -13,7 +13,7 @@ The F256 includes a Western Design Center WDC65C22 versatile interface adapter o
 On the F256jr, the VIA is connected to header which is compatible with the keyboard header on the Commodore VIC-20 and C-64. This means that a Commodore compatible keyboard could be connected to the F256 and used for keyboard input with appropriate programming. The VIA also provides access to the two Atari-style joystick ports. The pins could also be used for general purpose I/O, although the voltage levels are for 3.3 volt logic instead of the 5 volt logic used in older 8-bit machines. The internal circuitry of the VIA's port A and port B I/O pins is shown in {figref}`via_pin`.
 
 ```{note}
-While the F256jr has a single VIA, the F256k has two VIA chips. The second VIA chip is located at `0xDB00`. The purpose of this second VIA is to manage the built-in keyboard of the F256k, while the first VIA is used solely for the joystick. On the F256jr, the single VIA handles either the joystick or the keyboard. See {secref}`f256k_kbd` in {chapref}`kbd-mouse` for a more complete description of the keyboard.
+While the F256jr has a single VIA, the F256k has two VIA chips. The second VIA chip is located at `$DB00`. The purpose of this second VIA is to manage the built-in keyboard of the F256k, while the first VIA is used solely for the joystick. On the F256jr, the single VIA handles either the joystick or the keyboard. See {secref}`f256k_kbd` in {chapref}`kbd-mouse` for a more complete description of the keyboard.
 ```
 
 A complete description of the VIA would be rather long, so this guide will merely list out the register addresses and provide a quick break-down on the register functions. For a complete description, please see the data sheet from Western Design Center. See {tableref}`via_reg` for a listing of all the VIA registers.
@@ -23,22 +23,22 @@ A complete description of the VIA would be rather long, so this guide will merel
 
 | Address | R/W | Name | Purpose |
 | :---: | :---: | :---: | --- |
-| `0xDC00` | R/W | `IORB` | Port B data |
-| `0xDC01` | R/W | `IORA` | Port A data |
-| `0xDC02` | R/W | `DDRB` | Port B Data Direction Register |
-| `0xDC03` | R/W | `DDRA` | Port A Data Direction Register |
-| `0xDC04` | R/W | `T1C_L` | Timer 1 Counter Low |
-| `0xDC05` | R/W | `T1C_H` | Timer 1 Counter High |
-| `0xDC06` | R/W | `T1L_L` | Timer 1 Latch Low |
-| `0xDC07` | R/W | `T1L_H` | Timer 1 Latch High |
-| `0xDC08` | R/W | `T2C_L` | Timer 2 Counter Low |
-| `0xDC09` | R/W | `T2C_H` | Timer 2 Counter High |
-| `0xDC0A` | R/W | `SDR` | Serial Data Register |
-| `0xDC0B` | R/W | `ACR` | Auxiliary Control Register |
-| `0xDC0C` | R/W | `PCR` | Peripheral Control Register |
-| `0xDC0D` | R/W | `IFR` | Interrupt Flag Register |
-| `0xDC0E` | R/W | `IER` | Interrupt Enable Register |
-| `0xDC0F` | R/W | `IORA2` | Port A data (no handshake) |
+| `$DC00` | R/W | `IORB` | Port B data |
+| `$DC01` | R/W | `IORA` | Port A data |
+| `$DC02` | R/W | `DDRB` | Port B Data Direction Register |
+| `$DC03` | R/W | `DDRA` | Port A Data Direction Register |
+| `$DC04` | R/W | `T1C_L` | Timer 1 Counter Low |
+| `$DC05` | R/W | `T1C_H` | Timer 1 Counter High |
+| `$DC06` | R/W | `T1L_L` | Timer 1 Latch Low |
+| `$DC07` | R/W | `T1L_H` | Timer 1 Latch High |
+| `$DC08` | R/W | `T2C_L` | Timer 2 Counter Low |
+| `$DC09` | R/W | `T2C_H` | Timer 2 Counter High |
+| `$DC0A` | R/W | `SDR` | Serial Data Register |
+| `$DC0B` | R/W | `ACR` | Auxiliary Control Register |
+| `$DC0C` | R/W | `PCR` | Peripheral Control Register |
+| `$DC0D` | R/W | `IFR` | Interrupt Flag Register |
+| `$DC0E` | R/W | `IER` | Interrupt Enable Register |
+| `$DC0F` | R/W | `IORA2` | Port A data (no handshake) |
 ```
 
 ```{table} VIA Control Registers

@@ -45,7 +45,7 @@ Each command and response packet includes an LRC check byte, which is simply the
 ```
 
 Command sync byte
-: This is always `0x55` and signals the start of a command packet
+: This is always `$55` and signals the start of a command packet
 
 Command byte
 : This byte specifies what command is being sent (see {tableref}`debug_commands`)
@@ -71,14 +71,14 @@ Response packets follow the same general structure as a command packet (see {tab
 
 | Offset | Size | Purpose |
 | :---: | :---: | --- |
-| 0 | 1 | Response sync byte (`0xAA`) |
+| 0 | 1 | Response sync byte (`$AA`) |
 | 1 | 2 | Status bytes |
 | 3 | *m* | Payload |
 | 3 + *m* | 1 | LRC check byte |
 ```
 
 Response sync byte
-: This is always `0xAA` and signals the start of a response packet
+: This is always `$AA` and signals the start of a response packet
 
 Status bytes
 : These two bytes contain the status codes for the success or failure of the command
@@ -94,22 +94,22 @@ LRC check byte
 
 | Command | Purpose |
 | :---: | --- |
-| `0x80` | Enter debug mode |
-| `0x81` | Exit debug mode (resets CPU) |
-| `0x00` | Read a block of data from the F256 to the host PC |
-| `0x01` | Write a block of data to RAM on the F256 |
-| `0x10` | Program flash memory from data in F256's RAM |
-| `0x11` | Erase flash memory |
-| `0x12` | Erase flash sector |
-| `0x13` | Program flash sector |
-| `0x90` | Set the MMU to boot in RAM (F256jr Rev A, or F256k only) |
-| `0x91` | Set the MMU to boot in flash (F256jr Rev A, or F256k only) |
-| `0xFE` | Fetch the revision number of the debug interface |
+| `$80` | Enter debug mode |
+| `$81` | Exit debug mode (resets CPU) |
+| `$00` | Read a block of data from the F256 to the host PC |
+| `$01` | Write a block of data to RAM on the F256 |
+| `$10` | Program flash memory from data in F256's RAM |
+| `$11` | Erase flash memory |
+| `$12` | Erase flash sector |
+| `$13` | Program flash sector |
+| `$90` | Set the MMU to boot in RAM (F256jr Rev A, or F256k only) |
+| `$91` | Set the MMU to boot in flash (F256jr Rev A, or F256k only) |
+| `$FE` | Fetch the revision number of the debug interface |
 ```
 
 ## Flash Sectors
 
-Individual blocks or sectors of flash may be erased or programmed without affecting the rest of flash memory. This can be done through the commands `0x12` to erase flash sectors and `0x13` to program them from RAM. The packets for sectors are a little different from the others. The main difference is that third byte of the packet (ordinarily the high byte of the address) is the number of the sector to program, and addresses are limited to 16-bits. Each sector is a 4KB block, with 0 being the first 4KB of flash, 1 being the second 4KB of flash, and so on.
+Individual blocks or sectors of flash may be erased or programmed without affecting the rest of flash memory. This can be done through the commands `$12` to erase flash sectors and `$13` to program them from RAM. The packets for sectors are a little different from the others. The main difference is that third byte of the packet (ordinarily the high byte of the address) is the number of the sector to program, and addresses are limited to 16-bits. Each sector is a 4KB block, with 0 being the first 4KB of flash, 1 being the second 4KB of flash, and so on.
 
 The flash of the F256 has a limitation that the smallest block of flash that can be erased is 8KB, so when erasing sectors, two sectors must be erased, not just one. And the sector pairs must be aligned to 8KB. So sector 0 and sector 1 would be erased together, but not sector 1 and sector 2 (although sectors 0 -- 3 would be fine).
 

@@ -7,8 +7,8 @@ TinyVicky includes an interface to the SD card port on F256. This interface prov
 
 | Address | R/W | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `0xDD00` | RW | SPI_BUSY | --- | > | > | > | > | SPI_CLK | CS_EN |
-| `0xDD01` | RW | `SPI_DATA` | > | > | > | > | > | > | > |
+| `$DD00` | RW | SPI_BUSY | --- | > | > | > | > | SPI_CLK | CS_EN |
+| `$DD01` | RW | `SPI_DATA` | > | > | > | > | > | > | > |
 ```
 
 CS_EN
