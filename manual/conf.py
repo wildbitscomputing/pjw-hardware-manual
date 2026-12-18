@@ -32,12 +32,8 @@ myst_enable_extensions = [
     "dollarmath",
 ]
 
-include_patterns = ["*.md"]  # top-level Markdown only
-exclude_patterns = [
-    # included by other chapters
-    "bitmap.md",
-    "io-page-0-tab.md",
-]
+# top-level Markdown only; `includes/` holds files included by other chapters
+include_patterns = ["*.md"]
 
 suppress_warnings = [
     "myst.header"  # don't warn if a header skips a level

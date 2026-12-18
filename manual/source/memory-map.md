@@ -64,7 +64,7 @@
 | ^^ | `$FFFF` | ^^ |
 ```
 
-```{include} io-page-0-tab.md
+```{include} includes/io-page-0-tab.md
 ```
 
 ::::{container} page-refs
