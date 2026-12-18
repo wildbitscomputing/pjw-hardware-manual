@@ -90,17 +90,23 @@ All the channels support attenuation or volume control. The PSG expresses the lo
 ### Tones
 
 Each of the three sound channels generates simple square waves. The frequency generated depends upon the system clock driving the chip and the number provided in the frequency register. The relationship is:
+
 ```{math}
 f = \frac{C}{32n}
 ```
+
 where *f* is the frequency produced, *C* is the system clock, and *n* is the number provided in the register. Expressed a different way, the value we need to produce a given frequency can be computed as:
+
 ```{math}
 n = \frac{C}{32f}
 ```
+
 For the F256 the system clock is 3.57 MHz, which means:
+
 ```{math}
 n = \frac{111,563}{f}
 ```
+
 So, let us say we want channel 1 to produce a concert A, which is 440Hz at maximum volume. The value we need to set for the frequency code is 111,320 / 440 = 253 or `$FE`. We can do that with this code:
 
 ```64tass
@@ -215,15 +221,19 @@ The frequency of the waveform is set by the bits {bits}`F[15:0]`. This number se
 ```{math}
 f_{\rm out} = \frac{FC}{16777216}
 ```
+
 where: *f*{sub}`out` is the output frequency, *F* is the number set in the registers, and *C* is the system clock driving the SIDs. For the F256, *C* is 1.022714 MHz, so the formula for the F256 is:
 
 ```{math}
 f_{\rm out} = \frac{F}{16.405}
 ```
+
 or:
+
 ```{math}
 F = 16.404f_{\rm out}
 ```
+
 For example: concert A, which is 440 Hz, would be: *F* = 16.405 × 440 ≈ 7218. So, to play a concert A, you would set the frequency to `7218`, or `$1C32`.
 
 Each of the three voices has a sound "envelope" which changes the volume of the sound during the duration of the note. There are four phases to the sound envelope: attack, decay, sustain, and release (ADSR). When the note first starts playing (that is, the GATE bit for the voice is set to `1`), it starts at the attack phase when the volume starts at zero and goes up to the current maximum volume (which is controlled by VOL3-0). How fast this happens is determined by the attack rate (ATK3-0 in the registers). Once the volume reaches the maximum, the volume goes down again to the sustain volume. This phase is called decay, and the speed at which the volume drops is determined by the DCY3-0 register values. Next, the envelope enters the sustain phase, where the volume is held steady at the sustain level (STN3-0). It stays here until the note is to stop playing (GATE is set to `0`). At this point, the envelope enters the release stage, where the volume drops back to zero at the release rate (RLS3-0).
