@@ -157,8 +157,9 @@ div.body span.example-number {
 div.body code.literal {
     background-color: color-mix(in srgb, var(--river-blue) 8%, white);
     border-radius: 3px;
-    padding: 0.1em 0.1em;
+    padding: 0 0.1em;
     margin: 0 0.1em;
+    font-weight: inherit;
 }
 
 /* Section references / Chapter titles in chapter references */
