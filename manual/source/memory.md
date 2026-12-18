@@ -28,7 +28,7 @@ The F256's MMU supports up to four MLUTs, only one of which is active at any giv
 ```{table} CPU memory banks
 :name: tab:mem_banks
 
-| Bank | A[15..13] | Start | End |
+| Bank | {bits}`A[15:13]` | Start | End |
 | :---: | :---: | :---: | :---: |
 | 0 | `000` | `$0000` | `$1FFF` |
 | 1 | `001` | `$2000` | `$3FFF` |

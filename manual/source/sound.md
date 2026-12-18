@@ -210,7 +210,7 @@ PW / 40.95 (expressed as a percent).
 | ^^ | 24 | W | MUTEV3 | HIGH | BAND | LOW | VOL3 | VOL2 | VOL1 | VOL0 |
 ```
 
-The frequency of the waveform is set by the bits `F[15..0]`. This number sets the actual frequency according the the formula:
+The frequency of the waveform is set by the bits {bits}`F[15:0]`. This number sets the actual frequency according the the formula:
 
 ```{math}
 f_{\rm out} = \frac{FC}{16777216}
