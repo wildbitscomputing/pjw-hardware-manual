@@ -63,13 +63,13 @@ X
 : horizontal scroll in tile widths
 
 SSX
-: horizontal scroll in pixels. How these bits are used varies with the size. If tiles are 16 pixels wide, then flags SSX[3..0] are used. If tiles are only 8 pixels wide, then only SSX[3..1] are used.
+: horizontal scroll in pixels. How these bits are used varies with the size. If tiles are 16 pixels wide, then flags {bits}`SSX[3:0]` are used. If tiles are only 8 pixels wide, then only {bits}`SSX[3:1]` are used.
 
 Y
 : vertical scroll in tile heights
 
 SSY
-: vertical scroll in pixels. How these bits are used varies with the size. If tiles are 16 pixels wide, then flags SSY[3..0] are used. If tiles are only 8 pixels wide, then only SSY[3..1] are used.
+: vertical scroll in pixels. How these bits are used varies with the size. If tiles are 16 pixels wide, then flags {bits}`SSY[3:0]` are used. If tiles are only 8 pixels wide, then only {bits}`SSY[3:1]` are used.
 
 One way tile maps get their flexibility is that, where text mode uses 8-bit bytes for the text matrix, a tile map uses 16-bit integers in memory. A tile map entry is divided up into two pieces: the first byte is the number of the tile to display in that position (much like the character code in text mode), but the upper byte contains attribute bits (see {tableref}`tile_bits`) and has two fields:
 
@@ -92,9 +92,9 @@ This attribute system makes tiles very powerful. Effectively, a single tile map 
 
 ### Scrolling
 
-Tile maps can scroll across the screen both horizontally and vertically. The position of the tile map on the screen is controlled through the registers at offsets 8, 9, and 10. The horizontal position is controlled by X, and SSX. The vertical position is controlled by Y, and SSY. The bits X and Y set the position in units of tiles. That is, the number in X[9..0] specifies how many complete tile columns the tile map is moved left. Likewise, Y[9..0] specifies how many tile rows the tile map is moved up. The SSX and SSY bits are used to specify how many rows of pixels within a tile the tile map is to move. SSX and SSY are therefore "smooth scroll" registers. They have a small trick to their use, however:
+Tile maps can scroll across the screen both horizontally and vertically. The position of the tile map on the screen is controlled through the registers at offsets 8, 9, and 10. The horizontal position is controlled by X, and SSX. The vertical position is controlled by Y, and SSY. The bits X and Y set the position in units of tiles. That is, the number in {bits}`X[9:0]` specifies how many complete tile columns the tile map is moved left. Likewise, {bits}`Y[9:0]` specifies how many tile rows the tile map is moved up. The SSX and SSY bits are used to specify how many rows of pixels within a tile the tile map is to move. SSX and SSY are therefore "smooth scroll" registers. They have a small trick to their use, however:
 
-If the tile map uses tiles 16 pixels on a side, SSX[3..0] is used to specify the number of pixels to shift the tile map left: from 0 to 15. If, on the other hand, the tile map uses tiles 8 pixels on a side, only SSX[3..1] are used to specify the number of pixels to move: from 0 to 7. Note that SSX[0] is not used at all in this case. The SSY bits work in exactly the same way for smooth scrolling in the vertical direction.
+If the tile map uses tiles 16 pixels on a side, {bits}`SSX[3:0]` is used to specify the number of pixels to shift the tile map left: from 0 to 15. If, on the other hand, the tile map uses tiles 8 pixels on a side, only {bits}`SSX[3:1]` are used to specify the number of pixels to move: from 0 to 7. Note that {bits}`SSX[0]` is not used at all in this case. The SSY bits work in exactly the same way for smooth scrolling in the vertical direction.
 
 To make sure that scrolling will work properly, the tile map needs to be at least as big as the full screen (even if it is largely "empty"), and there should be blank columns to the left and the right and blank rows above and below. That is, it is best to leave an empty margin all the way around your working tile map.
 

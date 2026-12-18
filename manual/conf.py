@@ -19,6 +19,7 @@ extensions = [
     "table_align",  # left-aligned tables
     "example_numbering",
     "object_refs",
+    "bit_fields",
     "list_of_figures",
     "list_of_tables",
     "list_of_examples",
