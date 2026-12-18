@@ -90,8 +90,7 @@ def get_chapter_item_list(
     entries = nodes.bullet_list(classes=["toc-items-list"])
 
     for item_id, number in numbered_items.items():
-        # a table's caption, or an example section's title
-        title = next(element_ids[item_id].findall(nodes.title))
+        title = next(element_ids[item_id].findall(is_item_title))
 
         number_text = nodes.inline(
             rawsource="",
@@ -108,6 +107,12 @@ def get_chapter_item_list(
         entries += nodes.list_item("", nodes.paragraph("", "", entry))
 
     return entries
+
+
+def is_item_title(node: nodes.Node) -> bool:
+    # a table's caption and an example section's title are `nodes.title`;
+    # a figure's caption is `nodes.caption`
+    return isinstance(node, (nodes.title, nodes.caption))
 
 
 def add_list_directive(

@@ -19,6 +19,7 @@ extensions = [
     "table_align",  # left-aligned tables
     "example_numbering",
     "object_refs",
+    "list_of_figures",
     "list_of_tables",
     "list_of_examples",
     "tass_lexer",
@@ -109,11 +110,15 @@ latex_elements = {
             *(rf"\input{{{p.name}}}" for p in latex_partials),
         ]
     ),
-    # Custom ToC followed by the lists of tables and examples
+    # Custom ToC followed by the lists of figures, tables and examples
     "tableofcontents": r"""
 \begingroup
   \parskip 0pt
   \tableofcontents
+  \cleardoublepage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\listfigurename}
+  \listoffigures
   \cleardoublepage
   \phantomsection
   \addcontentsline{toc}{chapter}{\listtablename}

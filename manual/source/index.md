@@ -6,6 +6,7 @@
 ---
 maxdepth: 2
 ---
+figures
 tables
 examples
 ```

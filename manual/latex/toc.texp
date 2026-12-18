@@ -40,6 +40,13 @@
 \renewcommand{\cftsecleader}{{\color{riverblue}\cftdotfill{\cftdotsep}}}
 \renewcommand{\cftsubsecleader}{{\color{riverblue}\cftdotfill{\cftdotsep}}}
 
+% List of figures
+\setlength{\cftbeforeloftitleskip}{\cftbeforetoctitleskip}
+\renewcommand{\cftloftitlefont}{\cfttoctitlefont}
+\renewcommand{\cftafterloftitle}{\cftaftertoctitle}
+\setlength{\cftfignumwidth}{3em}
+\renewcommand{\cftfigleader}{{\color{riverblue}\cftdotfill{\cftdotsep}}}
+
 % List of tables
 \setlength{\cftbeforelottitleskip}{\cftbeforetoctitleskip}
 \renewcommand{\cftlottitlefont}{\cfttoctitlefont}
