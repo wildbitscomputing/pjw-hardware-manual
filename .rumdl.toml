@@ -9,6 +9,9 @@ disable = [
 [emphasis-style]
 style = "asterisk"
 
+[ol-prefix]
+style = "ordered"
+
 [per-file-ignores]
 # similarly to MD058, rumdl errorneously treats directive fences (e.g. `::::{container}`) as prose
 "manual/source/memory-map.md" = ["blanks-around-fences"]

@@ -18,12 +18,12 @@ FoenixMgr
 The USB debug port is accessed over the USB Serial protocol. Data is sent from the host computer to the F256 using data packets, each one of which is a command. The general process is:
 
 1. Host PC sends the command to enter debug mode
-1. The F256 replies
-1. Host PC sends a command packet
-1. The F256 replies
-1. The host repeats from step 3 until finished
-1. Host PC send the command to exit debug mode
-1. The F256 replies and sends a reset signal to the CPU
+2. The F256 replies
+3. Host PC sends a command packet
+4. The F256 replies
+5. The host repeats from step 3 until finished
+6. Host PC send the command to exit debug mode
+7. The F256 replies and sends a reset signal to the CPU
 
 ### Command packets
 
