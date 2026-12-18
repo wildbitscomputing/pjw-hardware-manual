@@ -8,7 +8,7 @@ There are two models of F256 available: the F256jr, and the F256k. The F256jr is
 
 Several of chapters in this manual include example assembly code to show how the various features of the F256 work. While the code included in the text should be executable, the complete examples can be found on the Github repository that hosts the manual itself. Most of the examples are able to run on their own, but a few of them expect there to be some sort of operating system providing text display routines compatible with the old Commodore kernel. The examples were all written on a machine using OpenKERNAL, which was written for the F256, but really anything that provides the `CINT` and `CHROUT` calls should work fine. Of course, the examples could be tweaked without too much trouble to run on essentially any operating system.
 
-### A Note on Notation
+### A note on notation
 
 Important side notes are called out with a black bar in the margin. These notes generally call out key differences between the different versions of the F256 and may have some important considerations for programs targeting multiple platforms.
 
@@ -31,9 +31,9 @@ Example code in this manual is presented as assembly language. While the code is
     sta $0802           ; Store $12 to $0802
 ```
 
-## About the Machine
+## About the machine
 
-### F256jr Ports
+### F256jr ports
 
 The connectors of the back of the F256jr from left to right are (see {figref}`rear`):
 
@@ -53,7 +53,7 @@ IEC Serial Port
 :name: fig:rear
 :scale: 75%
 
-F256jr Rear Connectors
+F256jr rear connectors
 ```
 
 The top of the F256jr board has several connectors and other features that should be explained (see {figref}`top`):
@@ -107,10 +107,10 @@ Headphone Out
 :name: fig:top
 :scale: 55%
 
-F256jr Top View
+F256jr top view
 ```
 
-### F256k Ports
+### F256k ports
 
 The connectors of the back of the F256k from left to right are (see {figref}`rear_k`):
 
@@ -145,7 +145,7 @@ Audio Line Out
 :name: fig:rear_k
 :scale: 75%
 
-F256k Rear Connectors
+F256k rear connectors
 ```
 
 The top of the F256k board contains a few connectors and jumpers (see {figref}`top_k`). Note that, for the F256k, the JTAG port and DIP switches that are on top of the F256jr board are on the bottom side of the F256k, and they are accessible without removing the board from the case.
@@ -172,10 +172,10 @@ Atari Style Joysticks
 :name: fig:top_k
 :scale: 55%
 
-F256k Top View
+F256k top view
 ```
 
-### System Architecture
+### System architecture
 
 For being so small, the F256 has a lot of components to it, so it is worth mapping out the over all structure of the computer. One of the main things to note is that most of what makes the F256 the F256 is the FPGA TinyVicky. TinyVicky provides the MMU, the various text and graphics engines, most of the I/O devices, controllers for the sound chips, and the controller for the 512KB of SRAM. The CPU, VIA, RTC, flash memory, and expansion RAM are separate from TinyVicky, although TinyVicky is still responsible for translating CPU addresses to the appropriate chip selection logic and bank selection. One of the most important aspects of this architecture is that, while the first 512KB of SRAM is accessible to both the CPU and TinyVicky, TinyVicky cannot access the data in the flash or in any expansion RAM.
 
@@ -183,12 +183,12 @@ For being so small, the F256 has a lot of components to it, so it is worth mappi
 :name: fig:arch
 :scale: 55%
 
-F256jr Internal Architecture
+F256jr internal architecture
 ```
 
 ```{figure} images/f256k_layout.*
 :name: fig:f256k_arch
 :scale: 55%
 
-F256k Internal Architecture
+F256k internal architecture
 ```

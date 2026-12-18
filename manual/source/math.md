@@ -1,8 +1,8 @@
-# Integer Math Coprocessor
+# Integer math coprocessor
 
 The F256 includes a built-in math coprocessor for integer math. This coprocessor provides fast 16-bit unsigned multiplication and division. As well as a 32-bit adder. The use of this coprocessor is straightforward: both operands are written to the appropriate registers and then the result is read for the corresponding answer register. The math units are completely separate blocks using separate registers, so they function independently of each other.
 
-```{table} Unsigned Multiplication Registers
+```{table} Unsigned multiplication registers
 :name: tab:math_mult_reg
 
 | Address | R/W | Name | Data |
@@ -17,7 +17,7 @@ The F256 includes a built-in math coprocessor for integer math. This coprocessor
 | `$DE13` | R | `MULU_HH` | *A* × *B* (unsigned) byte 3 |
 ```
 
-```{table} Unsigned Division Registers
+```{table} Unsigned division registers
 :name: tab:math_div_reg
 
 | Address | R/W | Name | Data |
@@ -32,7 +32,7 @@ The F256 includes a built-in math coprocessor for integer math. This coprocessor
 | `$DE17` | R | `REMU_HH` | Remainder of NUM / DEN (unsigned) low byte |
 ```
 
-```{table} Unsigned 32-bit Addition Registers
+```{table} Unsigned 32-bit addition registers
 :name: tab:math_add_reg
 
 | Address | R/W | Name | Data |

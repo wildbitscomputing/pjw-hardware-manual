@@ -3,7 +3,7 @@
 An example is a section with an `ex:<name>` label, e.g.
 
     (ex:bitmap)=
-    ### Display a Bitmap
+    ### Display a bitmap
 
 Like tables, examples are numbered per chapter, e.g. "Example 2.1"
 """

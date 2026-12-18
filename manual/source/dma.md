@@ -1,16 +1,16 @@
-# Direct Memory Access
+# Direct memory access
 
 The DMA engine can either write a specific byte to RAM or copy a set of bytes from one location in RAM to another. The DMA engine can also treat memory as being arranged either linearly (that is, as a certain number of consecutive locations) or as a rectangle (the data is a rectangular area of an image).
 
-## Linear Data
+## Linear data
 
 Linear data (or "1D", if you prefer) is just a single block of sequential memory locations. When filling or copying data linearly, you need a destination address (and a source address if copying), and a count of bytes to copy. That is really all there is to it.
 
-## Rectangular Data
+## Rectangular data
 
 Rectangular data (or "2D") is a bit more complicated and is meant to be working with image data. With a bitmap, the pixel bytes are arranged in memory left to right and top to bottom. If the image starts at address *a* and is *w* pixels wide, then the pixel at (*x*, *y*) can be found at location *a* + *y* × *w* + *x*. Rectangular fills and copies are meant to work on data that is arranged in this fashion. In this case, you can use DMA to fill or copy a rectangular area within that image. As with linear fills and copies, you will need a destination address (and source address if doing a copy), but instead of a count of bytes you need the width and height of the rectangular areas affected. But you need one other thing, too. You need to tell the DMA the geometry of the over-all image... you need to tell it the width of the image containing the rectangular areas. This is called the "stride" and effectively tells the DMA how many pixels to skip between lines when it finishes one line of the rectangle before getting to the next line.
 
-```{table} DMA Registers (Part 1)
+```{table} DMA registers (part 1)
 :name: tab:dma_reg
 :class: cell-spans
 
@@ -27,7 +27,7 @@ Rectangular data (or "2D") is a bit more complicated and is meant to be working 
 | `$DF0A` | R/W | --- | > | > | > | > | DA18 | DA17 | DA16 |
 ```
 
-```{table} DMA Registers (Part 2)
+```{table} DMA registers (part 2)
 :name: tab:dma_reg_2
 :class: cell-spans
 
@@ -96,11 +96,11 @@ For 2D fill operations, only the destination stride (SD) is needed. The destinat
 :name: fig:dma_2d
 :scale: 75%
 
-A 2D Copy DMA Operation
+A 2D copy DMA operation
 ```
 
 (ex:dma)=
-### Using DMA to Fill a Bitmap
+### Using DMA to fill a bitmap
 
 In this example, we will use the 1D fill operation to set the bitmap shown on the screen to a set color. Note that the full example code includes the various setup operations for the bitmap mode and the graphics CLUTs, which are exactly the same as were used in the bitmap example (see {exref}`bitmap`).
 
@@ -178,7 +178,7 @@ wait_dma:   lda DMA_STATUS      ; Wait until DMA is not busy
 ```
 
 (ex:dma_2d)=
-### Using DMA to Fill a Rectangle
+### Using DMA to fill a rectangle
 
 We can extend our 1D DMA example to draw a 2D rectangle at a given coordinate on the screen. In this example, we will calculate the starting address based on coordinates using the assembler's built-in math functions for constants. In general, a program will need to calculate these values at runtime and could use the built-in integer math coprocessor.
 

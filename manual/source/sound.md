@@ -14,7 +14,7 @@ The CODEC commands are based around a number of registers. Each command is reall
 
 The registers for the CODEC on the F256 are shown in {tableref}`codec_registers`.
 
-```{table} CODEC Control Registers
+```{table} CODEC control registers
 :name: tab:codec_registers
 :class: cell-spans
 
@@ -51,7 +51,7 @@ The F256 has support for dual SN76489 (PSG) sound chips, emulated in the FPGA. T
 
 Access to each PSG is through a single memory address, but that single address allows the CPU to write a value to eight different internal registers. For each tone generator, there is a ten bit frequency (which takes two bytes to set), and a four bit "attenuation" or volume level. For the noise generator, there is a noise control register and a noise attenuation register.
 
-```{table} SN76489 Channel Registers
+```{table} SN76489 channel registers
 :name: tab:psg_registers
 
 | R2 | R1 | R0 | Channel | Purpose |
@@ -68,7 +68,7 @@ Access to each PSG is through a single memory address, but that single address a
 
 There are four basic formats of bytes that can be written to the port, as shown in {tableref}`psg_commands`.
 
-```{table} SN76489 Command Formats
+```{table} SN76489 command formats
 :name: tab:psg_commands
 
 | D7 | D6 | D5 | D4 | D3 | D2 | D1 | D0 | Purpose |
@@ -129,7 +129,7 @@ To turn it off later, we just need to write:
 
 Noise works differently from tones, since it is random. The noise generator on the PSG can produce two styles of noise determined by the FB bit: white noise (FB = `1`), and periodic (FB = `0`). The noise has a sort of frequency, based on either the system clock or the current output of tone 3. This frequency is set using the F1 and F0 bits:
 
-```{table} SN76489 Noise Frequencies
+```{table} SN76489 noise frequencies
 :name: tab:psg_noise_freq
 
 | F1 | F0 | Frequency |
@@ -169,7 +169,7 @@ The SID chip provides three independent voices (so it can play three notes at on
 The type of wave form produced by a voice is controlled by the NOISE, PULSE, SAW, and TRI bits. If NOISE is set to `1`, the output is random noise. If PULSE is set, a square wave is produced. If SAW is set, a saw tooth wave is produced. If TRI is set, the voice produces a triangle wave. If PULSE is set, the duty cycle of the square wave (or pulse width, if you prefer) is set by the PW bits according to the formula
 PW / 40.95 (expressed as a percent).
 
-```{table} SID V1 and V2 Registers
+```{table} SID V1 and V2 registers
 :name: tab:sid_registers
 :class: cell-spans
 
@@ -191,7 +191,7 @@ PW / 40.95 (expressed as a percent).
 | ^^ | 13 | W | STN3 | STN2 | STN1 | STN0 | RLS3 | RLS2 | RLS1 | RLS0 |
 ```
 
-```{table} SID V3 and Miscellaneous Registers
+```{table} SID V3 and miscellaneous registers
 :name: tab:sid_registers_v3_global
 :class: cell-spans
 
@@ -236,7 +236,7 @@ While the different voices are independent, they can be set to alter one another
 - Voice 2 → Voice 3
 - Voice 3 → Voice 1
 
-### Ring Modulation
+### Ring modulation
 
 If a voice's RING bit is set and the voice is set to use the triangle wave form (TRI is set), then the triangle wave will be replaced by the combination of the two voice's frequencies. So if the RING bit of voice 1 is set, the result will be the ring modulation of voice 1 and voice 3. Ring modulation tends to produce harmonics and overtones and can be used for bell like sounds.
 
@@ -260,7 +260,7 @@ The F256k includes a physical OPL3 sound chip, specifically the Yamaha YMF262 so
 
 The OPL3 provides many registers or ports for setting the various parameters. These ports are arranged in an address space of 9 bits (`$000`--`$1FF`). To access these ports, the CPU must first write the address of the port desired into one of two address registers. It then must write the data to be written to that port into the data register. To maintain compatibility with older versions of the Yamaha FM synthesizer chips, these ports are accessed through two different sets of address registers. For ports `$000` through `$0FF`, the first address register is used. For ports `$100` through `$1FF`, the second address register is used. See {tableref}`opl3_registers`.
 
-```{table} OPL3 Registers
+```{table} OPL3 registers
 :name: tab:opl3_registers
 
 | Address | R/W | Purpose |

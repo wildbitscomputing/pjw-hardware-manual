@@ -18,7 +18,7 @@ While the F256jr has a single VIA, the F256k has two VIA chips. The second VIA c
 
 A complete description of the VIA would be rather long, so this guide will merely list out the register addresses and provide a quick break-down on the register functions. For a complete description, please see the data sheet from Western Design Center. See {tableref}`via_reg` for a listing of all the VIA registers.
 
-```{table} VIA Registers
+```{table} VIA registers
 :name: tab:via_reg
 
 | Address | R/W | Name | Purpose |
@@ -41,7 +41,7 @@ A complete description of the VIA would be rather long, so this guide will merel
 | `$DC0F` | R/W | `IORA2` | Port A data (no handshake) |
 ```
 
-```{table} VIA Control Registers
+```{table} VIA control registers
 :name: tab:via_ctrl_reg
 :class: cell-spans
 
@@ -96,5 +96,5 @@ A complete description of the VIA would be rather long, so this guide will merel
 :name: fig:via_pin
 :scale: 65%
 
-VIA Pin Internal Circuitry
+VIA pin internal circuitry
 ```

@@ -2,7 +2,7 @@
 html_only: true  # examples in the PDF are listed through LaTeX
 ---
 
-# List of Examples
+# List of examples
 
 ```{list-of-examples}
 ```

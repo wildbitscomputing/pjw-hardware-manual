@@ -25,7 +25,7 @@ renders the canonical reference form as one link:
 | Table   | `{tableref}` | `` {tableref}`mmu_registers` ``   | Table 2.4                                 |
 | Figure  | `{figref}`   | `` {figref}`mmu_address_xlate` `` | Figure 2.1                                |
 | Example | `{exref}`    | `` {exref}`bitmap` ``             | Example 4.3                               |
-| Section | `{secref}`   | `` {secref}`gamma` ``             | *Gamma Correction*                        |
+| Section | `{secref}`   | `` {secref}`gamma` ``             | *Gamma correction*                        |
 
 - Use the same syntax when listing several elements of the same kind:
   `` {tableref}`a`, {tableref}`b` and {tableref}`c` ``

@@ -1,4 +1,4 @@
-# F256jr I/O Connectors and Jumpers
+# F256jr I/O connectors and jumpers
 
 ```{note}
 This chapter describes the various jumpers and connectors on the F256jr board and is not relevant to the F256k.
@@ -8,7 +8,7 @@ This chapter describes the various jumpers and connectors on the F256jr board an
 
 The F256jr has several connectors on its board for I/O devices beyond the standard connections on the back. Some of these connectors are the only way to access that particular I/O device, but some are auxiliary connectors that provide alternate forms of access. All are IDC header pins. The diagrams that follow show the pin assignments for these connectors. In these diagrams, the views are top-down onto the board, with the board arranged so that the main connectors are towards the top and the power connector is towards the bottom.
 
-### Game Connectors
+### Game connectors
 
 There are two connectors for game controllers. There are two connectors for Atari style joysticks ({figref}`port_joy`). And two for NES or Super NES gamepads ({figref}`port_nes`).
 
@@ -20,17 +20,17 @@ For the NES and SNES style gamepads, an adapter box will be needed to provide th
 :name: fig:port_joy
 :scale: 65%
 
-Joystick Port Pinouts
+Joystick port pinouts
 ```
 
 ```{figure} images/f256_port_nes.*
 :name: fig:port_nes
 :scale: 65%
 
-NES/SNES Gamepad Port Pinouts
+NES/SNES gamepad port pinouts
 ```
 
-### PS/2 Port
+### PS/2 port
 
 An internal connector is included for the PS/2 mouse and keyboard port ({figref}`port_ps2`). This connector just provides an alternate way of accessing the PS/2 signals. It could be useful in building an integrated case for the F256jr that includes a PS/2 keyboard.
 
@@ -38,7 +38,7 @@ An internal connector is included for the PS/2 mouse and keyboard port ({figref}
 :name: fig:port_ps2
 :scale: 65%
 
-Auxiliary PS/2 Pinouts
+Auxiliary PS/2 pinouts
 ```
 
 ### UART
@@ -49,12 +49,12 @@ This connector provides access to the serial in and out signals for the F256jr's
 :name: fig:port_uart
 :scale: 65%
 
-UART Pinouts
+UART pinouts
 ```
 
 An ESP32 Feather board can be installed on the F256jr to provide access to Wi-Fi, but using this board will take over the supplied UART. Therefore, the F256jr can provide either an RS-232 serial port or access to Wi-Fi, but not both at the same time. A jumper on the board selects which is active.
 
-### USB Debug Port
+### USB debug port
 
 While there is a USB Mini-B connector ({figref}`port_usb`) on the port to access the USB debug interface, there is an IDC header connector on the board to provide access to this for the case USB connector, if desired. This is not compatible with all USB case connectors, as many of them are dual connectors and require pins for two USB ports. It should be compatible with cases with single connectors or with panel mounted USB cables.
 
@@ -62,10 +62,10 @@ While there is a USB Mini-B connector ({figref}`port_usb`) on the port to access
 :name: fig:port_usb
 :scale: 65%
 
-USB Debug Pinouts
+USB debug pinouts
 ```
 
-### Case Connectors
+### Case connectors
 
 There are two connectors for the usual PC case connections. There is one for the headphone jack ({figref}`port_audio`), and one for the various buttons, LEDs, and case speaker ({figref}`port_case`): power, reset, hard drive/SD card activity. Note that while the speaker and buttons are not polarized, the power LED and hard-drive activity LED are and must be wired in the correct orientation.
 
@@ -73,14 +73,14 @@ There are two connectors for the usual PC case connections. There is one for the
 :name: fig:port_audio
 :scale: 65%
 
-Case Audio Pinouts
+Case audio pinouts
 ```
 
 ```{figure} images/f256_port_case.*
 :name: fig:port_case
 :scale: 65%
 
-Case Button and LED Pinouts
+Case button and LED pinouts
 ```
 
 Not shown is a small secondary connector for an SPST switch for power (the connector is located at the front-right corner of the F256jr RevB board). This connector provides an alternative to the usual case power push button. The two buttons cannot be used together. Either the case push button shown in {figref}`port_case` is used, or the other SPST switch is used, but not both.
@@ -89,7 +89,7 @@ Not shown is a small secondary connector for an SPST switch for power (the conne
 
 There are several IDC header pins with jumpers to configure various options on the F256jr. All the jumper headers are three pin headers, where the center pin is the common. The header is used to select the appropriate routing of a signal or voltage level. So the jumper is always used to connect the center common pin to either the left or right pins (or the top or bottom, depending on the orientation of the header).
 
-### SID Jumpers
+### SID jumpers
 
 The SID chips have two sets of jumpers each. The first pair are the voltage selection jumpers. They can be used to select the appropriate voltage for the SID chip: 12 volts for the original 6581, and 9 volts for the later 8580 (see {figref}`jmp_sid_voltage`). If you are using a modern replacement, check the instructions as to which voltage to use: some replacements work with either voltage.
 
@@ -97,7 +97,7 @@ The SID chips have two sets of jumpers each. The first pair are the voltage sele
 :name: fig:jmp_sid_voltage
 :scale: 65%
 
-SID Voltage Jumper
+SID voltage jumper
 ```
 
 The second pair of SID jumpers are the channel selectors (see {figref}`jmp_sid_channel`). These jumpers select the source of the left and right channels for the CODEC. With each one, you can select either the right or the left SID as an input to the CODEC for that stereo channel. If a F256jr is using both SIDs, the left channel should select the left SID, and the right channel select the right SID. But if only a single SID is used, both channels can be set to that SID. For instance, if the SID is in the left socket, both left and right channels can select the left SID as the source to get a balanced monaural sound.
@@ -106,10 +106,10 @@ The second pair of SID jumpers are the channel selectors (see {figref}`jmp_sid_c
 :name: fig:jmp_sid_channel
 :scale: 65%
 
-SID Stereo Channel Source Jumper
+SID stereo channel source jumper
 ```
 
-### Boot Source
+### Boot source
 
 There is a jumper to select boot source (see {figref}`jmp_boot`). With the jumper in the left position, the F256jr will boot off the flash, using the last 8KB bank of flash memory as the last 8KB of CPU address space. With the jumper in the right position, the F256jr will boot using RAM. See {secref}`mmu_boot_config` in {chapref}`memory` for a more complete description of boot sources.
 
@@ -117,10 +117,10 @@ There is a jumper to select boot source (see {figref}`jmp_boot`). With the jumpe
 :name: fig:jmp_boot
 :scale: 65%
 
-Boot Source Jumper
+Boot source jumper
 ```
 
-### UART Configuration
+### UART configuration
 
 There are two headers for selecting how the UART is used---selecting between the serial port or the ESP32 Wi-Fi module (see {figref}`jmp_uart`). One jumper controls the routing of the TxD line, while the other controls the routing of the RxD line. With the jumper positioned across the "back" pair of pins, the signal is routed to the Wi-Fi module. With the jumper positioned across the "front" pair of pins, the signal is routed to the DE-9 port connected to the UART connector. Note that both the TxD and RxD jumpers should be in the same relative position so that they both use the same device.
 
@@ -128,5 +128,5 @@ There are two headers for selecting how the UART is used---selecting between the
 :name: fig:jmp_uart
 :scale: 65%
 
-UART Device Jumpers
+UART device jumpers
 ```

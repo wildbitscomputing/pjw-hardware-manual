@@ -1,7 +1,7 @@
 ::::{container} page-refs
 ```{tabularcolumns} |l|l|T|T|
 ```
-:::{table} I/O Page 0 Addresses (`$C000`--`$D67F`)
+:::{table} I/O page 0 addresses (`$C000`--`$D67F`)
 :name: tab:io_page_0
 :class: cell-spans
 
@@ -33,7 +33,7 @@
 ::::{container} page-refs
 ```{tabularcolumns} |l|l|T|T|
 ```
-:::{table} I/O Page 0 Addresses (`$D680`--`$DF13`)
+:::{table} I/O page 0 addresses (`$D680`--`$DF13`)
 :name: tab:io_page_0_1
 :class: cell-spans
 

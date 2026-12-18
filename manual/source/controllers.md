@@ -1,8 +1,8 @@
-# Game Controllers
+# Game controllers
 
 The F256 allows you to connect either Atari style joysticks or NES/SNES style gamepads as game controllers. The two different styles of controllers are used differently and are supported by different registers on the F256. Note: Atari style analog devices are not supported (*e.g.* paddles, analog joysticks, analog mice).
 
-## Atari Style Joysticks
+## Atari style joysticks
 
 The F256jr has two IDC headers that can be connected to a DE-9 socket to allow Atari style joysticks to be used (see {figref}`joystick_ports` for the pinouts). Joystick header 0 is wired to the pins of Port B of the VIA (see {chapref}`via`), and joystick header 1 is connected to Port A. The various joystick switches are connected to the ports in same manner as on the C-64, with the exception that more buttons are supported (see {tableref}`via_joystick`). On the F256k, the DE-9 connectors are supplied on the board and are on the right-hand side of the case; there is no need for an adapter cable.
 
@@ -10,14 +10,14 @@ The F256jr has two IDC headers that can be connected to a DE-9 socket to allow A
 :name: fig:joystick_ports
 :scale: 65%
 
-Joystick Port Pinouts
+Joystick port pinouts
 ```
 
 In order to use the joysticks, the DDR bits for the ports must be set to `0` for input. Then the input/output register for the port may be read. If a button or switch is closed on the joystick, the corresponding bit in the I/O register will be clear (`0`). If the button is not pressed, the bit will be set (`1`).
 
 As a reminder: be aware that the WDC65C22 on the F256 is being used with a 3.3 volt supply. This means that any device plugged into the joystick ports should be 3.3 volt tolerant and should not raise any pin above 3.3 volts, otherwise damage could occur.
 
-```{table} Joystick Flags
+```{table} Joystick flags
 :name: tab:via_joystick
 
 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
@@ -26,7 +26,7 @@ As a reminder: be aware that the WDC65C22 on the F256 is being used with a 3.3 v
 ```
 
 (ex:read-joystick)=
-### Displaying Joystick 1
+### Displaying joystick 1
 
 In this example, we will poll joystick 1 and print out the state of all the buttons by printing the byte we read from the joystick port as a simple binary number. The example will try to be a little smart by only printing the value when the value has changed. NOTE: this example expects OpenKernal to be installed, and will call two of its routines for initializing the screen and printing a character.
 
@@ -93,7 +93,7 @@ wait:       lda VIA_IORA                ; Get the status of port A
             bra loop1                   ; And go to print it
 ```
 
-## NES/SNES Gamepads
+## NES/SNES gamepads
 
 The F256 also provides support for NES/SNES compatible gamepads. NES gamepads work a little differently from Atari style joysticks. Where Atari style joysticks are directly readable through the VIA ports, NES gamepads communicate to the F256 through a serial interface. To read the gamepad, a program needs to first send the signal to the gamepad to capture the status of all the buttons, then the program needs to trigger the system to transfer the button status over the serial interface to the computer. This transfer takes a few clock cycles, since it is done serially, so the program needs to wait until the NES registers indicate that the transfer is done.
 
@@ -107,7 +107,7 @@ The process the program follows to read the state of the gamepad is:
 1. Check the appropriate NES or SNES control registers (see {tableref}`nes_data_reg`)
 1. Clear NES_TRIG
 
-```{table} NES/SNES Gamepad Registers
+```{table} NES/SNES gamepad registers
 :name: tab:nes_registers
 :class: cell-spans
 
@@ -129,7 +129,7 @@ MODE
 NES_EN
 : If set (`1`), enables NES/SNES controller support.
 
-```{table} NES/SNES Data Registers
+```{table} NES/SNES data registers
 :name: tab:nes_data_reg
 :class: cell-spans
 

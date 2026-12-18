@@ -1,6 +1,6 @@
-# Tracking Time
+# Tracking time
 
-## Interval Timers
+## Interval timers
 
 The F256 provides two 24-bit timers. The two timers work on different clocks: timer 0 works off the video dot clock (25.175 MHz), while timer 1 works off the start-of-frame timing (either 60 Hz or 70 Hz, depending on the resolution). The timers have a few features in how they time things:
 
@@ -10,7 +10,7 @@ The F256 provides two 24-bit timers. The two timers work on different clocks: ti
 
 - they can either reload a start value or reset the value to `0` on reaching the target value
 
-```{table} Timer Registers
+```{table} Timer registers
 :name: tab:timer_reg
 :class: cell-spans
 
@@ -65,13 +65,13 @@ There are five registers for each timer:
 `CMP`
 : this register contains the target value for comparison
 
-## Real Time Clock
+## Real time clock
 
 For programs needing to keep track of time, F256 provides a real time clock chip (RTC), the bq4802. This chip, keeps track of the year (including century), month, day, hour (in 12 or 24 hour mode), minute, and second. The coin cell battery on the F256 motherboard is to provide power to the RTC so it can continue tracking time even when the F256 is turned off or unplugged. Additionally, the RTC can send interrupts to the CPU, either periodically or at a specific time.
 
 The RTC is relatively straightforward to use, but one potentially tricky thing to keep in mind is that there is a specific procedure to follow when reading or writing the date-time. As well as the registers the CPU can access, the RTC has internal registers which are constantly updating as time progresses. Normally, the internal registers update their external counterparts, but this should not be allowed to happen while the CPU is getting or setting the externally facing registers. So, to access the external registers, the program must first disable the automatic updates to the external registers. Then it can read or write the external registers. Then it can re-enable the automatic updates. If the program has changed the registers, when updates are re-enabled the data in the external registers will be sent to the internal registers in one action. This keeps the time information consistent.
 
-```{table} Real Time Clock Registers
+```{table} Real time clock registers
 :name: tab:rtc_registers
 :class: cell-spans
 
@@ -141,7 +141,7 @@ DSE
 
 The Rates register controls the watchdog timer and the periodic interrupt. The watchdog timer is not really relevant to the F256, but it monitors for activity and raises an interrupt if activity has not been seen within a certain amount of time (specified by the WD field). The periodic interrupt will be raised repeatedly, the period of which is set by the RS field (see {tableref}`rtc_rs`).
 
-```{table} RTC Periodic Interrupt Rates
+```{table} RTC periodic interrupt rates
 :name: tab:rtc_rs
 
 | RS3 | RS2 | RS1 | RS0 | Period |
@@ -165,7 +165,7 @@ The Rates register controls the watchdog timer and the periodic interrupt. The w
 ```
 
 (ex:display-time)=
-### Display the Time
+### Display the time
 
 In this example, we will read the time from the real time clock chip and print it out to the screen in *hh:mm:ss* format. The basic procedure is fairly simple: first the code disables the update of the transfer registers, then the code reads the hours and prints them, then the code reads the minutes and prints them, then the code fetches the seconds and prints them. Finally, the code re-enables the update of the transfer registers by dropping the UTI flag.
 

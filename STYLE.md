@@ -2,6 +2,7 @@
 
 Markup and editorial conventions for the manual's sources in `manual/source/`:
 
+- [Capitalization](style/capitalization.md)
 - [Code literals](style/code-literals.md)
 - [Cross-references](style/cross-references.md)
 

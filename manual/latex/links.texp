@@ -17,7 +17,7 @@
 % If the text is wrapped in a `page-refs` container, follow the expanded reference
 % with a page number, e.g. "Table 3.2 (page 25)". The exception is a reference
 % followed by a colon and another reference, in which case only the second
-% reference gets the page number: "Chapter 3, The Text Screen: Text Fonts (page 22)"
+% reference gets the page number: "Chapter 3, The text screen: Text fonts (page 22)"
 \NewCommandCopy\manual@hyperref\hyperref
 
 \newenvironment{sphinxclasspage-refs}{%

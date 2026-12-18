@@ -1,4 +1,4 @@
-# Interrupt Controller
+# Interrupt controller
 
 The 65C02 has two interrupts: non-maskable interrupts (NMI) for high priority events, and the regular interrupt request line (IRQ) for normal priority events. Currently, the F256 series of computers do not use NMI for any purpose, so the only interrupt is the IRQ line. There are many devices on the F256 which can trigger interrupts, so to save the interrupt handler the chore of querying each device in turn, the F256 provides an interrupt controller module.
 
@@ -18,7 +18,7 @@ Each interrupt that the interrupt controller manages belongs to one of three sep
 `MASK`
 : This register controls whether interrupts asserted by the devices will trigger an IRQ. If an interrupt's flag is set in the `MASK` register, then the interrupt will be ignored. If the flag is clear, the interrupt being asserted by the device will trigger an IRQ on the processor.
 
-```{table} Interrupt Registers
+```{table} Interrupt registers
 :name: tab:int_reg
 :class: cell-spans
 
@@ -42,7 +42,7 @@ The interrupt controller registers are divided on the F256 into three groups: 0,
 
 NOTE: Some devices on the F256 have their own interrupt enable flags (separate from the mask flags). For example, the 65C22 VIA has an interrupt enable bit in one of its registers and will not send an interrupt to the F256's interrupt controller if that bit is not enabled. For such devices, the interrupt enable flag on the device must be set and the corresponding mask bit in the interrupt controller must be clear in order for interrupts to be sent to the CPU. Other devices, like VICKY, do not have a separate enable flag. In their case, only their corresponding mask bits must be cleared to enable their interrupts.
 
-```{table} Interrupt Group 0 Bit Assignments
+```{table} Interrupt group 0 bit assignments
 :name: tab:int_group_0
 
 | Bit | Name | Purpose |
@@ -57,7 +57,7 @@ NOTE: Some devices on the F256 have their own interrupt enable flags (separate f
 | `$80` | Cartridge | Interrupt asserted by the cartidge |
 ```
 
-```{table} Interrupt Group 1 Bit Assignments
+```{table} Interrupt group 1 bit assignments
 :name: tab:int_group_1
 
 | Bit | Name | Purpose |
@@ -72,7 +72,7 @@ NOTE: Some devices on the F256 have their own interrupt enable flags (separate f
 | `$80` | INT_SDC_INS | User has inserted an SD card |
 ```
 
-```{table} Interrupt Group 2 Bit Assignment
+```{table} Interrupt group 2 bit assignment
 :name: tab:int_group_2
 
 | Bit | Name | Purpose |
@@ -196,13 +196,13 @@ return:     pla
             rti
 ```
 
-### Polarity and Edge Controls
+### Polarity and edge controls
 
 The `POLARITY` and `EDGE` registers work together to control how the interrupt controller recognizes an interrupt condition from the input signal. The `EDGE` register controls if the interrupt is triggered by the transition of the signal between high and low, and `POLARITY` controls which direction or logic level is the triggering condition. {tableref}`int_pol_edge` lists how the two work together to choose the specific condition.
 
 For groups 0 and 1, these registers are really not needed, and they should be left in their default settings. For group 2, these registers will be more useful for recognizing changes to the IEC input lines.
 
-```{table} Interrupt Polarity and Edge Function
+```{table} Interrupt polarity and edge function
 :name: tab:int_pol_edge
 
 | EDGE | POLARITY | Function |

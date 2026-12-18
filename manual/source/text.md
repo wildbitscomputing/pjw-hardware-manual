@@ -1,4 +1,4 @@
-# The Text Screen
+# The text screen
 
 The display on the F256 is managed by the video controller of the TinyVicky chip. The display controller provides four different engines for generating images on the screen:
 
@@ -9,14 +9,14 @@ The display on the F256 is managed by the video controller of the TinyVicky chip
 
 The bitmap, sprite, and tile engines are considered graphics modes. TinyVicky will let you display either text by itself, a mix of the graphics modes by themselves, or text overlaid on top of the graphics modes.
 
-## Text Matrix
+## Text matrix
 
 The memory for the characters to display on the screen is the text matrix, which is stored in I/O page 2. When this I/O page is swapped into the CPU address space, it appears at `$C000`. Each byte of memory corresponds to a single character on the screen in left to right, top to bottom order. The byte at `$C000` is the upper left corner of the screen, the byte at `$C001` is the next character to the right, and so on. The number of bytes per line is set by the base resolution of the screen, but is generally 80. When a border is displayed, while that limits the number of characters displayed, the layout in memory remains the same.
 
 The text screen has two core resolutions, tied to the refresh rate of the screen: 80 by 60 at 60 Hz, and 80 by 50 at 70 Hz. Beyond that, the character display may be made double width or double height, or both. This gives the following possible character displays: 80 × 60, 40 × 60, 80 × 30, 40 × 30, 80 × 50, 40 × 50, 80 × 25, and 40 × 25.
 
 (ex:print-a)=
-### Print an A to the Screen
+### Print an A to the screen
 
 ```64tass
     lda $0001       ; Save the current MMU setting
@@ -34,7 +34,7 @@ The text screen has two core resolutions, tied to the refresh rate of the screen
 
 Note: this example does not set the font or the color, so depending on how your F256 is initialized, you may not see an actual "A" on the screen.
 
-## Text Color LUTs
+## Text color LUTs
 
 Characters in TinyVicky text mode have two colors: the foreground and the background. The foreground and background colors are picked for each character out of two different palettes of 16 colors each. The colors in the palettes are picked from the full range of colors F256 can produce, which is more than 16 million colors. This is all managed through two color lookup tables (LUTs) provided by TinyVicky: a text foreground color LUT, and a text background color LUT.
 
@@ -42,7 +42,7 @@ The text LUTs are stored in I/O page 0. The foreground LUT starts at `$D800`, an
 
 Each LUT is a list of 16 entries. Each entry is a set of four bytes: blue, green, red, and alpha (in that order). Each byte indicates how much of that primary color is present as a component of the actual color. The values range from `0` (none) to `255` (as much as possible). Currently, the alpha channel is not used and is there for future expansion.
 
-```{table} Text Color Lookup Tables
+```{table} Text color lookup tables
 :name: tab:text_luts
 
 | Index | R/W | Foreground | Background | 0 | 1 | 2 | 3 |
@@ -65,7 +65,7 @@ Each LUT is a list of 16 entries. Each entry is a set of four bytes: blue, green
 | 15 | W | `$D83C` | `$D87C` | BLUE_15 | GREEN_15 | RED_15 | X |
 ```
 
-## Color Matrix
+## Color matrix
 
 The way that text color is selected for each character is through the color matrix. This section of memory is in I/O page 3 and starts at `$C000` when page 3 is swapped into the CPU's address space. The layout is precisely the same as the text matrix (*e.g.* the character at `$C123` in the text matrix has its color information at `$C123` in the color matrix).
 
@@ -74,7 +74,7 @@ Each byte in the color matrix specifies two colors by providing an index into ea
 Let's say the color value at `$C123` is `$45`. This means that the foreground color of the character is color `4` from the text foreground LUT, which starts at `$D810` (`$D800 + 4 * 4`), and the background color of the character is `5` from the text background LUT, which starts at `$D854` (`$D840 + 4 * 5`). If the bytes at `$D810` are `$00`, `$80`, `$80`, that means the foreground will be a medium yellow. If the bytes at `$D854` are `$FF`, `$00`, `$00`, that means the background will be blue.
 
 (ex:color-a)=
-### Make That "A" Yellow on Blue
+### Make that "A" yellow on blue
 
 ```64tass
     lda $0001       ; Save the MMU state
@@ -102,11 +102,11 @@ Let's say the color value at `$C123` is `$45`. This means that the foreground co
     sta $0001
 ```
 
-## Entering Text Mode
+## Entering text mode
 
 Whether text mode is being displayed (and in what resolution) is controlled by the VICKY Master Control Registers (see {tableref}`vky_master_ctrl_reg`). For now, we're going to ignore most of the bits, which are used by other display modes. For text mode, we really only care about the TEXT bit, which needs to be set to turn on the text display. The resolution is controlled by DBL_Y, DBL_X, and CLK_70. If we set `$D000` to `$01` and `$D001` to `$00`, that will put us into text mode at 80 × 60.
 
-```{table} VICKY Master Control Registers
+```{table} VICKY master control registers
 :name: tab:vky_master_ctrl_reg
 :class: cell-spans
 
@@ -157,7 +157,7 @@ FON_SET
 : if set (`1`), the text font displayed will be font set 1. If clear (`0`), the text font displayed will be font set 0.
 
 (sec:text_font)=
-## Text Fonts
+## Text fonts
 
 Character shapes (or "glyphs," if you prefer) are defined in font memory, which is in I/O page 1 and starts at `$C000`. TinyVicky provides for two font sets, and which one is used for text mode is controlled by the FON_SET bit in the Vicky Master Control Register. Only one will be in use at any given time in normal operation. Font set 0 is from `$C000` through `$C7FF`. Font set 1 is from `$C800` through `$CFFF`.
 
@@ -236,11 +236,11 @@ As an example, let's say we wanted to have a fancy "F" for character 0:
 
 The glyph to display would be defined by the eight byte sequence `$1F`, `$30`, `$30`, `$7C`, `$60`, `$C0`, `$C0`. We would store that sequence in I/O page 0, starting at `$C000` (`$1F`), through `$C007` (`$C0`). After that was set, any time the byte `$00` is written to screen memory, the glyph "F" would be displayed in that position.
 
-## Text Cursor
+## Text cursor
 
 F256 has a text mode cursor. The text mode cursor is implemented as a character which is displayed in a (*x*, *y*) position on the screen, visually replacing the character ordinarily at that position. It may be displayed continuously, or it may flash at one of four rates. When flashing, that position in the text screen will alternate between the text cursor and the character at that position in the text matrix. The color for the text cursor comes from the color for the position on the screen as specified in the color matrix. In other words, the text cursor does not have its own color. The text cursor registers are located in I/O bank 0.
 
-```{table} Text Cursor Registers
+```{table} Text cursor registers
 :name: tab:txt_crsr_reg
 :class: cell-spans
 
@@ -272,7 +272,7 @@ RATE
 `CURY`
 : the row number (16-bit) for the cursor
 
-```{table} Text Cursor Flash Rates
+```{table} Text cursor flash rates
 :name: tab:txt_crsr_rates
 
 | RATE1 | RATE0 | Rate |

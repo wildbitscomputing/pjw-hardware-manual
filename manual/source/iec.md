@@ -1,8 +1,8 @@
-# IEC Serial Port
+# IEC serial port
 
 The F256 has an IEC serial port included (this is the Commodore serial port variation of the IEEE-488 interface). There are two registers supporting the IEC port. There is a read-only register that shows the current state of the individual lines on the serial bus, and there is a read/write register that can be used to control the various lines as well as how IEC interrupts are handled.
 
-```{table} IEC Registers
+```{table} IEC registers
 :name: tab:iec_reg
 :class: cell-spans
 
