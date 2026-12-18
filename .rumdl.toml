@@ -1,0 +1,18 @@
+flavor = "myst"
+disable = [
+    "heading-increment",    # allow skipping a heading level
+    "line-length",          # no line-length checks
+    "blanks-around-tables", # rumdl errorneously tretas the closing ``` line right after the table as ordinary content
+    "no-bare-urls",         # allow plain URLs
+]
+
+[emphasis-style]
+style = "asterisk"
+
+[per-file-ignores]
+# similarly to MD058, rumdl errorneously treats directive fences (e.g. `::::{container}`) as prose
+"manual/source/memory-map.md" = ["blanks-around-fences"]
+"manual/source/includes/io-page-0-tab.md" = ["blanks-around-fences"]
+
+# disable "First line should be a level 1 heading" for includes
+"manual/source/includes/*.md" = ["first-line-heading"]

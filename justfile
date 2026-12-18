@@ -18,5 +18,11 @@ build-svg-images:
         pdftocairo -svg -origpagesizes "$pdf" "${pdf%.pdf}.svg"; \
     done
 
+lint-docs:
+    rumdl check manual/source
+
+format-docs:
+    rumdl fmt manual/source
+
 clean:
     make -C manual clean

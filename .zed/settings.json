@@ -1,0 +1,10 @@
+{
+  "languages": {
+    "Markdown": {
+      "language_servers": ["rumdl"],
+      "format_on_save": "on",
+      "soft_wrap": "bounded",
+      "formatter": "language_server",
+    },
+  },
+}
