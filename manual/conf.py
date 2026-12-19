@@ -1,4 +1,6 @@
+import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 BASE_PATH = Path(__file__).resolve().parent
@@ -7,9 +9,33 @@ sys.path.insert(0, str(BASE_PATH / "_ext"))
 
 from brand_colors import BrandColors  # noqa: E402
 
-project = "Foenix F256 Reference Manual"
-author = "Peter Weingartner"
-copyright = "Peter Weingartner, CC BY-SA 4.0"
+project = "Wildbits K2 and Jr2 Hardware Reference Manual"
+author = "Peter Weingartner, Aleksey Gurtovoy and Matthias Brukner"
+
+# copyright holders, rendered on the copyright page / in the attribution footer
+COPYRIGHT_HOLDERS = [
+    "2022–2025 Peter Weingartner",
+    "2026 Wildbits Computing Company",
+]
+
+copyright = "; ".join(COPYRIGHT_HOLDERS)  # built-in HTML footer
+
+
+def git_revision() -> str:
+    result = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"],
+        check=False,
+        cwd=BASE_PATH,
+        capture_output=True,
+        text=True,
+    )
+
+    return result.stdout.strip() if result.returncode == 0 else "unknown"
+
+
+# the revision and the build date on the copyright page / attribution footer
+REVISION = git_revision()
+today = f"{date.today():%B %-d, %Y}"
 
 extensions = [
     "myst_parser",
@@ -27,10 +53,19 @@ extensions = [
 ]
 
 myst_enable_extensions = [
+    "attrs_block",
+    "attrs_inline",
     "colon_fence",
     "deflist",
     "dollarmath",
+    "substitution",
 ]
+
+myst_substitutions = {
+    "revision": REVISION,
+    "today": today,
+    "copyright_holders": COPYRIGHT_HOLDERS,
+}
 
 # top-level Markdown only; `includes/` holds files included by other chapters
 include_patterns = ["*.md"]
@@ -104,6 +139,8 @@ latex_elements = {
                 rf"\definecolor{{{c.latex_name}}}{{HTML}}{{{c.value[1:].upper()}}}"
                 for c in BrandColors
             ),
+            rf"\newcommand{{\manualrevision}}{{{REVISION}}}",
+            rf"\newcommand{{\manualcopyrightholders}}{{{','.join(COPYRIGHT_HOLDERS)}}}",
             *(rf"\input{{{p.name}}}" for p in latex_partials),
         ]
     ),

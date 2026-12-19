@@ -1,0 +1,65 @@
+% Title page and its back (the copyright page); the HTML counterpart is embedded
+% in the index page (`source/index.md`)
+
+\makeatletter
+
+% Replaces Sphinx's `\sphinxmaketitle`, keeping its PDF metadata and page anchor
+% handling
+\renewcommand{\sphinxmaketitle}{%
+  \let\sphinxrestorepageanchorsetting\relax
+  \ifHy@pageanchor\def\sphinxrestorepageanchorsetting{\Hy@pageanchortrue}\fi
+  \hypersetup{pageanchor=false}% avoid duplicate destination warnings
+  \hypersetup{pdfauthor={\@author}, pdftitle={\@title}}%
+  \begin{titlepage}%
+    \color{midnightblue}\sffamily
+    \vspace*{2.3in}%
+    {\fontseries{b}\fontsize{40}{42}\selectfont Wildbits K2 and Jr2\par}%
+    \vspace{0em}%
+    {\fontseries{md}\fontsize{18}{20}\selectfont Hardware Reference Manual\par}%
+    \vfill
+    {\large
+      \emph{Based on the original F256 manual by Peter Weingartner}\par}%
+  \end{titlepage}%
+  \manual@copyrightpage
+  \cleardoublepage
+  \sphinxrestorepageanchorsetting
+}
+
+\newcommand{\manual@copyrightpage}{%
+  \thispagestyle{empty}%
+  \vspace*{\fill}%
+  \noindent
+  \begin{minipage}{0.7\textwidth}
+    \small
+    \raggedright
+    \hyphenpenalty=\@M % don't hyphenate
+    \setlength{\parskip}{1em}%
+    % Keep this footer in sync with its the HTML counterpart in `source/index.md`
+
+    Based on the \href{https://github.com/pweingar/F256Manual}{\emph{Foenix F256
+    Reference Manual}} by Peter Weingartner, with
+    edits and contributions by Aleksey Gurtovoy and Matthias Brukner.
+
+    \manual@copyrightlines
+
+    This work is licensed under the Creative Commons Attribution-ShareAlike 4.0
+    International License. To view a copy of this license, visit
+    \url{http://creativecommons.org/licenses/by-sa/4.0/} or send a letter to
+    Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+
+    Revision
+    \href{https://github.com/wildbitscomputing/pjw-hardware-manual/tree/\manualrevision}{\manualrevision},
+    built \@date
+  \end{minipage}%
+}
+
+% "Copyright © <holder>" for each holder in `\manualcopyrightholders`
+\newcommand{\manual@copyrightlines}{%
+  \let\manual@linebreak\relax % no break before the first line
+  \@for\manual@holder:=\manualcopyrightholders\do{%
+    \manual@linebreak Copyright © \manual@holder
+    \let\manual@linebreak\\%
+  }%
+}
+
+\makeatother
