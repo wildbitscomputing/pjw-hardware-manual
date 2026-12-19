@@ -9,3 +9,6 @@ Keep as written:
   SN76489, LEDs
 
 - Proper names: Atari, Commodore, Foenix, Wi-Fi, Versatile Interface Adapter
+
+- Titles of works, including the manual's title: *Wildbits K2 and Jr2 Hardware
+  Reference Manual*, *Foenix F256 Reference Manual*
