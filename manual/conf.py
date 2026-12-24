@@ -51,6 +51,7 @@ extensions = [
     "list_of_examples",
     "tass_lexer",
     "nonbreaking_terms",
+    "figure_scale",
 ]
 
 myst_enable_extensions = [
