@@ -3,27 +3,66 @@
 \makeatletter
 
 % Header rows
-\renewcommand{\sphinxstyletheadfamily}{\small\sffamily\fontseries{sb}\selectfont}
+\renewcommand{\sphinxstyletheadfamily}{\sffamily\fontseries{sb}\selectfont}
 \colorlet{sphinxTableRowColorHeader}{riverblue!10}
 \g@addto@macro\sphinxtableatstartofbodyhook{\noalign{\sphinxrowcolorOFF}}
 
+% Ruled tables need `booktabs`
+\usepackage{booktabs}
+
+% Disable row stripes
+\sphinxsetup{booktabscolorgaps=false}
+
 % Row padding
-\g@addto@macro\sphinxattablestart{\renewcommand{\arraystretch}{1.33}}
-\g@addto@macro\sphinxatlongtablestart{\renewcommand{\arraystretch}{1.33}}
+\g@addto@macro\sphinxatlongtablestart{\renewcommand{\arraystretch}{1.463}}
+
+% Row spacing
+\newcommand{\manualtablerowspacing}{%
+  \renewcommand{\arraystretch}{1.1}%
+  \setlength{\extrarowheight}{2pt}%
+}
+
+% Keep booktabs' spacing around the rules and fill the gaps with the row
+% colors
+\newcommand{\manualruledtablestart}{%
+  \manualtablerowspacing
+  \renewcommand*{\sphinxbelowcaptionspace}{6pt}%
+  \setlength{\heavyrulewidth}{0.8pt}%
+  \setlength{\lightrulewidth}{0.5pt}%
+  \setlength{\aboverulesep}{1.8pt}%
+  \setlength{\belowrulesep}{2.925pt}%
+  \colorlet{sphinxTableRowColorOdd}{white}%
+  \colorlet{sphinxTableRowColorEven}{white}%
+  \sphinxsetup{booktabscolorgaps=true}%
+  % Offset the extra top padding in the first body row
+  \renewcommand{\sphinxmidrule}{%
+    \sphinxbooktabsmidrule
+    \noalign{\vskip-\dimexpr(\ht\strutbox+\extrarowheight)/10\relax}%
+  }%
+  % Balance the space below the body text with the space under the header
+  \renewcommand{\sphinxbottomrule}{%
+    \noalign{\vskip1.7pt}%
+    \sphinxbooktabsbottomrule
+  }%
+}
+
+% A column as wide as its contents, for all but the last column of a table
+\newcommand{\manual@nowrapcolwidth}[2]{\tymax}
+\newcolumntype{N}{>{\let\sphinxcolwidth\manual@nowrapcolwidth}l}
 
 % Space from the caption's baseline to the table's top rule
 \renewcommand*{\sphinxbelowcaptionspace}{7pt}
 
-% Left-aligned table captions; tables themselves are left-aligned by the
-% `table_align` extension
-
-% `tabular` and `tabulary` tables
+% Left-aligned table captions
 \long\def\manual@makecaption#1#2{%
   \vskip\abovecaptionskip
   {\raggedright\manual@captionfont#1: #2\par}%
   \vskip\belowcaptionskip
 }
-\g@addto@macro\sphinxattablestart{%
+
+% Row padding and the caption style for `tabular` / `tabulary` tables
+\newcommand{\manualtablestart}{%
+  \renewcommand{\arraystretch}{1.463}%
   \def\sphinxtablecapwidth{\linewidth}%
   \let\@makecaption\manual@makecaption
 }

@@ -1,4 +1,6 @@
+import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 BASE_PATH = Path(__file__).resolve().parent
@@ -7,16 +9,40 @@ sys.path.insert(0, str(BASE_PATH / "_ext"))
 
 from brand_colors import BrandColors  # noqa: E402
 
-project = "Foenix F256 Reference Manual"
-author = "Peter Weingartner"
-copyright = "Peter Weingartner, CC BY-SA 4.0"
+project = "Wildbits K2 and Jr2 Hardware Reference Manual"
+author = "Peter Weingartner, Aleksey Gurtovoy and Matthias Brukner"
+
+# copyright holders, rendered on the copyright page / in the attribution footer
+COPYRIGHT_HOLDERS = [
+    "2022–2025 Peter Weingartner",
+    "2026 Wildbits Computing Company",
+]
+
+copyright = "; ".join(COPYRIGHT_HOLDERS)  # built-in HTML footer
+
+
+def git_revision() -> str:
+    result = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"],
+        check=False,
+        cwd=BASE_PATH,
+        capture_output=True,
+        text=True,
+    )
+
+    return result.stdout.strip() if result.returncode == 0 else "unknown"
+
+
+# the revision and the build date on the copyright page / attribution footer
+REVISION = git_revision()
+today = f"{date.today():%B %-d, %Y}"
 
 extensions = [
     "myst_parser",
     "html_only",
     "chapter_headings",
     "table_spans",  # merged table cells support
-    "table_align",  # left-aligned tables
+    "table_layout",
     "example_numbering",
     "object_refs",
     "bit_fields",
@@ -24,13 +50,24 @@ extensions = [
     "list_of_tables",
     "list_of_examples",
     "tass_lexer",
+    "nonbreaking_terms",
+    "figure_scale",
 ]
 
 myst_enable_extensions = [
+    "attrs_block",
+    "attrs_inline",
     "colon_fence",
     "deflist",
     "dollarmath",
+    "substitution",
 ]
+
+myst_substitutions = {
+    "revision": REVISION,
+    "today": today,
+    "copyright_holders": COPYRIGHT_HOLDERS,
+}
 
 # top-level Markdown only; `includes/` holds files included by other chapters
 include_patterns = ["*.md"]
@@ -51,6 +88,12 @@ highlight_language = "none"  # default language
 highlight_options = {"64tass": {"tabsize": 4}}
 pygments_style = "listing_style.ListingStyle"
 
+# Chapters converted to the ruled table layout
+ruled_table_chapters = []
+
+# Our own `tabulary` and `tabular` table templates; see `_templates/latex/`
+templates_path = ["_templates/latex"]
+
 # HTML options
 #
 html_static_path = [  # dir contents to copy to the HTML output's  `_static/` dir
@@ -59,6 +102,9 @@ html_static_path = [  # dir contents to copy to the HTML output's  `_static/` di
 ]
 
 html_css_files = ["colors.css", "fonts.css", "manual.css"]
+
+# Don't wrap or hyphenate these
+nonbreaking_terms = ["I/O"]
 
 html_context = {
     "brand_colors": {  # for `_static/colors.css_t`
@@ -104,6 +150,8 @@ latex_elements = {
                 rf"\definecolor{{{c.latex_name}}}{{HTML}}{{{c.value[1:].upper()}}}"
                 for c in BrandColors
             ),
+            rf"\newcommand{{\manualrevision}}{{{REVISION}}}",
+            rf"\newcommand{{\manualcopyrightholders}}{{{','.join(COPYRIGHT_HOLDERS)}}}",
             *(rf"\input{{{p.name}}}" for p in latex_partials),
         ]
     ),
