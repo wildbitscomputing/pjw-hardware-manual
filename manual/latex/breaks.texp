@@ -1,0 +1,3 @@
+% Forced line breaks (`[]{.br}`)
+
+\expandafter\newcommand\csname DUrolebr\endcsname[1]{\newline}

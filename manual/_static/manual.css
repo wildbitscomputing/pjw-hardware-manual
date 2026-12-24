@@ -147,12 +147,22 @@ div.body table.docutils + dl.myst {
     margin-top: 1em;
 }
 
+/* Forced line breaks */
+div.body span.br {
+    display: block;
+}
+
 /* Table styling */
 div.body table.docutils {
     thead th {
         font-family: Poppins, sans-serif;
         font-weight: 600;
         background: color-mix(in srgb, var(--river-blue) 10%, white);
+    }
+
+    /* Line-height for explicitly broken up text */
+    td:has(span.br) {
+        line-height: 1.2;
     }
 
     /* Left-align by default */
