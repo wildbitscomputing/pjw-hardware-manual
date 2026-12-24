@@ -50,6 +50,7 @@ extensions = [
     "list_of_tables",
     "list_of_examples",
     "tass_lexer",
+    "nonbreaking_terms",
 ]
 
 myst_enable_extensions = [
@@ -100,6 +101,9 @@ html_static_path = [  # dir contents to copy to the HTML output's  `_static/` di
 ]
 
 html_css_files = ["colors.css", "fonts.css", "manual.css"]
+
+# Don't wrap or hyphenate these
+nonbreaking_terms = ["I/O"]
 
 html_context = {
     "brand_colors": {  # for `_static/colors.css_t`

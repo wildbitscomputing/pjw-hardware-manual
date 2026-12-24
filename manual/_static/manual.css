@@ -152,6 +152,12 @@ div.body span.br {
     display: block;
 }
 
+/* Non-breaking terms */
+span.nowrap {
+    white-space: nowrap;
+    hyphens: none;
+}
+
 /* Table styling */
 div.body table.docutils {
     thead th {
