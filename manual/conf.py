@@ -42,7 +42,7 @@ extensions = [
     "html_only",
     "chapter_headings",
     "table_spans",  # merged table cells support
-    "table_align",  # left-aligned tables
+    "table_layout",
     "example_numbering",
     "object_refs",
     "bit_fields",
@@ -85,6 +85,12 @@ numfig_format = {
 highlight_language = "none"  # default language
 highlight_options = {"64tass": {"tabsize": 4}}
 pygments_style = "listing_style.ListingStyle"
+
+# Chapters converted to the ruled table layout
+ruled_table_chapters = []
+
+# Our own `tabulary` and `tabular` table templates; see `_templates/latex/`
+templates_path = ["_templates/latex"]
 
 # HTML options
 #

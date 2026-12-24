@@ -1,0 +1,36 @@
+% Register bit tables
+
+\usepackage{changepage}
+
+% Thicker grid lines and less padding than other tables
+\newcommand{\manualbittablestart}{%
+  \manualtablerowspacing
+  \setlength{\arrayrulewidth}{0.8pt}%
+  \renewcommand*{\sphinxbelowcaptionspace}{\dimexpr6pt+\arrayrulewidth\relax}%
+  \setlength{\tabcolsep}{3pt}%
+  \setlength{\tymin}{1pt}%
+  % The header separator is lighter than the grid
+  \renewcommand{\sphinxmidrule}{\specialrule{0.5pt}{0pt}{0pt}}%
+  \renewcommand{\sphinxcolorpanelextraoverhang}{0pt}%
+}
+
+% Center a field name over its bits
+\expandafter\newcommand\csname DUrolebit-cell\endcsname[1]{%
+  \ifdim\linewidth=\tymax
+    #1%
+  \else
+    \makebox[\linewidth][c]{#1}%
+  \fi
+}
+
+% Unused bits
+\expandafter\newcommand\csname DUroleunused-bits\endcsname[1]{%
+  \csname DUrolebit-cell\endcsname{\scalebox{1.6}[1]{#1}}%
+}
+
+% Field definitions under a bit table
+\newenvironment{sphinxclassfield-definitions}{%
+  \begin{adjustwidth}{1.5em}{0pt}%
+}{%
+  \end{adjustwidth}%
+}

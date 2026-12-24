@@ -147,12 +147,66 @@ div.body table.docutils + dl.myst {
     margin-top: 1em;
 }
 
-/* Tables styling */
-div.body table.docutils thead th {
-    font-family: Poppins, sans-serif;
-    font-weight: 600;
-    font-size: 0.9em;
-    background: color-mix(in srgb, var(--river-blue) 10%, white);
+/* Table styling */
+div.body table.docutils {
+    thead th {
+        font-family: Poppins, sans-serif;
+        font-weight: 600;
+        background: color-mix(in srgb, var(--river-blue) 10%, white);
+    }
+
+    /* Left-align by default */
+    &.align-default {
+        margin-left: 0;
+        margin-right: auto;
+        text-align: left;
+    }
+
+    /* Ruled tables */
+    &.ruled:not(.register-bits) {
+        width: auto;
+        border: 0;
+        border-top: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        box-shadow: none;
+
+        :is(th, td) {
+            border: 0;
+            padding-block: 0.2em;
+        }
+
+        :is(th, td):not(:last-child) {
+            white-space: nowrap;
+        }
+
+        thead th {
+            border-bottom: 1px solid currentColor;
+        }
+    }
+
+    /* Register bit tables */
+    &.register-bits {
+        border: 1.5px solid currentColor;
+
+        :is(th, td) {
+            border: 1px solid currentColor;
+            padding: 0.1em 0.4em;
+            white-space: nowrap;
+        }
+
+        :is(th, td):is(.bit-cell, .unused-bits) {
+            text-align: center;
+        }
+    }
+}
+
+div.body span.unused-bits {
+    display: inline-block;
+    transform: scaleX(1.6);
+}
+
+div.body div.field-definitions {
+    margin-left: 1.5em;
 }
 
 /* Figure and table captions */
