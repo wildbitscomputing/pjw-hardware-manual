@@ -17,5 +17,5 @@
 \newtcbox{\codeliteralbox}{code literal}
 
 \protected\def\sphinxcode#1{%
-  \hspace{0.1em}\codeliteralbox{\ttfamily#1}\nobreak\hspace{0.1em}%
+  \leavevmode\kern0.1em\codeliteralbox{\ttfamily#1}\kern0.1em\relax
 }
