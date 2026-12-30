@@ -244,6 +244,11 @@ div.body table.docutils {
     }
 }
 
+/* Add extra spacing when a listing is followed by a table */
+div.body div:has(div.highlight) + table.docutils {
+    margin-top: 2.5em;
+}
+
 div.body span.unused-bits {
     display: inline-block;
     transform: scaleX(1.6);
