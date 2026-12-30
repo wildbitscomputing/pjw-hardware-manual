@@ -164,6 +164,18 @@ div.body table.docutils {
         font-family: Poppins, sans-serif;
         font-weight: 600;
         background: color-mix(in srgb, var(--river-blue) 10%, white);
+
+        /* Bit field in a table header */
+        & .bit-field:has(sub) {
+            display: inline-block;
+            margin-bottom: -0.2em;
+            margin-top: 0.2em;
+
+            sub {
+                font-weight: 500;
+                font-size: 8pt;
+            }
+        }
     }
 
     /* Line-height for explicitly broken up text */
@@ -212,6 +224,19 @@ div.body table.docutils {
 
         :is(th, td):is(.bit-cell, .unused-bits) {
             text-align: center;
+        }
+
+        /* Bit field in a table cell */
+        td .bit-field:has(sub) {
+            display: inline-block;
+            margin-bottom: -0.16em;
+            margin-top: 0.16em;
+
+            sub {
+                font-weight: 500;
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 8pt;
+            }
         }
     }
 }
