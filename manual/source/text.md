@@ -15,9 +15,25 @@ TinyVicky can read text from two places: a dedicated I/O bank (see {secref}`io_b
 
 ## Text matrix
 
-The memory for the characters to display on the screen is the text matrix, which is stored in I/O page 2. When this I/O page is swapped into the CPU address space, it appears at `$C000`. Each byte of memory corresponds to a single character on the screen in left to right, top to bottom order. The byte at `$C000` is the upper left corner of the screen, the byte at `$C001` is the next character to the right, and so on. The number of bytes per line is set by the base resolution of the screen, but is generally 80. When a border is displayed, while that limits the number of characters displayed, the layout in memory remains the same.
+The *text matrix* is a contiguous block of memory used to store the codes of characters displayed on the screen. Each byte in the text matrix corresponds to a single character in left-to-right, top-to-bottom order. The text matrix is stored in I/O bank 2 (see {tableref}`io_banks`). When this I/O bank is swapped into the CPU's address space, it appears at `$C000`. The byte at `$C000` holds the character in the upper-left corner, the byte at `$C001` holds the next character to the right, and so on.
 
-The text screen has two core resolutions, tied to the refresh rate of the screen: 80 by 60 at 60 Hz, and 80 by 50 at 70 Hz. Beyond that, the character display may be made double width or double height, or both. This gives the following possible character displays: 80 × 60, 40 × 60, 80 × 30, 40 × 30, 80 × 50, 40 × 50, 80 × 25, and 40 × 25.
+The text screen has two base resolutions, tied to the refresh rate of the screen, 80 × 60 at 60 Hz and 80 × 50 at 70 Hz. By setting DBL_X and DBL_Y in `VKY_MSTR_CTRL_1` (see {tableref}`vky_master_ctrl_reg`), you can make the characters render twice as wide, twice as high or both. Doing so halves the number of columns, rows or both. {tableref}`text_grids` lists the eight resulting resolutions.
+
+```{table} Text resolutions
+:name: tab:text_grids
+:class: cell-spans
+
+| Refresh rate | Resolution | >       | >            | >             |
+| ------------ | ---------- | ------- | ------------ | ------------- |
+| ^^           | Standard   | Double  | Double width | Double height |
+| ------------ | ---------- | ------- | ------------ | ------------- |
+| 60 Hz        | 80 × 60    | 40 × 30 | 40 × 60      | 80 × 30       |
+| 70 Hz        | 80 × 50    | 40 × 25 | 40 × 50      | 80 × 25       |
+```
+
+Each row takes 80 bytes with normal-width characters, or 40 bytes with double-width characters. To find a character's address, count its row and column from zero. Multiply its row number by the number of bytes per row, then add the column number. For example, at 80 columns, the fifth character on the second row (row 1, column 4) is 84 bytes past `$C000`, at `$C054`.
+
+If the border is on (see {secref}`border` in {chapref}`vicky-misc`), it hides the characters at the right and bottom edges of the screen but doesn't change the text matrix's layout.
 
 (ex:print-a)=
 ### Print an A to the screen
