@@ -41,6 +41,7 @@ extensions = [
     "myst_parser",
     "html_only",
     "chapter_headings",
+    "table_header_rows",
     "table_spans",  # merged table cells support
     "table_layout",
     "example_numbering",

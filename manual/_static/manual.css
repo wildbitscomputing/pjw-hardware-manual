@@ -163,6 +163,7 @@ div.body table.docutils {
     thead th {
         font-family: Poppins, sans-serif;
         font-weight: 600;
+        font-size: 15.6px;
         background: color-mix(in srgb, var(--river-blue) 10%, white);
 
         /* Bit field in a table header */
@@ -201,7 +202,21 @@ div.body table.docutils {
         border-bottom: 1.5px solid currentColor;
         box-shadow: none;
 
-        :is(th, td) {
+        & tr.row-even th {
+            font-size: 14px;
+        }
+
+        th {
+            &[rowspan] {
+                padding-right: 1.5em;
+                vertical-align: top;
+            }
+
+            border: 0;
+            padding-block: 0.3em;
+        }
+
+        td {
             border: 0;
             padding-block: 0.2em;
         }
