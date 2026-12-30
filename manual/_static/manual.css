@@ -179,8 +179,11 @@ div.body table.docutils {
     }
 
     /* Line-height for explicitly broken up text */
+    thead th:has(span.br),
     td:has(span.br) {
-        line-height: 1.2;
+        p {
+            line-height: 1.2;
+        }
     }
 
     /* Left-align by default */
