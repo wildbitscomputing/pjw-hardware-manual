@@ -1,13 +1,17 @@
 # The text screen
 
-The display on the F256 is managed by the video controller of the TinyVicky chip. The display controller provides four different engines for generating images on the screen:
+When a program running on a Wildbits machine needs to display something on the screen, it doesn't draw it directly. Instead, it writes data to memory and registers in the machine's video circuitry, called TinyVicky. TinyVicky reads and interprets that data continuously, 60 or 70 times a second, to build the picture you see. To update the screen, you update the memory and registers that TinyVicky reads.
 
-- Text: an old school style text screen where the characters to display are stored in a text matrix, and the shape of those characters comes from font memory. Text mode characters are 8 pixels wide by 8 pixels high.
-- Bitmap: a simple pixel image engine that can display a bitmap image covering the screen.
-- Sprite: an engine to display small, movable sprites on the screen.
-- Tile: an engine to display images on the screen made up of tiles from a tile set.
+TinyVicky offers us four different ways of putting objects on the screen:
 
-The bitmap, sprite, and tile engines are considered graphics modes. TinyVicky will let you display either text by itself, a mix of the graphics modes by themselves, or text overlaid on top of the graphics modes.
+- Text: a matrix of characters, very much like a classic computer terminal. You store a code for each character, and TinyVicky draws its shape from a font.
+- Bitmaps: full-screen pictures, with one byte for each pixel.
+- Tiles: a large, scrollable picture assembled from a set of small square images, like a mosaic.
+- Sprites: small images that can move anywhere on the screen, independently of each other and of the bitmaps and tiles.
+
+Bitmaps, tiles and sprites together make up the graphics. You can show text by itself, graphics by themselves or text on top of graphics. This chapter covers text. Graphics have chapters of their own, starting with {chapref}`graphics`.
+
+TinyVicky can read text from two places: a dedicated I/O bank (see {secref}`io_banks` in {chapref}`memory`) or ordinary RAM. We'll start with text in the I/O bank, which uses 8 × 8 character shapes. Later we'll look at text in RAM, or MemText, which has its own fonts and color palettes.
 
 ## Text matrix
 

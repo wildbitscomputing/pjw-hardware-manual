@@ -40,6 +40,9 @@ The F256's MMU supports up to four MLUTs, only one of which is active at any giv
 |   7   |      `111`       | `$E000` | `$FFFF` |
 ```
 
+(sec:io_banks)=
+## I/O banks
+
 Of the eight CPU memory banks, one is special. Bank 6 can be mapped to memory as the rest can, or it can be mapped to I/O registers, which are not memory mapped in the same way as RAM and flash. All I/O devices on the F256 therefore live within `$C000` through `$DFFF` on the CPU, but only if the MMU is set to map I/O to bank 6. There is quite a lot of I/O to access on the F256, so there are four different banks of I/O registers and memory that can be mapped to bank 6 (see {tableref}`io_banks`). Generally speaking, individual control registers for I/O are located in I/O bank 0, while larger I/O tables are stored in the other I/O banks:
 
 ```{table} I/O banks
