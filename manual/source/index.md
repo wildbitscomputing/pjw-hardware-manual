@@ -48,6 +48,7 @@ debug
 expansion
 connectors
 memory-map
+charset
 links
 ```
 

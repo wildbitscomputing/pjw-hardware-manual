@@ -1,4 +1,5 @@
 brew "uv"
+brew "librsvg"
 brew "poppler"
 brew "rumdl"
 cask "libreoffice"

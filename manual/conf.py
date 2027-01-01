@@ -39,6 +39,7 @@ today = f"{date.today():%B %-d, %Y}"
 
 extensions = [
     "myst_parser",
+    "sphinxcontrib.rsvgconverter",  # render font glyphs in PDF, not used for figures
     "html_only",
     "chapter_headings",
     "table_header_rows",
@@ -53,6 +54,7 @@ extensions = [
     "tass_lexer",
     "nonbreaking_terms",
     "figure_scale",
+    "font_glyphs",
 ]
 
 myst_enable_extensions = [

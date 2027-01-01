@@ -322,3 +322,10 @@ div.body code.literal {
 div.body :is(span.std-ref, span.chapter-ref-title) {
     font-style: italic;
 }
+
+/* Character glyph */
+div.body span.glyph img {
+    display: inline-block;
+    margin-bottom: -0.12em;
+    height: 0.9em;
+}

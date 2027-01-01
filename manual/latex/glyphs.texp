@@ -1,0 +1,4 @@
+% Inline font glyphs (`{glyph}` extension)
+
+\expandafter\newcommand\csname DUroleglyph\endcsname[1]{%
+  \raisebox{-0.12em}{\setkeys{Gin}{height=0.9em}#1}}
