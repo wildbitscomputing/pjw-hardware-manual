@@ -122,6 +122,7 @@ html_theme_options = {
     "head_font_family": "Poppins, sans-serif",
     "code_font_family": '"IBM Plex Mono", monospace',
     "page_width": "1160px",
+    "sidebar_width": "240px",
     "body_max_width": "none",
 }
 
