@@ -6,13 +6,13 @@ from LaTeX's `\\listoftables`.
 
 from typing import Any
 
-from list_of import NumberedItems, add_list_directive
+from list_of import NumberedItems, add_list_directive, numbered_items_by_type
 from sphinx.application import Sphinx
 from sphinx.environment import BuildEnvironment
 
 
 def numbered_tables(env: BuildEnvironment, docname: str) -> NumberedItems:
-    return env.toc_fignumbers.get(docname, {}).get("table", {})
+    return numbered_items_by_type(env, docname).get("table", {})
 
 
 def setup(app: Sphinx) -> dict[str, Any]:

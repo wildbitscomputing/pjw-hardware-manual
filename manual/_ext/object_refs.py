@@ -5,6 +5,7 @@ from typing import Any
 
 from docutils import nodes
 from example_numbering import get_example_num
+from list_of import ItemNumber, is_appendix_number
 from sphinx.application import Sphinx
 from sphinx.environment import BuildEnvironment
 from sphinx.roles import XRefRole
@@ -147,13 +148,14 @@ def resolve_example_ref(
 
 def make_chapter_ref(
     app: Sphinx,
-    chapter_num: tuple[int, ...],
+    chapter_num: ItemNumber,
     title: nodes.title,
     classes: list[str],
 ) -> nodes.inline:
     number_text = ".".join(map(str, chapter_num))
 
-    before, after = app.config.numfig_format["section"].split("{name}")
+    format_name = "appendix" if is_appendix_number(chapter_num) else "section"
+    before, after = app.config.numfig_format[format_name].split("{name}")
     chapter_title = nodes.inline(
         "",
         "",

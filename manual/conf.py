@@ -42,6 +42,7 @@ extensions = [
     "sphinxcontrib.rsvgconverter",  # render font glyphs in PDF, not used for figures
     "html_only",
     "chapter_headings",
+    "appendices",
     "table_header_rows",
     "table_spans",  # merged table cells support
     "table_layout",
@@ -85,6 +86,7 @@ numfig_format = {
     "figure": "Figure\u00a0%s",
     "example": "Example\u00a0%s",
     "section": "Chapter\u00a0{number}, {name}",
+    "appendix": "Appendix\u00a0{number}, {name}",
 }
 
 highlight_language = "none"  # default language

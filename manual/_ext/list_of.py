@@ -7,7 +7,7 @@ output gets its lists from LaTeX.
 """
 
 from collections.abc import Callable
-from typing import Any
+from typing import Any, cast
 
 from docutils import nodes
 from sphinx.application import Sphinx
@@ -15,8 +15,8 @@ from sphinx.environment import BuildEnvironment
 from sphinx.util.docutils import SphinxDirective
 from sphinx.util.nodes import make_refnode
 
-# Item number, e.g. (chapter, table)
-type ItemNumber = tuple[int, ...]
+# Item number, e.g. (chapter, table); starts with a letter for items in an appendix
+type ItemNumber = tuple[int | str, ...]
 
 # Numbered items by item ID
 type NumberedItems = dict[str, ItemNumber]
@@ -29,6 +29,26 @@ type GetNumberedItems = Callable[[BuildEnvironment, str], NumberedItems]
 
 # Numbered items getter for each registered `list-of-...` directive
 ITEMS_BY_DIRECTIVE: dict[str, GetNumberedItems] = {}
+
+
+def is_appendix_number(item_num: ItemNumber) -> bool:
+    return str(item_num[0]).isalpha()
+
+
+def numbered_items_by_type(
+    env: BuildEnvironment,
+    docname: str,
+) -> dict[str, NumberedItems]:
+    res = env.toc_fignumbers.get(docname, {})
+    return cast(dict[str, NumberedItems], res)
+
+
+def set_numbered_items_by_type(
+    env: BuildEnvironment,
+    docname: str,
+    items: dict[str, NumberedItems],
+) -> None:
+    env.toc_fignumbers[docname] = cast(dict[str, dict[str, tuple[int, ...]]], items)
 
 
 # A list to fill in once all documents are read

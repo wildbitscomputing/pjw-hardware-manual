@@ -47,6 +47,20 @@ math
 debug
 expansion
 connectors
+```
+
+% Appendices
+
+```{raw} latex
+\appendix
+```
+
+```{toctree}
+---
+maxdepth: 1
+numbered: 1
+class: appendices
+---
 memory-map
 charset
 links
