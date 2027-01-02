@@ -1,3 +1,41 @@
+/* Title page */
+
+section.title-page-title {
+    & h1 {
+        font-size: 3em;
+        margin-left: 1.8rem;
+
+        & span.subtitle {
+            display: block;
+            font-weight: 500;
+            font-size: 0.5em;
+        }
+
+        & a.headerlink {
+            display: none;
+        }
+    }
+
+    & .short-atrribution {
+        font-family: Poppins, sans-serif;
+        font-style: italic;
+        margin-left: 1.8rem;
+        margin-bottom: 3em;
+    }
+
+    & .toctree-wrapper li {
+        list-style-type: none;
+    }
+
+    & .full-attribution {
+        margin-top: 4em;
+
+        & p {
+            hyphens: none;
+        }
+    }
+}
+
 /* Headings styling */
 div.body h1,
 div.body h2,
@@ -109,12 +147,130 @@ div.body table.docutils + dl.myst {
     margin-top: 1em;
 }
 
-/* Tables styling */
-div.body table.docutils thead th {
-    font-family: Poppins, sans-serif;
-    font-weight: 600;
-    font-size: 0.9em;
-    background: color-mix(in srgb, var(--river-blue) 10%, white);
+/* Forced line breaks */
+div.body span.br {
+    display: block;
+}
+
+/* Non-breaking terms */
+span.nowrap {
+    white-space: nowrap;
+    hyphens: none;
+}
+
+/* Table styling */
+div.body table.docutils {
+    thead th {
+        font-family: Poppins, sans-serif;
+        font-weight: 600;
+        font-size: 15.6px;
+        background: color-mix(in srgb, var(--river-blue) 10%, white);
+
+        /* Bit field in a table header */
+        & .bit-field:has(sub) {
+            display: inline-block;
+            margin-bottom: -0.2em;
+            margin-top: 0.2em;
+
+            sub {
+                font-weight: 500;
+                font-size: 8pt;
+            }
+        }
+    }
+
+    /* Line-height for explicitly broken up text */
+    thead th:has(span.br),
+    td:has(span.br) {
+        p {
+            line-height: 1.2;
+        }
+    }
+
+    /* Left-align by default */
+    &.align-default {
+        margin-left: 0;
+        margin-right: auto;
+        text-align: left;
+    }
+
+    /* Ruled tables */
+    &.ruled:not(.register-bits) {
+        width: auto;
+        border: 0;
+        border-top: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        box-shadow: none;
+
+        & tr.row-even th {
+            font-size: 14px;
+        }
+
+        th {
+            &[rowspan] {
+                padding-right: 1.5em;
+                vertical-align: top;
+            }
+
+            border: 0;
+            padding-block: 0.3em;
+        }
+
+        td {
+            border: 0;
+            padding-block: 0.2em;
+        }
+
+        :is(th, td):not(:last-child) {
+            white-space: nowrap;
+        }
+
+        thead th {
+            border-bottom: 1px solid currentColor;
+        }
+    }
+
+    /* Register bit tables */
+    &.register-bits {
+        border: 1.5px solid currentColor;
+
+        :is(th, td) {
+            border: 1px solid currentColor;
+            padding: 0.1em 0.4em;
+            white-space: nowrap;
+        }
+
+        :is(th, td):is(.bit-cell, .unused-bits) {
+            text-align: center;
+        }
+
+        /* Bit field in a table cell */
+        td .bit-field:has(sub) {
+            display: inline-block;
+            margin-bottom: -0.16em;
+            margin-top: 0.16em;
+
+            sub {
+                font-weight: 500;
+                font-family: "IBM Plex Mono", monospace;
+                font-size: 8pt;
+            }
+        }
+    }
+}
+
+/* Add extra spacing when a listing is followed by a table */
+div.body div:has(div.highlight) + table.docutils {
+    margin-top: 2.5em;
+}
+
+div.body span.unused-bits {
+    display: inline-block;
+    transform: scaleX(1.6);
+}
+
+div.body div.field-definitions {
+    margin-left: 1.5em;
 }
 
 /* Figure and table captions */
@@ -165,4 +321,11 @@ div.body code.literal {
 /* Section references / Chapter titles in chapter references */
 div.body :is(span.std-ref, span.chapter-ref-title) {
     font-style: italic;
+}
+
+/* Character glyph */
+div.body span.glyph img {
+    display: inline-block;
+    margin-bottom: -0.12em;
+    height: 0.9em;
 }

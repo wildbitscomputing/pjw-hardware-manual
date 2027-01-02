@@ -1,19 +1,39 @@
 # The text screen
 
-The display on the F256 is managed by the video controller of the TinyVicky chip. The display controller provides four different engines for generating images on the screen:
+When a program running on a Wildbits machine needs to display something on the screen, it doesn't draw it directly. Instead, it writes data to memory and registers in the machine's video circuitry, called TinyVicky. TinyVicky reads and interprets that data continuously, 60 or 70 times a second, to build the picture you see. To update the screen, you update the memory and registers that TinyVicky reads.
 
-- Text: an old school style text screen where the characters to display are stored in a text matrix, and the shape of those characters comes from font memory. Text mode characters are 8 pixels wide by 8 pixels high.
-- Bitmap: a simple pixel image engine that can display a bitmap image covering the screen.
-- Sprite: an engine to display small, movable sprites on the screen.
-- Tile: an engine to display images on the screen made up of tiles from a tile set.
+TinyVicky offers us four different ways of putting objects on the screen:
 
-The bitmap, sprite, and tile engines are considered graphics modes. TinyVicky will let you display either text by itself, a mix of the graphics modes by themselves, or text overlaid on top of the graphics modes.
+- Text: a matrix of characters, very much like a classic computer terminal. You store a code for each character, and TinyVicky draws its shape from a font.
+- Bitmaps: full-screen pictures, with one byte for each pixel.
+- Tiles: a large, scrollable picture assembled from a set of small square images, like a mosaic.
+- Sprites: small images that can move anywhere on the screen, independently of each other and of the bitmaps and tiles.
+
+Bitmaps, tiles and sprites together make up the graphics. You can show text by itself, graphics by themselves or text on top of graphics. This chapter covers text. Graphics have chapters of their own, starting with {chapref}`graphics`.
+
+TinyVicky can read text from two places: a dedicated I/O bank (see {secref}`io_banks` in {chapref}`memory`) or ordinary RAM. We'll start with text in the I/O bank, which uses 8 × 8 character shapes. Later we'll look at text in RAM, or MemText, which has its own fonts and color palettes.
 
 ## Text matrix
 
-The memory for the characters to display on the screen is the text matrix, which is stored in I/O page 2. When this I/O page is swapped into the CPU address space, it appears at `$C000`. Each byte of memory corresponds to a single character on the screen in left to right, top to bottom order. The byte at `$C000` is the upper left corner of the screen, the byte at `$C001` is the next character to the right, and so on. The number of bytes per line is set by the base resolution of the screen, but is generally 80. When a border is displayed, while that limits the number of characters displayed, the layout in memory remains the same.
+The *text matrix* is a contiguous block of memory used to store the codes of characters displayed on the screen. Each byte in the text matrix corresponds to a single character in left-to-right, top-to-bottom order. The text matrix is stored in I/O bank 2 (see {tableref}`io_banks`). When this I/O bank is swapped into the CPU's address space, it appears at `$C000`. The byte at `$C000` holds the character in the upper-left corner, the byte at `$C001` holds the next character to the right, and so on.
 
-The text screen has two core resolutions, tied to the refresh rate of the screen: 80 by 60 at 60 Hz, and 80 by 50 at 70 Hz. Beyond that, the character display may be made double width or double height, or both. This gives the following possible character displays: 80 × 60, 40 × 60, 80 × 30, 40 × 30, 80 × 50, 40 × 50, 80 × 25, and 40 × 25.
+The text screen has two base resolutions, tied to the refresh rate of the screen, 80 × 60 at 60 Hz and 80 × 50 at 70 Hz. By setting DBL_X and DBL_Y in `VKY_MSTR_CTRL_1` (see {tableref}`vky_master_ctrl_reg`), you can make the characters render twice as wide, twice as high or both. Doing so halves the number of columns, rows or both. {tableref}`text_grids` lists the eight resulting resolutions.
+
+```{table} Text resolutions
+:name: tab:text_grids
+:class: cell-spans
+
+| Refresh rate | Resolution | >       | >            | >             |
+| ------------ | ---------- | ------- | ------------ | ------------- |
+| ^^           | Standard   | Double  | Double width | Double height |
+| ------------ | ---------- | ------- | ------------ | ------------- |
+| 60 Hz        | 80 × 60    | 40 × 30 | 40 × 60      | 80 × 30       |
+| 70 Hz        | 80 × 50    | 40 × 25 | 40 × 50      | 80 × 25       |
+```
+
+Each row takes 80 bytes with normal-width characters, or 40 bytes with double-width characters. To find a character's address, count its row and column from zero. Multiply its row number by the number of bytes per row, then add the column number. For example, at 80 columns, the fifth character on the second row (row 1, column 4) is 84 bytes past `$C000`, at `$C054`.
+
+If the border is on (see {secref}`border` in {chapref}`vicky-misc`), it hides the characters at the right and bottom edges of the screen but doesn't change the text matrix's layout.
 
 (ex:print-a)=
 ### Print an A to the screen

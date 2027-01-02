@@ -2,3 +2,4 @@
 manual/.build/
 .venv/
 __pycache__/
+.~lock.*

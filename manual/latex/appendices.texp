@@ -1,0 +1,22 @@
+% Appendices, started by `\appendix` in `index.md`
+\makeatletter
+\g@addto@macro\appendix{%
+  % More compact headings
+  \titleformat{\chapter}[display]
+    {\raggedright\sffamily\Huge\bfseries\py@TitleColor}
+    {\normalcolor\large\fontseries{md}\selectfont\chaptertitlename\ \thechapter}
+    {-8pt}
+    {}%
+  \titlespacing*{\chapter}{0pt}{0pt}{14pt}%
+
+  % Letter figures and tables, e.g. "Figure A.1"
+  \renewcommand{\thefigure}{\thechapter.\arabic{figure}}%
+  \renewcommand{\thetable}{\thechapter.\arabic{table}}%
+  \renewcommand{\theliteralblock}{\thechapter.\arabic{literalblock}}%
+
+  % "Appendix A:" ToC entries, subsections are not listed
+  \addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{\appendixname\ }}%
+  \addtocontents{toc}{\protect\setlength{\protect\cftchapnumwidth}{7em}}%
+  \addtocontents{toc}{\protect\setcounter{tocdepth}{0}}%
+}
+\makeatother

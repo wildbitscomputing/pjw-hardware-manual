@@ -24,6 +24,7 @@ USER0, USER1, USER2
 BOOT
 : these four switches provide information to the operating system for boot options.
 
+(sec:border)=
 ## The border
 
 The F256's display can have a border, which overlays all the other display elements. The border can have any color which TinyVicky can display, and can have a width from 0 to 31 pixels. The border can also be turned off, leaving the full display for graphics or text.

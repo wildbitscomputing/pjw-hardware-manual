@@ -1,0 +1,79 @@
+<#
+  Custom `tabulary` and `tabular` table styles. Based on Sphinx 9.2's built-in
+  templates.
+#>
+<%- set bit_table = 'register-bits' in table.classes -%>
+<%- set tabulary = table.get_table_type() == 'tabulary' -%>
+<%- set ruled = 'ruled' in table.classes and not bit_table -%>
+<%- set natural = tabulary and not table.colspec and 'colwidths-given' not in table.classes and not table.has_problematic -%>
+<%- if natural and bit_table -%>
+<%- set colspec = '{|' ~ 'T|' * table.colcount ~ '}\n' -%>
+<%- elif natural and ruled -%>
+<%- set colspec = '{' ~ 'N' * (table.colcount - 1) ~ 'L}\n' -%>
+<%- else -%>
+<%- set colspec = table.get_colspec() -%>
+<%- endif -%>
+\begin{savenotes}\sphinxattablestart
+\manualtablestart
+\sphinxthistablewithglobalstyle
+<% if bit_table -%>
+\sphinxthistablewithstandardstyle
+\manualbittablestart
+<% elif ruled -%>
+\sphinxthistablewithbooktabsstyle
+\manualruledtablestart
+<% else -%>
+<% if 'booktabs' in table.styles -%>
+\sphinxthistablewithbooktabsstyle
+<% endif -%>
+<% if 'borderless' in table.styles -%>
+\sphinxthistablewithborderlessstyle
+<% endif -%>
+<% if 'standard' in table.styles -%>
+\sphinxthistablewithstandardstyle
+<% endif -%>
+<% endif -%>
+<% if 'vlines' in table.styles -%>
+\sphinxthistablewithvlinesstyle
+<% endif -%>
+<% if 'novlines' in table.styles -%>
+\sphinxthistablewithnovlinesstyle
+<% endif -%>
+<% if 'colorrows' in table.styles -%>
+\sphinxthistablewithcolorrowsstyle
+<% endif -%>
+<% if 'nocolorrows' in table.styles -%>
+\sphinxthistablewithnocolorrowsstyle
+<% endif -%>
+<% if table.is_nested and tabulary -%>
+\sphinxthistabularywithnohlinesifinlongtable
+<% endif -%>
+\raggedright
+<% if table.caption -%>
+\sphinxcapstartof{table}
+\sphinxthecaptionisattop
+\sphinxcaption{<%= ''.join(table.caption) %>}<%= labels %>
+\sphinxaftertopcaption
+<% elif labels -%>
+\phantomsection<%= labels %>\nobreak
+<% endif -%>
+<% if tabulary -%>
+\begin{tabulary}{\linewidth}[t]<%= colspec -%>
+<% else -%>
+\begin{tabular}[t]<%= colspec -%>
+<% endif -%>
+\sphinxtoprule
+<%= ''.join(table.header) -%>
+<%- if table.header -%>
+\sphinxmidrule
+<% endif -%>
+\sphinxtableatstartofbodyhook
+<%=- ''.join(table.body) -%>
+\sphinxbottomrule
+<% if tabulary -%>
+\end{tabulary}
+<% else -%>
+\end{tabular}
+<% endif -%>
+\sphinxtableafterendhook\par
+\sphinxattableend\end{savenotes}

@@ -2,28 +2,121 @@
 
 \makeatletter
 
+% Header row counter; 0 if outside the header
+\newcount\manual@headerrow
+
 % Header rows
-\renewcommand{\sphinxstyletheadfamily}{\small\sffamily\fontseries{sb}\selectfont}
+\newcommand{\manual@headersize}{%
+  \ifnum\manual@headerrow>\@ne\fontsize{8.2pt}{10pt}\else\fontsize{9.2pt}{11pt}\fi
+  \selectfont
+}
+\renewcommand{\sphinxstyletheadfamily}{\sffamily\fontseries{sb}\manual@headersize}
 \colorlet{sphinxTableRowColorHeader}{riverblue!10}
 \g@addto@macro\sphinxtableatstartofbodyhook{\noalign{\sphinxrowcolorOFF}}
 
+% Ruled tables need `booktabs`
+\usepackage{booktabs}
+
+% Disable row stripes
+\sphinxsetup{booktabscolorgaps=false}
+
 % Row padding
-\g@addto@macro\sphinxattablestart{\renewcommand{\arraystretch}{1.33}}
-\g@addto@macro\sphinxatlongtablestart{\renewcommand{\arraystretch}{1.33}}
+\g@addto@macro\sphinxatlongtablestart{\renewcommand{\arraystretch}{1.463}}
+
+% Row spacing
+\newcommand{\manualtablerowspacing}{%
+  \renewcommand{\arraystretch}{1.1}%
+  \setlength{\extrarowheight}{2pt}%
+}
+
+% Header "em", used for relative spacing below
+\newcommand{\manual@headerem}{\dimexpr\f@size\p@\relax}
+
+% Header row "strut"
+\newcommand{\manual@setheaderstrut}{%
+  \global\setbox\@arstrutbox\hbox{%
+    \manual@headersize
+    \vrule\@height1.355\manual@headerem\@depth.65\manual@headerem\@width\z@}%
+}
+
+% The body's strut, saved while the header rows use their own
+\newbox\manual@bodystrutbox
+
+% Ruled table header
+\newcommand{\manual@startheader}{%
+  \global\setbox\manual@bodystrutbox\copy\@arstrutbox
+  \global\manual@headerrow\@ne
+  \manual@setheaderstrut
+  \global\CT@everycr\expandafter{%
+    \the\CT@everycr\noalign{\global\manual@headerrow\tw@\manual@setheaderstrut}}%
+}
+\newcommand{\manual@startbody}{%
+  \global\manual@headerrow\z@
+  \global\setbox\@arstrutbox\copy\manual@bodystrutbox
+}
+\newcommand{\manual@appendto}[2]{\expandafter\def\expandafter#1\expandafter{#1#2}}
+
+% Keep booktabs' spacing around the rules and fill the gaps with the row
+% colors; header rows get their spacing from their struts
+\newcommand{\manualruledtablestart}{%
+  \manualtablerowspacing
+  \renewcommand*{\sphinxbelowcaptionspace}{6pt}%
+  \setlength{\heavyrulewidth}{0.8pt}%
+  \setlength{\lightrulewidth}{0.5pt}%
+  \setlength{\aboverulesep}{\z@}%
+  \setlength{\belowrulesep}{\z@}%
+  \colorlet{sphinxTableRowColorOdd}{white}%
+  \colorlet{sphinxTableRowColorEven}{white}%
+  \sphinxsetup{booktabscolorgaps=true}%
+  \renewcommand{\sphinxmidrule}{%
+    \sphinxbooktabsmidrule
+    \noalign{\vskip\dimexpr2.925pt-(\ht\strutbox+\extrarowheight)/10\relax}%
+  }%
+  \manual@appendto\sphinxtabletoprulehook{\noalign{\manual@startheader}}%
+  \manual@appendto\sphinxtableatstartofbodyhook{\noalign{\manual@startbody}}%
+  % A rule under a header cell that spans several columns
+  \def\sphinxbooktabscmidrule{%
+    \ifnum\manual@headerrow>\z@
+      \expandafter\manual@cmidrule
+    \else
+      \expandafter\@gobble
+    \fi}%
+    % Make Sphinx macro that leaves spanned header cells uncolored a no-op
+    \let\spx@table@hackCT@nocolor\relax
+  % Balance the space below the body text with the space under the header
+  \renewcommand{\sphinxbottomrule}{%
+    \noalign{\vskip3.5pt}%
+    \sphinxbooktabsbottomrule
+  }%
+}
+
+% A column as wide as its contents, for all but the last column of a table
+\newcommand{\manual@nowrapcolwidth}[2]{\tymax}
+\newcolumntype{N}{>{\let\sphinxcolwidth\manual@nowrapcolwidth}l}
 
 % Space from the caption's baseline to the table's top rule
 \renewcommand*{\sphinxbelowcaptionspace}{7pt}
 
-% Left-aligned table captions; tables themselves are left-aligned by the
-% `table_align` extension
-
-% `tabular` and `tabulary` tables
+% Left-aligned table captions
 \long\def\manual@makecaption#1#2{%
   \vskip\abovecaptionskip
   {\raggedright\manual@captionfont#1: #2\par}%
   \vskip\belowcaptionskip
 }
-\g@addto@macro\sphinxattablestart{%
+
+% Add space to the right of a header cell that spans several rows
+\let\manual@sphinx@@multirow\sphinx@@multirow
+\def\sphinx@@multirow{%
+  \ifnum\manual@headerrow>\z@\setbox\z@\hbox{\box\z@\manual@headersize\kern.8\manual@headerem}\fi
+  \manual@sphinx@@multirow}
+
+% Draw the rule under a header cell spanning columns over the bottom of the
+% row above, so that it leaves no unshaded gap in the header
+\def\manual@cmidrule{\noalign{\vskip-\lightrulewidth}\cmidrule[\lightrulewidth]}
+
+% Row padding and the caption style for `tabular` / `tabulary` tables
+\newcommand{\manualtablestart}{%
+  \renewcommand{\arraystretch}{1.463}%
   \def\sphinxtablecapwidth{\linewidth}%
   \let\@makecaption\manual@makecaption
 }

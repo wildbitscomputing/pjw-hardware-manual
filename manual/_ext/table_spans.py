@@ -14,6 +14,8 @@ from sphinx.util import logging
 
 logger = logging.getLogger(__name__)
 
+PRIORITY = 500  # default priority
+
 type SpanAttr = Literal["morecols", "morerows"]
 
 
@@ -101,7 +103,7 @@ def extend_span(
 
 
 def setup(app: Sphinx) -> dict[str, Any]:
-    app.connect("doctree-read", merge_table_spans)
+    app.connect("doctree-read", merge_table_spans, priority=PRIORITY)
 
     return {
         "env_version": 1,  # bump whenever we change the extension's doctree output

@@ -23,3 +23,10 @@ style = "aligned"
 
 # disable "First line should be a level 1 heading" for includes
 "manual/source/includes/*.md" = ["first-line-heading"]
+
+# title page exceptions
+"manual/source/index.md" = [
+    "first-line-heading",
+    "blanks-around-fences",
+    "blanks-around-headings",
+]
